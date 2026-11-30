@@ -1,5 +1,22 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.1 (Build 90)
+
+<de-DE>
+Neu in KIPPWERK:
+• Etappen-Karte neu: ein durchgehender Weg von 1-1 bis 10-10
+• Jede Welt in eigener Farbe mit Landschaft
+• Neue Web-Adresse für Teilen, Impressum und Datenschutz
+• Kleine Verbesserungen und Fehlerbehebungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• New stage map: one continuous path from 1-1 to 10-10
+• Every world in its own color with its own landscape
+• New web address for sharing, legal notice and privacy policy
+• Small improvements and bug fixes
+</en-US>
+
 ## v2.2.0 (Build 89)
 
 <de-DE>
