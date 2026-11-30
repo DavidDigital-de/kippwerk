@@ -91,7 +91,7 @@ jobs:
             **KIPPWERK-playstore.aab** – zum Hochladen in die Google Play Console
             **KIPPWERK-release.apk** – signierte APK
 
-            Änderungen: siehe [CHANGELOG.md](https://github.com/Benlukan/kippwerk/blob/main/CHANGELOG.md)
+            Änderungen: siehe [CHANGELOG.md](https://github.com/DavidDigital-de/kippwerk/blob/main/CHANGELOG.md)
       - name: An Release anhängen
         if: startsWith(github.ref, 'refs/tags/')
         uses: softprops/action-gh-release@v2

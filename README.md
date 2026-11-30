@@ -2,7 +2,7 @@
 
 Kipp-Puzzle von david.digital: Kippe das Feld, alle Steine rutschen mit. Drei oder mehr gleiche Farben, die sich berühren, verschwinden – Nachrutschen erzeugt Ketten-Combos.
 
-**Web-Version:** https://benlukan.github.io/kippwerk/
+**Web-Version:** https://daviddigital-de.github.io/kippwerk/
 
 ## Modi
 - **Etappen** – 100 Etappen in 10 Welten („Etappe 2-3“ = Welt 2, dritte Etappe) mit Zielen (Punkte, Farben, Ketten, Felsen), steigender Schwierigkeit, Boss-Etappen und 1–3 Sternen
@@ -24,7 +24,7 @@ Kipp-Puzzle von david.digital: Kippe das Feld, alle Steine rutschen mit. Drei od
 | `.github/workflows/` | Automatische Builds: APK, iOS-IPA, GitHub Pages |
 
 ## Builds
-Jeder Push auf `main` baut Android automatisch und legt ein GitHub-Release an – **Download (auch am Handy): https://github.com/Benlukan/kippwerk/releases/latest** (zusätzlich unter Actions → Artifacts).
+Jeder Push auf `main` baut Android automatisch und legt ein GitHub-Release an – **Download (auch am Handy): https://github.com/DavidDigital-de/kippwerk/releases/latest** (zusätzlich unter Actions → Artifacts).
 iOS wird nur auf Wunsch gebaut (Actions → „Apps bauen“ → *Run workflow* → Haken „iOS“) oder bei einem Tag `v*`, weil macOS-Runner oft lange warten.
 
 - `KIPPWERK.apk` – direkt auf Android installierbar (Installation aus unbekannten Quellen erlauben)
@@ -59,4 +59,4 @@ So entsteht eine neue Welt (10 Level, Level 10 = Boss):
 Schrift *Space Grotesk* unter SIL Open Font License (`www/fonts/OFL-LICENSE.txt`).
 
 ## Version
-Aktuell **v2.2.0 · Build 89** – siehe [CHANGELOG.md](CHANGELOG.md). Bei jeder Auslieferung Version + Build hochzählen in: `src/index.html` (Footer), `package.json`, `android/app/build.gradle`, `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js` (Cache-Name).
+Aktuell **v2.2.1 · Build 90** – siehe [CHANGELOG.md](CHANGELOG.md). Bei jeder Auslieferung Version + Build hochzählen in: `src/index.html` (Footer), `package.json`, `android/app/build.gradle`, `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js` (Cache-Name).

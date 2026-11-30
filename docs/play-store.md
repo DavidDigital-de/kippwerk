@@ -5,7 +5,7 @@
    GitHub → Settings → Secrets and variables → Actions → *New repository secret*
 2. Actions → „Apps bauen“ → *Run workflow*.
 3. Unter *Artifacts* → `KIPPWERK-android` liegt jetzt zusätzlich **`KIPPWERK-playstore.aab`**. Diese Datei wird in die Play Console hochgeladen.
-4. Einfacher (auch am Handy): Jeder Push auf `main` legt eine **GitHub-Release** an – https://github.com/Benlukan/kippwerk/releases/latest – mit `KIPPWERK.apk`, `KIPPWERK-release.apk` und `KIPPWERK-playstore.aab` zum direkten Herunterladen.
+4. Einfacher (auch am Handy): Jeder Push auf `main` legt eine **GitHub-Release** an – https://github.com/DavidDigital-de/kippwerk/releases/latest – mit `KIPPWERK.apk`, `KIPPWERK-release.apk` und `KIPPWERK-playstore.aab` zum direkten Herunterladen.
 
 > `kippwerk-upload.jks` ist der **Upload-Schlüssel**. Google verwaltet den eigentlichen App-Signaturschlüssel (Play App Signing, Standard). Geht der Upload-Schlüssel verloren, kann er über den Play-Support zurückgesetzt werden – trotzdem sicher aufbewahren.
 
@@ -59,15 +59,15 @@ Kippi, die kleine KIPPWERK-Fliege, begleitet dich: Sie zeigt dir am Anfang, wie 
 • Deutsch und Englisch
 • Klein, schnell, akkuschonend
 
-Gemacht von david.digital · Impressum: https://benlukan.github.io/kippwerk/impressum.html
+Gemacht von david.digital · Impressum: https://daviddigital-de.github.io/kippwerk/impressum.html
 ```
 
 **Kategorie:** Spiele → Puzzle
 **Tags:** Puzzle, Logik, Gelegenheitsspiel, Einzelspieler, Offline
 **Kontakt-E-Mail:** david.digital@web.de
-**Website (für app-ads.txt):** https://benlukan.github.io
-**Datenschutzerklärung:** `https://benlukan.github.io/kippwerk/datenschutz.html`
-**Impressum:** `https://benlukan.github.io/kippwerk/impressum.html`
+**Website (für app-ads.txt):** https://daviddigital-de.github.io
+**Datenschutzerklärung:** `https://daviddigital-de.github.io/kippwerk/datenschutz.html`
+**Impressum:** `https://daviddigital-de.github.io/kippwerk/impressum.html`
 
 > Der Impressum-Link gehört zusätzlich in die **Beschreibung** (letzte Zeile, siehe unten) – im Play Store gibt es kein eigenes Impressum-Feld.
 
@@ -116,9 +116,9 @@ Kippi, the little KIPPWERK fly, keeps you company: shows you the ropes, drops by
 • English and German
 • Small, fast, battery-friendly
 
-Made by david.digital · Legal notice: https://benlukan.github.io/kippwerk/legal-notice.html
+Made by david.digital · Legal notice: https://daviddigital-de.github.io/kippwerk/legal-notice.html
 ```
-**Privacy policy (EN):** `https://benlukan.github.io/kippwerk/privacy.html` (in der Play Console gibt es nur ein Feld – dort die deutsche URL eintragen; die Seite verlinkt die englische Fassung)
+**Privacy policy (EN):** `https://daviddigital-de.github.io/kippwerk/privacy.html` (in der Play Console gibt es nur ein Feld – dort die deutsche URL eintragen; die Seite verlinkt die englische Fassung)
 
 ## 4. Formulare in der Play Console
 
@@ -166,9 +166,9 @@ Einrichtung: [game-services.md](game-services.md). KIPPWERK selbst sammelt dafü
 2. Geschlossener Test: ≥ 12 Tester, 14 Tage am Stück
 3. Öffentlicher Start → `testing:false` setzen, neue Version bauen
 4. In AdMob: App-Einstellungen → Store hinzufügen → mit Play-Eintrag verknüpfen (App-Prüfung startet)
-5. `app-ads.txt` im Repo `Benlukan/benlukan.github.io` ablegen:
+5. `app-ads.txt` im Repo `DavidDigital-de/daviddigital-de.github.io` ablegen:
    `google.com, pub-8873350241195536, DIRECT, f08c47fec0942fa0`
-   und `https://benlukan.github.io` als Website im Play-Store-Eintrag angeben
+   und `https://daviddigital-de.github.io` als Website im Play-Store-Eintrag angeben
 
 ## 4b. AdMob einrichten (vor Veröffentlichung)
 1. Konto auf admob.google.com anlegen, Auszahlungs- und Steuerdaten hinterlegen.
@@ -179,9 +179,9 @@ Einrichtung: [game-services.md](game-services.md). KIPPWERK selbst sammelt dafü
    - Android-App-ID: `android/app/src/main/res/values/strings.xml` (`admob_app_id`)
    - iOS-App-ID: `ios/App/App/Info.plist` (`GADApplicationIdentifier`)
    - Anzeigenblöcke: `www/index.html` → `ADS_CONFIG` (dort auch `testing:false` setzen)
-6. **app-ads.txt:** muss im Stammverzeichnis der Website liegen, die im Store als Entwickler-Website steht. Mit GitHub Pages: Repo **`Benlukan/benlukan.github.io`** anlegen und dort eine Datei `app-ads.txt` mit der Zeile aus AdMob ablegen, z. B.
+6. **app-ads.txt:** muss im Stammverzeichnis der Website liegen, die im Store als Entwickler-Website steht. Mit GitHub Pages: Repo **`DavidDigital-de/daviddigital-de.github.io`** anlegen und dort eine Datei `app-ads.txt` mit der Zeile aus AdMob ablegen, z. B.
    `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
-   und `https://benlukan.github.io` als Website im Store-Eintrag angeben.
+   und `https://daviddigital-de.github.io` als Website im Store-Eintrag angeben.
 7. **Nie auf eigene Anzeigen klicken** – solange `testing:true` gesetzt ist, kommen nur Testanzeigen. Eigene Testgeräte können zusätzlich in AdMob registriert werden.
 
 ## 5. Grafiken (Stand v1.28.1, je Sprache in `docs/store/de/` und `docs/store/en/`)
@@ -202,7 +202,7 @@ Play Console → Haupteintrag: deutsche Dateien im deutschen Eintrag, englische 
 Inhalt: Kippi fliegt aufs Logo → echtes Gameplay mit Kippi und MEGA-Combo → GOOD bis ULTRA → 100 Etappen, Tagesspiel, Endlos 8×8 → Bestenliste & „Kippi – dein Wegbegleiter“ → Menü kippt mit dem Handy → „Jetzt kostenlos spielen“. Musik = die Spielmusik. Neu erstellen: `tools/video/README.md`.
 
 ## 6. Neue Version veröffentlichen
-Version + Build hochzählen in `www/index.html` (Footer), `package.json`, `android/app/build.gradle` (`versionCode` muss steigen!), `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js`, dazu `CHANGELOG.md`. Pushen → die AAB liegt automatisch auf https://github.com/Benlukan/kippwerk/releases/latest (oder in den Actions-Artifacts) → in der Play Console hochladen.
+Version + Build hochzählen in `www/index.html` (Footer), `package.json`, `android/app/build.gradle` (`versionCode` muss steigen!), `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js`, dazu `CHANGELOG.md`. Pushen → die AAB liegt automatisch auf https://github.com/DavidDigital-de/kippwerk/releases/latest (oder in den Actions-Artifacts) → in der Play Console hochladen.
 
 ## 7. Start-Checkliste (Stand v1.25.0)
 - [ ] GitHub Pages aktivieren (Settings → Pages → Source: GitHub Actions) und prüfen, dass `datenschutz.html`, `impressum.html`, `privacy.html`, `legal-notice.html` erreichbar sind

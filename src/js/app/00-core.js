@@ -11,5 +11,5 @@ let grid, nextQ, score, cleared, level, busy, over, started, tileId, sound=true,
 let mode='endless', movesLeft=0, history=[], bestChain=0, combos=[0,0,0,0,0,0,0], practice=false, paused=false;
 const els=new Map();
 const DAILY_MOVES=40;
-const SHARE_URL='https://benlukan.github.io/kippwerk/';
+const SHARE_URL='https://daviddigital-de.github.io/kippwerk/';
 

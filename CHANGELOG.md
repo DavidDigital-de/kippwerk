@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.2.1 (Build 90) – 30.11.2026
+- **Repo umgezogen:** `Benlukan/kippwerk` → `DavidDigital-de/kippwerk`
+- Neue Web-Adresse `https://daviddigital-de.github.io/kippwerk/` – Teilen-Link in der App, Impressum-/Datenschutz-Links in README und Play-Store-Doku angepasst (alte GitHub-Pages-Adresse wird von GitHub nicht weitergeleitet)
+- Release-Hinweis im Build-Workflow verlinkt das CHANGELOG im neuen Repo
+- Play-Store-Doku: app-ads.txt jetzt im Repo `DavidDigital-de/daviddigital-de.github.io`
+
 ## v2.2.0 (Build 89) – 27.11.2026
 - **Etappen-Karte neu – durchgehend:** statt einer Welt pro Seite ein einziger Pfad von 1-1 (unten) bis 10-10 (oben), einfach scrollen. Beim Öffnen steht die Karte auf deinem aktuellen Level (Kippi)
 - **Jede Welt in ihrer Farbe:** Hintergrund, weiche Hügel, gelaufener Pfad und fertige Kacheln im Weltton (Erste Schritte grün, Felsenfeld orange, Farbrausch rot, Kettenwerk blau, Steinbruch sand, Prismental lila, Sturmzone indigo, Tiefenwerk türkis, Meisterklasse magenta, Finale gold). Die Töne kommen aus den Design-Farben und passen sich dem gewählten Design an; an den Weltgrenzen gehen sie weich ineinander über
