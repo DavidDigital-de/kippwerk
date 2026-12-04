@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.2 (Build 91)
+
+<de-DE>
+Neu in KIPPWERK:
+• Kleines Werbebanner unten – nur im Menü, auf der Etappen-Karte, in der Bestenliste und nach dem Spiel
+• Während des Spielens bleibt der Bildschirm werbefrei
+• Kleine Verbesserungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and after a game
+• No ads on screen while you play
+• Small improvements
+</en-US>
+
 ## v2.2.1 (Build 90)
 
 <de-DE>
