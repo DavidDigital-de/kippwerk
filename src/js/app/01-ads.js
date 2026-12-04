@@ -5,6 +5,9 @@
 const ADS_CONFIG={
   testing:true,
   rewarded:{android:'ca-app-pub-8873350241195536/5053799865',ios:'ca-app-pub-3940256099942544/1712485313'},
+  // Banner unten: noch Googles Test-Banner – vor dem Start die eigene Banner-ID für Android eintragen
+  banner:{android:'ca-app-pub-3940256099942544/9214589741',ios:'ca-app-pub-3940256099942544/2435281174'},
+  bannerScreens:['startOv','levelsOv','scoresOv','overOv'],  // nur hier (Menü, Etappen, Bestenliste, Ergebnis) – nie im Spiel
   interstitial:{android:'ca-app-pub-8873350241195536/2160218226',ios:'ca-app-pub-3940256099942544/4411468910'},
   interstitialEvery:3,  // Vollbild-Werbung nach jeder n-ten Endlos-Runde (0 = aus)
   rescueTiles:6,        // so viele Steine entfernt die Rettung
@@ -29,7 +32,7 @@ const Ads=(()=>{
       if(info.canRequestAds===false){onReady&&onReady();return}
       await P.initialize({initializeForTesting:ADS_CONFIG.testing});
       ready=true;onReady&&onReady();
-      loadReward();loadInter();
+      loadReward();loadInter();Banner.start();
     }catch(e){console.warn('Werbung nicht verfügbar',e);onReady&&onReady()}
   }
   function showReward(){
@@ -46,7 +49,28 @@ const Ads=(()=>{
     });
   }
   async function showInter(){if(!interLoaded)return;interLoaded=false;try{await P.showInterstitial()}catch(e){}loadInter()}
-  return{native,init,showReward,showInter,
+  // Banner: sichtbar nur, wenn einer der bannerScreens offen ist und sonst kein anderes Fenster darüber liegt.
+  // Die Bildschirme rücken um die Bannerhöhe nach oben (body.adon / --adh), damit nichts verdeckt wird.
+  const Banner=(()=>{
+    let on=false,shown=false,started=false,busy=Promise.resolve();
+    const want=()=>{const open=[...document.querySelectorAll('.overlay:not(.hidden)')].map(e=>e.id);
+      return open.length>0&&open.every(i=>ADS_CONFIG.bannerScreens.includes(i))};
+    const setH=h=>{if(!h)return;if(h>150)h=h/(window.devicePixelRatio||1);document.documentElement.style.setProperty('--adh',Math.round(h)+'px')};
+    function mock(v){let m=document.getElementById('adMock');
+      if(!m){m=document.createElement('div');m.id='adMock';m.innerHTML='<div><i>Anzeige</i><b>Testanzeige</b></div>';document.body.appendChild(m)}
+      m.hidden=!v}
+    function apply(){const w=want();if(w===on)return;on=w;document.body.classList.toggle('adon',w);
+      if(window.KW_MOCK_ADS){mock(w);return}
+      busy=busy.then(async()=>{try{
+        if(w){if(!shown){await P.showBanner({adId:id('banner'),adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS_CONFIG.testing});shown=true}else await P.resumeBanner()}
+        else if(shown)await P.hideBanner();
+      }catch(e){document.body.classList.remove('adon');on=false}})}
+    function start(){if(started)return;started=true;
+      if(P&&!window.KW_MOCK_ADS){try{P.addListener('bannerAdSizeChanged',s=>setH(s&&s.height));P.addListener('bannerAdFailedToLoad',()=>{document.body.classList.remove('adon');on=false;shown=false})}catch(e){}}
+      new MutationObserver(apply).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});apply()}
+    return{start,apply}})();
+  if(window.KW_MOCK_ADS)setTimeout(()=>Banner.start(),0);
+  return{native,init,showReward,showInter,banner:Banner,
     get canRescue(){return !!window.KW_MOCK_ADS||(ready&&rewardLoaded)},
     get privacyRequired(){return privacyRequired},
     privacy(){if(P)P.showPrivacyOptionsForm().catch(()=>{})}};

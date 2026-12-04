@@ -52,6 +52,12 @@
 #levelsOv{overflow:hidden}
 #scoresOv #closeScores{margin-top:auto}            /* Inhalte nie stauchen – stattdessen scrollt das Menü */
 .overlay{overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
+/* Banner-Werbung unten (nur Menü, Etappen, Bestenliste, Ergebnis): Bildschirme rücken um die Bannerhöhe nach oben */
+body.adon .overlay{bottom:var(--adh,60px)}
+#adMock{position:fixed;left:0;right:0;bottom:0;height:var(--adh,60px);z-index:9999;background:#0f1220;display:flex;align-items:center;justify-content:center}
+#adMock[hidden]{display:none}
+#adMock div{width:320px;height:50px;background:#fff;border-radius:3px;display:flex;align-items:center;gap:10px;padding:0 10px;font:13px sans-serif;color:#333}
+#adMock i{font-style:normal;font-size:10px;background:#f2c94c;padding:1px 4px;border-radius:2px}
 .overlay h2{margin:0;font-size:28px;letter-spacing:.1em}
 .overlay p{margin:0;color:var(--muted);line-height:1.5;font-size:14px;max-width:320px}
 .overlay .big{font-size:44px;font-weight:700;color:var(--text)}

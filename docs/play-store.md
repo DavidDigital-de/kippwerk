@@ -66,6 +66,8 @@ Gemacht von david.digital · Impressum: https://daviddigital-de.github.io/kippwe
 **Tags:** Puzzle, Logik, Gelegenheitsspiel, Einzelspieler, Offline
 **Kontakt-E-Mail:** david.digital@web.de
 **Website (für app-ads.txt):** https://daviddigital-de.github.io
+**Werbung zum Start:** in `src/js/app/01-ads.js` die eigene Banner-ID unter `ADS_CONFIG.banner.android` eintragen und `testing:false` setzen.
+
 **Datenschutzerklärung:** `https://daviddigital-de.github.io/kippwerk/datenschutz.html`
 **Impressum:** `https://daviddigital-de.github.io/kippwerk/impressum.html`
 

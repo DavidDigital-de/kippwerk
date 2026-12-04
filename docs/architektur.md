@@ -36,7 +36,7 @@ Die CI („Apps bauen“) bricht ab, wenn `www/index.html` nicht zu `src/` passt
 | Modul | Aufgabe |
 |---|---|
 | `00-core` | Grundwerte: Feldgröße, Farben, Etappen-Daten, Welten, Spielzustand |
-| `01-ads` | AdMob (Einwilligung, Belohnungsvideo, Zwischenwerbung) |
+| `01-ads` | AdMob (Einwilligung, Belohnungsvideo, Zwischenwerbung, Banner nur auf Menü/Etappen/Bestenliste/Ergebnis) |
 | `02-rng` | Zufall mit Startwert (Tagesspiel für alle gleich) |
 | `03-settings` · `05-settings-apply` | Einstellungen laden/migrieren · speichern/anwenden |
 | `04-i18n` | Sprache: Erkennung, Übersetzen der Oberfläche, Datumsformate |

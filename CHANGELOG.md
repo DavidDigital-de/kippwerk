@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.2 (Build 91) – 04.12.2026
+- **Werbebanner unten (adaptives AdMob-Banner):** nur im Hauptmenü, auf der Etappen-Karte, in der Bestenliste und auf dem Ergebnis-Bildschirm – nie während des Spiels und nicht, wenn ein anderes Fenster (Einstellungen, Login-Bonus, Hilfe …) offen ist
+- Die Bildschirme rücken um die Bannerhöhe nach oben, damit kein Button verdeckt wird; lädt kein Banner, bleibt alles wie bisher
+- Noch mit Googles **Test-Banner** (`ADS_CONFIG.banner` in `01-ads.js`) – vor dem Start die eigene Banner-ID eintragen und `testing:false` setzen
+
 ## v2.2.1 (Build 90) – 30.11.2026
 - **Repo umgezogen:** `Benlukan/kippwerk` → `DavidDigital-de/kippwerk`
 - Neue Web-Adresse `https://daviddigital-de.github.io/kippwerk/` – Teilen-Link in der App, Impressum-/Datenschutz-Links in README und Play-Store-Doku angepasst (alte GitHub-Pages-Adresse wird von GitHub nicht weitergeleitet)
