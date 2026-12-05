@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.2.3 (Build 92) – 05.12.2026
+- **Vollbild-Werbung – Rundenzähler bleibt erhalten:** gezählt werden beendete Endlos- und Etappen-Runden (Tagesspiel nicht); der Zähler und eine fällige Werbung werden gespeichert und überstehen einen App-Neustart (vorher begann er bei jedem Start bei 0 – Kurzspieler sahen nie eine)
+- **Fällige Werbung geht nicht mehr verloren:** ist sie im richtigen Moment noch nicht geladen, wird nachgeladen und sie kommt beim nächsten „Nochmal“/„Menü“/„Weiter“
+- **Mindestabstand 2 Minuten** zwischen zwei Vollbild-Werbungen (`ADS_CONFIG.interstitialGap`)
+- Weiterhin: nach jeder 3. beendeten Runde, nie im Tagesspiel, nie in einer Runde mit Video-Rettung
+- Hilfe/README: Feldgrößen korrekt „4×4 bis 10×10 (zu Beginn 5×5 bis 8×8)“
+
 ## v2.2.2 (Build 91) – 04.12.2026
 - **Werbebanner unten (adaptives AdMob-Banner):** nur im Hauptmenü, auf der Etappen-Karte, in der Bestenliste und auf dem Ergebnis-Bildschirm – nie während des Spiels und nicht, wenn ein anderes Fenster (Einstellungen, Login-Bonus, Hilfe …) offen ist
 - Die Bildschirme rücken um die Bannerhöhe nach oben, damit kein Button verdeckt wird; lädt kein Banner, bleibt alles wie bisher

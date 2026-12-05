@@ -8,7 +8,7 @@ Kipp-Puzzle von david.digital: Kippe das Feld, alle Steine rutschen mit. Drei od
 - **Etappen** – 100 Etappen in 10 Welten („Etappe 2-3“ = Welt 2, dritte Etappe) mit Zielen (Punkte, Farben, Ketten, Felsen), steigender Schwierigkeit, Boss-Etappen und 1–3 Sternen
 - **🔥 Serie** – jeden Tag das Tagesspiel spielen: Flamme in der Kopfzeile, Serienschutz, Meilensteine mit 6 Designs, Erinnerung am Abend (App)
 - **Tagesspiel** – jeden Tag dieselben Steine für alle, 40 Züge, Ergebnis als Emoji-Raster teilen; Bestenliste Heute / Woche / All the best
-- **Endlos** – so lange, bis das Feld voll ist; Feldgröße 5×5 bis 8×8, Bestenliste je Größe (mit bester Combo, Zügen, abgeräumten Steinen); Level steigern Farben, Joker und Tempo; auf 7×7/8×8 ab Level 30 Felsen, ab Level 40 eine 6. Farbe
+- **Endlos** – so lange, bis das Feld voll ist; Feldgröße 4×4 bis 10×10 (zu Beginn 5×5 bis 8×8, dazu 6×6–8×8 mit Hindernissen), Bestenliste je Größe (mit bester Combo, Zügen, abgeräumten Steinen); Level steigern Farben, Joker und Tempo; auf 7×7/8×8 ab Level 30 Felsen, ab Level 40 eine 6. Farbe
 - **Kippi** – die KIPPWERK-Fliege als Maskottchen und Wegbegleiter (Tutorial, Besuche im Spiel, Erinnerungen)
 - **Tutorial** – geführte 3 Schritte mit Kippi beim ersten Start, erneut über Hilfe
 - **Sprachen** – Deutsch und Englisch (Systemsprache, umschaltbar in ⚙)
@@ -59,4 +59,4 @@ So entsteht eine neue Welt (10 Level, Level 10 = Boss):
 Schrift *Space Grotesk* unter SIL Open Font License (`www/fonts/OFL-LICENSE.txt`).
 
 ## Version
-Aktuell **v2.2.2 · Build 91** – siehe [CHANGELOG.md](CHANGELOG.md). Bei jeder Auslieferung Version + Build hochzählen in: `src/index.html` (Footer), `package.json`, `android/app/build.gradle`, `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js` (Cache-Name).
+Aktuell **v2.2.3 · Build 92** – siehe [CHANGELOG.md](CHANGELOG.md). Bei jeder Auslieferung Version + Build hochzählen in: `src/index.html` (Footer), `package.json`, `android/app/build.gradle`, `ios/App/App.xcodeproj/project.pbxproj`, `www/sw.js` (Cache-Name).

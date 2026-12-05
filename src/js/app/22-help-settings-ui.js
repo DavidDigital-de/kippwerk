@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.2.3','Vollbild-Werbung fairer verteilt: mindestens 2 Minuten Abstand, Rundenzähler bleibt nach Neustart erhalten · Hilfe: Feldgrößen 4×4 bis 10×10'],
  ['2.2.2','Kleines Werbebanner unten – nur im Menü, auf der Etappen-Karte, in der Bestenliste und auf dem Ergebnis-Bildschirm, nie während des Spiels'],
  ['2.2.1','Neue Web-Adresse: daviddigital-de.github.io/kippwerk (Teilen-Link, Impressum, Datenschutz)'],
  ['2.2.0','Etappen-Karte neu: ein durchgehender Pfad von 1-1 bis 10-10, jede Welt in ihrer eigenen Farbe mit Landschaft und weichen Übergängen · Schilder am Eingang jeder Welt · über 10-10 der Hinweis „Bald verfügbar“'],

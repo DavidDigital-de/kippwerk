@@ -110,7 +110,13 @@ function applyRescue(msg){
   for(const i of filled.slice(0,ADS_CONFIG.rescueTiles)){const t=grid[i];const el=els.get(t.id);if(el){el.classList.add('pop');setTimeout(()=>el.remove(),230)}els.delete(t.id);grid[i]=null}
   over=false;busy=false;started=true;render();banner(msg||'WEITER!');sfx.level();musicSync();
 }
-function countRound(){gamesDone++;pendingInter=!!ADS_CONFIG.interstitialEvery&&Ads.native&&gamesDone%ADS_CONFIG.interstitialEvery===0&&!rescued}
+function countRound(){if(!ADS_CONFIG.interstitialEvery)return;gamesDone++;if(gamesDone%ADS_CONFIG.interstitialEvery===0&&!rescued)pendingInter=true;saveAdState()}
 let adBusy=false;
-function maybeInter(){if(pendingInter){pendingInter=false;adBusy=true;Promise.resolve(Ads.showInter()).finally(()=>setTimeout(()=>adBusy=false,1500))}}
+function maybeInter(){
+  if(!pendingInter||!Ads.native)return;
+  if(Date.now()-lastInterAt<ADS_CONFIG.interstitialGap*1000)return;   // Mindestabstand: bleibt fällig
+  if(!Ads.interReady){Ads.showInter();return}                          // noch nicht geladen: nachladen, beim nächsten Mal zeigen
+  adBusy=true;
+  Promise.resolve(Ads.showInter()).then(ok=>{if(ok){pendingInter=false;lastInterAt=Date.now();saveAdState()}})
+    .finally(()=>setTimeout(()=>adBusy=false,1500))}
 

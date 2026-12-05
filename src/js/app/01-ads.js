@@ -9,7 +9,8 @@ const ADS_CONFIG={
   banner:{android:'ca-app-pub-3940256099942544/9214589741',ios:'ca-app-pub-3940256099942544/2435281174'},
   bannerScreens:['startOv','levelsOv','scoresOv','overOv'],  // nur hier (Menü, Etappen, Bestenliste, Ergebnis) – nie im Spiel
   interstitial:{android:'ca-app-pub-8873350241195536/2160218226',ios:'ca-app-pub-3940256099942544/4411468910'},
-  interstitialEvery:3,  // Vollbild-Werbung nach jeder n-ten Endlos-Runde (0 = aus)
+  interstitialEvery:3,  // Vollbild-Werbung nach jeder n-ten beendeten Runde (Endlos + Etappen, nicht Tagesspiel; 0 = aus)
+  interstitialGap:120,  // Mindestabstand zwischen zwei Vollbild-Werbungen in Sekunden
   rescueTiles:6,        // so viele Steine entfernt die Rettung
   rescueMoves:5         // so viele Extra-Züge gibt es im Level-Modus
 };
@@ -48,7 +49,7 @@ const Ads=(()=>{
       }catch(e){finish(false)}
     });
   }
-  async function showInter(){if(!interLoaded)return;interLoaded=false;try{await P.showInterstitial()}catch(e){}loadInter()}
+  async function showInter(){if(!interLoaded){loadInter();return false}interLoaded=false;let ok=true;try{await P.showInterstitial()}catch(e){ok=false}loadInter();return ok}
   // Banner: sichtbar nur, wenn einer der bannerScreens offen ist und sonst kein anderes Fenster darüber liegt.
   // Die Bildschirme rücken um die Bannerhöhe nach oben (body.adon / --adh), damit nichts verdeckt wird.
   const Banner=(()=>{
@@ -71,6 +72,7 @@ const Ads=(()=>{
     return{start,apply}})();
   if(window.KW_MOCK_ADS)setTimeout(()=>Banner.start(),0);
   return{native,init,showReward,showInter,banner:Banner,
+    get interReady(){return ready&&interLoaded},
     get canRescue(){return !!window.KW_MOCK_ADS||(ready&&rewardLoaded)},
     get privacyRequired(){return privacyRequired},
     privacy(){if(P)P.showPrivacyOptionsForm().catch(()=>{})}};
@@ -80,6 +82,11 @@ let lives=0;try{lives=Math.max(0,+(localStorage.getItem('kippwerk_lives')||0))}c
 function saveLives(){try{localStorage.setItem('kippwerk_lives',String(lives));localStorage.setItem('kippwerk_lives_at',String(Date.now()))}catch(e){}}
 function gainLife(){if(lives>=9){setTimeout(()=>toast('❤ Du hast schon 9 Extra-Leben – mehr passen nicht in den Vorrat.'),1300);return}
   lives++;saveLives();setTimeout(()=>{banner('+1 ❤','combo c6','EXTRA-LEBEN');haptic('win')},1500)}
-let rescued=false,gamesDone=0,pendingInter=false,rescueKind='full';
+let rescued=false,rescueKind='full';
+// Zähler für Vollbild-Werbung bleibt über App-Neustarts erhalten; eine fällige Werbung bleibt fällig,
+// bis sie wirklich gezeigt wurde (nicht geladen / Mindestabstand noch nicht um → beim nächsten Mal)
+let gamesDone=0,pendingInter=false,lastInterAt=0;
+try{gamesDone=+(localStorage.getItem('kippwerk_adrounds')||0)||0;pendingInter=localStorage.getItem('kippwerk_adpending')==='1';lastInterAt=+(localStorage.getItem('kippwerk_adlast')||0)||0}catch(e){}
+function saveAdState(){try{localStorage.setItem('kippwerk_adrounds',String(gamesDone));localStorage.setItem('kippwerk_adpending',pendingInter?'1':'0');localStorage.setItem('kippwerk_adlast',String(lastInterAt))}catch(e){}}
 let lvNo=1,LV=null,prog=null;
 
