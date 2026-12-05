@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.3 (Build 92)
+
+<de-DE>
+Neu in KIPPWERK:
+• Werbung zwischen den Runden fairer verteilt – mit mehr Abstand
+• Hilfe aktualisiert: alle Feldgrößen von 4×4 bis 10×10
+• Kleine Verbesserungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• Ads between rounds spread more fairly – with more time in between
+• Help updated: all board sizes from 4×4 to 10×10
+• Small improvements
+</en-US>
+
 ## v2.2.2 (Build 91)
 
 <de-DE>
