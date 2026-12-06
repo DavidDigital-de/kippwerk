@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.2.4 (Build 93) – 06.12.2026
+- Hauptmenü aufgeräumt: der Link „Datenschutz-Einstellungen (Werbung)“ unten im Menü entfällt – erreichbar weiterhin unter ⚙ Einstellungen („🛡 Datenschutz-Einstellungen (Werbung)“, nur sichtbar, wenn Google eine Einwilligung verlangt)
+
 ## v2.2.3 (Build 92) – 05.12.2026
 - **Vollbild-Werbung – Rundenzähler bleibt erhalten:** gezählt werden beendete Endlos- und Etappen-Runden (Tagesspiel nicht); der Zähler und eine fällige Werbung werden gespeichert und überstehen einen App-Neustart (vorher begann er bei jedem Start bei 0 – Kurzspieler sahen nie eine)
 - **Fällige Werbung geht nicht mehr verloren:** ist sie im richtigen Moment noch nicht geladen, wird nachgeladen und sie kommt beim nächsten „Nochmal“/„Menü“/„Weiter“

@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.2.4','Hauptmenü aufgeräumt: Datenschutz-Einstellungen (Werbung) jetzt nur noch unter ⚙ Einstellungen'],
  ['2.2.3','Vollbild-Werbung fairer verteilt: mindestens 2 Minuten Abstand, Rundenzähler bleibt nach Neustart erhalten · Hilfe: Feldgrößen 4×4 bis 10×10'],
  ['2.2.2','Kleines Werbebanner unten – nur im Menü, auf der Etappen-Karte, in der Bestenliste und auf dem Ergebnis-Bildschirm, nie während des Spiels'],
  ['2.2.1','Neue Web-Adresse: daviddigital-de.github.io/kippwerk (Teilen-Link, Impressum, Datenschutz)'],
@@ -148,7 +149,7 @@ try{if(!localStorage.getItem('kippwerk_helpseen')){localStorage.setItem('kippwer
 $('menuScores').onclick=()=>openScores('endless');
 $('rescueBtn').onclick=rescue;$('lifeBtn').onclick=useLife;
 $('noRescueBtn').onclick=()=>{$('rescueOv').classList.add('hidden');endRound(rescueKind||'full')};
-$('privacyBtn').onclick=()=>Ads.privacy();
+
 $('shareBtn').onclick=async()=>{
   const txt=$('shareBox').textContent,b=$('shareBtn');
   const C=window.Capacitor;

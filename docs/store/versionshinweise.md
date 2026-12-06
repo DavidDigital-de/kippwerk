@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.4 (Build 93)
+
+<de-DE>
+Neu in KIPPWERK:
+• Aufgeräumtes Hauptmenü
+• Datenschutz-Einstellungen für Werbung findest du unter ⚙ Einstellungen
+• Kleine Verbesserungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• Cleaner main menu
+• Privacy settings for ads are now under ⚙ Settings
+• Small improvements
+</en-US>
+
 ## v2.2.3 (Build 92)
 
 <de-DE>
