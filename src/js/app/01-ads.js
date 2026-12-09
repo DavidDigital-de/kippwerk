@@ -1,12 +1,11 @@
 // ---------- Werbung (nur in der Android-/iOS-App) ----------
-// Android: eigene AdMob-IDs eingetragen. iOS: noch Google-Test-IDs (iOS-App in AdMob folgt später).
-// testing:true  → das Plugin zeigt Googles Testanzeigen (für geschlossenen Test / Entwicklung)
-// testing:false → echte Anzeigen. ERST beim öffentlichen Play-Store-Start umstellen!
+// Android: eigene AdMob-IDs, ECHTE Anzeigen (seit v2.2.6 / öffentlicher Start).
+// iOS: noch Google-Test-IDs – dort bleiben Testanzeigen an, bis die iOS-App in AdMob angelegt ist.
+// testing:true → überall Googles Testanzeigen (z. B. für Entwicklung). Eigene Anzeigen nie selbst anklicken!
 const ADS_CONFIG={
-  testing:true,
+  testing:false,
   rewarded:{android:'ca-app-pub-8873350241195536/5053799865',ios:'ca-app-pub-3940256099942544/1712485313'},
-  // Banner unten: noch Googles Test-Banner – vor dem Start die eigene Banner-ID für Android eintragen
-  banner:{android:'ca-app-pub-3940256099942544/9214589741',ios:'ca-app-pub-3940256099942544/2435281174'},
+  banner:{android:'ca-app-pub-8873350241195536/9867096080',ios:'ca-app-pub-3940256099942544/2435281174'},
   bannerScreens:['startOv','levelsOv','scoresOv','overOv'],  // Menü, Etappen, Bestenliste, Ergebnis
   bannerInGame:true,    // auch während des Spiels (Spielfeld ohne offenes Fenster) unten einblenden
   interstitial:{android:'ca-app-pub-8873350241195536/2160218226',ios:'ca-app-pub-3940256099942544/4411468910'},
@@ -22,8 +21,9 @@ const Ads=(()=>{
   const P=native?((C.Plugins&&C.Plugins.AdMob)||(C.registerPlugin&&C.registerPlugin('AdMob'))):null;
   let ready=false,rewardLoaded=false,interLoaded=false,privacyRequired=false;
   const id=k=>ADS_CONFIG[k][platform];
-  async function loadReward(){if(!ready)return;try{await P.prepareRewardVideoAd({adId:id('rewarded'),isTesting:ADS_CONFIG.testing});rewardLoaded=true}catch(e){rewardLoaded=false;setTimeout(loadReward,60000)}}
-  async function loadInter(){if(!ready||!ADS_CONFIG.interstitialEvery)return;try{await P.prepareInterstitial({adId:id('interstitial'),isTesting:ADS_CONFIG.testing});interLoaded=true}catch(e){interLoaded=false;setTimeout(loadInter,60000)}}
+  const TEST=ADS_CONFIG.testing||platform!=='android';          // iOS: Test-IDs → immer Testmodus
+  async function loadReward(){if(!ready)return;try{await P.prepareRewardVideoAd({adId:id('rewarded'),isTesting:TEST});rewardLoaded=true}catch(e){rewardLoaded=false;setTimeout(loadReward,60000)}}
+  async function loadInter(){if(!ready||!ADS_CONFIG.interstitialEvery)return;try{await P.prepareInterstitial({adId:id('interstitial'),isTesting:TEST});interLoaded=true}catch(e){interLoaded=false;setTimeout(loadInter,60000)}}
   async function init(onReady){
     if(!P)return;
     try{
@@ -32,7 +32,7 @@ const Ads=(()=>{
       privacyRequired=info.privacyOptionsRequirementStatus==='REQUIRED';
       if(platform==='ios'){try{const t=await P.trackingAuthorizationStatus();if(t.status==='notDetermined')await P.requestTrackingAuthorization()}catch(e){}}
       if(info.canRequestAds===false){onReady&&onReady();return}
-      await P.initialize({initializeForTesting:ADS_CONFIG.testing});
+      await P.initialize({initializeForTesting:TEST});
       ready=true;onReady&&onReady();
       loadReward();loadInter();Banner.start();
     }catch(e){console.warn('Werbung nicht verfügbar',e);onReady&&onReady()}
@@ -65,7 +65,7 @@ const Ads=(()=>{
     function apply(){const w=want();if(w===on)return;on=w;document.body.classList.toggle('adon',w);
       if(window.KW_MOCK_ADS){mock(w);return}
       busy=busy.then(async()=>{try{
-        if(w){if(!shown){await P.showBanner({adId:id('banner'),adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:ADS_CONFIG.testing});shown=true}else await P.resumeBanner()}
+        if(w){if(!shown){await P.showBanner({adId:id('banner'),adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:TEST});shown=true}else await P.resumeBanner()}
         else if(shown)await P.hideBanner();
       }catch(e){document.body.classList.remove('adon');on=false}})}
     function start(){if(started)return;started=true;

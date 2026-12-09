@@ -66,7 +66,7 @@ Gemacht von david.digital · Impressum: https://daviddigital-de.github.io/kippwe
 **Tags:** Puzzle, Logik, Gelegenheitsspiel, Einzelspieler, Offline
 **Kontakt-E-Mail:** david.digital@web.de
 **Website (für app-ads.txt):** https://daviddigital-de.github.io
-**Werbung zum Start:** in `src/js/app/01-ads.js` die eigene Banner-ID unter `ADS_CONFIG.banner.android` eintragen und `testing:false` setzen.
+**Werbung:** seit v2.2.6 aktiv (`testing:false`, alle drei Android-Anzeigenblöcke eingetragen). Eigene Geräte in AdMob → Einstellungen → Testgeräte eintragen.
 
 **Datenschutzerklärung:** `https://daviddigital-de.github.io/kippwerk/datenschutz.html`
 **Impressum:** `https://daviddigital-de.github.io/kippwerk/impressum.html`
@@ -182,7 +182,7 @@ Einrichtung: [game-services.md](game-services.md). KIPPWERK selbst sammelt dafü
    - iOS-App-ID: `ios/App/App/Info.plist` (`GADApplicationIdentifier`)
    - Anzeigenblöcke: `www/index.html` → `ADS_CONFIG` (dort auch `testing:false` setzen)
 6. **app-ads.txt:** muss im Stammverzeichnis der Website liegen, die im Store als Entwickler-Website steht. Mit GitHub Pages: Repo **`DavidDigital-de/daviddigital-de.github.io`** anlegen und dort eine Datei `app-ads.txt` mit der Zeile aus AdMob ablegen, z. B.
-   `google.com, pub-XXXXXXXXXXXXXXXX, DIRECT, f08c47fec0942fa0`
+   `google.com, pub-8873350241195536, DIRECT, f08c47fec0942fa0`
    und `https://daviddigital-de.github.io` als Website im Store-Eintrag angeben.
 7. **Nie auf eigene Anzeigen klicken** – solange `testing:true` gesetzt ist, kommen nur Testanzeigen. Eigene Testgeräte können zusätzlich in AdMob registriert werden.
 
@@ -211,7 +211,7 @@ Version + Build hochzählen in `www/index.html` (Footer), `package.json`, `andro
 - [ ] Play Console: App-Inhalte vollständig (Datenschutz-URL, Werbung „Ja“, **Werbe-ID deklarieren** – kommt über play-services-ads, Datensicherheit, Zielgruppe 13+, IARC)
 - [ ] Play Games Services: Projekt-ID + 5 Ranglisten-IDs eintragen, `GAMES_CONFIG.android.on:true`, testen
 - [ ] Geschlossener Test: ≥ 12 Tester, 14 Tage am Stück → Produktionszugang beantragen
-- [ ] Erst zum öffentlichen Start: `ADS_CONFIG.testing:false`, echte iOS-Anzeigenblöcke, neue Version bauen, `app-ads.txt`
+- [x] Öffentlicher Start: `ADS_CONFIG.testing:false` (v2.2.6) – offen: echte iOS-Anzeigenblöcke, `app-ads.txt`
 - [ ] iOS: Apple-Developer-Konto, Signatur, Game Center, App-Store-Datenschutzangaben
 
 ### Vorschauvideo (Google Play)

@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.6 (Build 95) – 09.12.2026 – Startversion
+- **Werbung aktiv (Android):** `testing:false`; eigene Anzeigenblöcke „Banner“ (…/9867096080), „Rettung“ (…/5053799865), „Zwischen Runden“ (…/2160218226)
+- iOS bleibt im Testmodus (noch Google-Test-IDs), bis die iOS-App in AdMob angelegt ist
+- **Wichtig:** eigene Anzeigen nie anklicken; zum Testen eigene Geräte in AdMob als Testgerät eintragen
+
 ## v2.2.5 (Build 94) – 09.12.2026
 - **Banner auch im Spiel:** das Werbebanner erscheint jetzt zusätzlich während des Spiels ganz unten (`ADS_CONFIG.bannerInGame`)
 - Die Seite endet über dem Banner, das Spielfeld wird um die Bannerhöhe kleiner, der Tutorial-Hinweis rückt nach oben – nichts wird verdeckt

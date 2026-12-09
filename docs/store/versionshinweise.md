@@ -1,5 +1,22 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.6 (Build 95) – Startversion
+
+<de-DE>
+KIPPWERK ist da!
+• Kippen, verbinden, Kettenreaktion – 100 Etappen in 10 Welten
+• Endlos-Modus auf Feldern von 4×4 bis 10×10
+• Tagesspiel mit weltweiter Bestenliste
+• Designs, Kippi-Outfits und Abzeichen sammeln
+</de-DE>
+<en-US>
+KIPPWERK is here!
+• Tilt, match, chain reaction – 100 stages in 10 worlds
+• Endless mode on boards from 4×4 to 10×10
+• Daily game with a worldwide leaderboard
+• Collect designs, Kippi outfits and badges
+</en-US>
+
 ## v2.2.5 (Build 94)
 
 <de-DE>
