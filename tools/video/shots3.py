@@ -4,14 +4,14 @@ import asyncio, json, sys
 from playwright.async_api import async_playwright
 from vt import SEED_JS
 G='http://127.0.0.1:8123/kippwerk/www/index.html'
-DAY="(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')})()"
+DAY="new Date(Date.now()-252e5).toISOString().slice(0,10)"
 VER=None
 # simulierte Google-Play-Games-Anbindung für Top 5 und weltweite Rangliste (nur für die Bilder)
 MOCK="""(()=>{const t=new Date(Date.now()-8*36e5).toISOString().slice(0,10).replace(/-/g,'');
 const P=[['Mia',3420,6,92],['Lena',3180,5,88],['Tom',2950,5,81],['Jonas',2710,4,77],['Ella',2490,4,70],['Noah',2260,3,66],['Ben',2010,3,61],['Sofia',1840,3,57]];
 const E=P.map(([n,s,c,cl],i)=>({rank:i+1,name:n,score:s,playerId:n==='Lena'?'g-me':'p'+i,tag:`c${c}m40s${cl}d${t}`}));
 const PG={initialize:async()=>{},signIn:async()=>({signedIn:true,player:{playerId:'g-me',displayName:'Lena'}}),submitScore:async()=>{},
- loadTopScores:async(o)=>({entries:E.slice(0,o.maxResults||5),me:E[1]}),unlockAchievement:async()=>{},incrementAchievement:async()=>{},
+ loadTopScores:async(o)=>({entries:E.slice(0,o.maxResults||5),me:E[1],total:1284}),unlockAchievement:async()=>{},incrementAchievement:async()=>{},
  showLeaderboard:async()=>{},showAllLeaderboards:async()=>{},addListener:()=>({remove(){}})};
 window.Capacitor={isNativePlatform:()=>true,getPlatform:()=>'android',Plugins:{PlayGames:PG},registerPlugin:()=>new Proxy({},{get:(t,k)=>k==='then'?undefined:()=>Promise.resolve({})})};})();"""
 async def settle(pg):
@@ -35,7 +35,7 @@ async def fresh(b,lang,ls='',hash='',online=False):
         "localStorage.setItem('kippwerk_lives','2');"+f"localStorage.setItem('kippwerk_login_pop',{DAY});"+ls)
     await pg.reload(); await pg.wait_for_timeout(900)
     if await pg.is_visible('#newsOv'): await pg.evaluate("document.getElementById('newsOv').classList.add('hidden')")
-    await pg.add_style_tag(content='.toast{display:none!important}')   # keine Abzeichen-Meldungen im Bild
+    await pg.add_style_tag(content='.toast{display:none!important}#adMock{display:none!important}body.adon .overlay{bottom:0!important}body.adon .wrap{padding-bottom:14px!important}body.adon{--W:min(92vw,560px,calc(100dvh - 300px))!important}')   # keine Abzeichen-Meldungen im Bild
     return pg
 SET=lambda o:"localStorage.setItem('kippwerk_settings',JSON.stringify(Object.assign(JSON.parse(localStorage.getItem('kippwerk_settings')),%s)));"%json.dumps(o)
 async def main(lang):
@@ -85,7 +85,7 @@ async def main(lang):
         await pg.wait_for_timeout(1300); await kippi(pg); await pg.screenshot(path=out('10x10'))
         # 8 Etappen-Karte
         pg=await fresh(b,lang,f"localStorage.setItem('kippwerk_levels','{lp}')")
-        await pg.click('#levelBtn'); await pg.wait_for_timeout(600); await pg.screenshot(path=out('levels'))
+        await pg.evaluate("document.querySelectorAll('.overlay:not(#startOv)').forEach(o=>o.classList.add('hidden'));document.getElementById('levelBtn').click()"); await pg.wait_for_timeout(600); await pg.screenshot(path=out('levels'))
         # 9 Profil
         bd=json.dumps({k:'2026-11-01' for k in ['funke','woche','welt1','sterne','ultra','profi','mini','stammgast']})
         prof=(f"localStorage.setItem('kippwerk_levels','{lp}');localStorage.setItem('kippwerk_badges',JSON.stringify({bd}));"
@@ -95,10 +95,10 @@ async def main(lang):
               +SET({'frame':'regen','title':'sterne','kippi':'zylinder'}))
         for i in range(30): prof+=f"localStorage.setItem('kippwerk_daily_2026-10-{i+1:02d}','{{}}');"
         pg=await fresh(b,lang,prof,online=True); await pg.wait_for_timeout(1500)
-        await pg.click('#menuProfile'); await pg.wait_for_timeout(600); await pg.screenshot(path=out('profile'))
+        await pg.evaluate("document.querySelectorAll('.overlay:not(#startOv)').forEach(o=>o.classList.add('hidden'));document.querySelector('#menuProfile').click()"); await pg.wait_for_timeout(600); await pg.screenshot(path=out('profile'))
         # 10 Täglicher Bonus (Woche 2, Tag 4)
-        await pg.click('#prBonus'); await pg.wait_for_timeout(600); await pg.screenshot(path=out('bonus'))
+        await pg.evaluate("document.querySelector('#prBonus').click()"); await pg.wait_for_timeout(600); await pg.screenshot(path=out('bonus'))
         # 11 Profil anpassen (Rahmen)
-        await pg.click('#lgClose'); await pg.wait_for_timeout(400); await pg.click('#prEdit'); await pg.wait_for_timeout(500); await pg.screenshot(path=out('custom'))
+        await pg.evaluate("document.querySelector('#lgClose').click()"); await pg.wait_for_timeout(400); await pg.evaluate("document.querySelector('#prEdit').click()"); await pg.wait_for_timeout(500); await pg.screenshot(path=out('custom'))
         await b.close()
 for l in (sys.argv[1:] or ['de','en']): asyncio.run(main(l))

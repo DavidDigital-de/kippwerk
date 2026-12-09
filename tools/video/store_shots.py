@@ -2,7 +2,7 @@ import asyncio, urllib.parse, os
 from playwright.async_api import async_playwright
 S={'de':[('menu','Kippen. Verbinden.<br><em>Kettenreaktion.</em>','Das Puzzle mit Kippi, der kleinen Fliege'),
  ('play','Combos bis<br><em>ULTRA ×6</em>','Nachrutschende Steine lösen Ketten aus'),
- ('levels','<em>100 Etappen</em><br>auf der Karte','Kippi zeigt dir, wo du stehst – oben wartet das Tor'),
+ ('levels','<em>100 Etappen</em><br>auf der Karte','Ein Weg von 1-1 bis 10-10 – jede Welt in eigener Farbe'),
  ('profile','Dein <em>Profil</em>','Bestwerte, Vitrine und beste Platzierungen'),
  ('bonus','Jeden Tag ein<br><em>Bonus</em>','Extraleben, Rahmen, Titel und Kippi-Outfits'),
  ('daily','Jeden Tag ein neues<br><em>Tagesspiel</em>','Gleiche Steine für alle – teile dein Ergebnis'),
@@ -10,7 +10,7 @@ S={'de':[('menu','Kippen. Verbinden.<br><em>Kettenreaktion.</em>','Das Puzzle mi
  ('10x10','<em>Endlos</em> bis<br>10×10','Neue Felder freischalten – auch mit Hindernissen')],
 'en':[('menu','Tilt. Connect.<br><em>Chain reaction.</em>','The puzzle with Kippi, the little fly'),
  ('play','Combos up to<br><em>ULTRA ×6</em>','Sliding stones set off chain reactions'),
- ('levels','<em>100 stages</em><br>on the map','Kippi shows where you are – the gate waits on top'),
+ ('levels','<em>100 stages</em><br>on the map','One path from 1-1 to 10-10 – every world in its own color'),
  ('profile','Your <em>profile</em>','Best stats, showcase and top placements'),
  ('bonus','A <em>bonus</em><br>every day','Extra lives, frames, titles and Kippi outfits'),
  ('daily','A new <em>daily game</em><br>every day','Same stones for everyone – share your result'),
