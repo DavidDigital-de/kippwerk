@@ -7,7 +7,8 @@ const ADS_CONFIG={
   rewarded:{android:'ca-app-pub-8873350241195536/5053799865',ios:'ca-app-pub-3940256099942544/1712485313'},
   // Banner unten: noch Googles Test-Banner – vor dem Start die eigene Banner-ID für Android eintragen
   banner:{android:'ca-app-pub-3940256099942544/9214589741',ios:'ca-app-pub-3940256099942544/2435281174'},
-  bannerScreens:['startOv','levelsOv','scoresOv','overOv'],  // nur hier (Menü, Etappen, Bestenliste, Ergebnis) – nie im Spiel
+  bannerScreens:['startOv','levelsOv','scoresOv','overOv'],  // Menü, Etappen, Bestenliste, Ergebnis
+  bannerInGame:true,    // auch während des Spiels (Spielfeld ohne offenes Fenster) unten einblenden
   interstitial:{android:'ca-app-pub-8873350241195536/2160218226',ios:'ca-app-pub-3940256099942544/4411468910'},
   interstitialEvery:3,  // Vollbild-Werbung nach jeder n-ten beendeten Runde (Endlos + Etappen, nicht Tagesspiel; 0 = aus)
   interstitialGap:120,  // Mindestabstand zwischen zwei Vollbild-Werbungen in Sekunden
@@ -50,12 +51,13 @@ const Ads=(()=>{
     });
   }
   async function showInter(){if(!interLoaded){loadInter();return false}interLoaded=false;let ok=true;try{await P.showInterstitial()}catch(e){ok=false}loadInter();return ok}
-  // Banner: sichtbar nur, wenn einer der bannerScreens offen ist und sonst kein anderes Fenster darüber liegt.
+  // Banner: sichtbar im Spiel und auf den bannerScreens – nicht, sobald ein anderes Fenster (Einstellungen, Rettung, Etappen-Info …) offen ist.
   // Die Bildschirme rücken um die Bannerhöhe nach oben (body.adon / --adh), damit nichts verdeckt wird.
   const Banner=(()=>{
     let on=false,shown=false,started=false,busy=Promise.resolve();
     const want=()=>{const open=[...document.querySelectorAll('.overlay:not(.hidden)')].map(e=>e.id);
-      return open.length>0&&open.every(i=>ADS_CONFIG.bannerScreens.includes(i))};
+      if(!open.length)return ADS_CONFIG.bannerInGame;                       // Spielbildschirm
+      return open.every(i=>ADS_CONFIG.bannerScreens.includes(i))};
     const setH=h=>{if(!h)return;if(h>150)h=h/(window.devicePixelRatio||1);document.documentElement.style.setProperty('--adh',Math.round(h)+'px')};
     function mock(v){let m=document.getElementById('adMock');
       if(!m){m=document.createElement('div');m.id='adMock';m.innerHTML='<div><i>Anzeige</i><b>Testanzeige</b></div>';document.body.appendChild(m)}

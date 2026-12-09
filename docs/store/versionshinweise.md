@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.5 (Build 94)
+
+<de-DE>
+Neu in KIPPWERK:
+• Werbebanner jetzt auch während des Spiels ganz unten
+• Das Spielfeld passt sich an – nichts wird verdeckt
+• Kleine Verbesserungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• Ad banner now also at the very bottom while playing
+• The board adjusts – nothing is covered
+• Small improvements
+</en-US>
+
 ## v2.2.4 (Build 93)
 
 <de-DE>

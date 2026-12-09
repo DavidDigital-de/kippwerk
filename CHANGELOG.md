@@ -1,5 +1,10 @@
 # Changelog
 
+## v2.2.5 (Build 94) – 09.12.2026
+- **Banner auch im Spiel:** das Werbebanner erscheint jetzt zusätzlich während des Spiels ganz unten (`ADS_CONFIG.bannerInGame`)
+- Die Seite endet über dem Banner, das Spielfeld wird um die Bannerhöhe kleiner, der Tutorial-Hinweis rückt nach oben – nichts wird verdeckt
+- Weiterhin ausgeblendet, sobald ein anderes Fenster offen ist (Einstellungen, Rettung, Etappen-Info/-Ergebnis, Hilfe …)
+
 ## v2.2.4 (Build 93) – 06.12.2026
 - Hauptmenü aufgeräumt: der Link „Datenschutz-Einstellungen (Werbung)“ unten im Menü entfällt – erreichbar weiterhin unter ⚙ Einstellungen („🛡 Datenschutz-Einstellungen (Werbung)“, nur sichtbar, wenn Google eine Einwilligung verlangt)
 
