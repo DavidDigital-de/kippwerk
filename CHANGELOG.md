@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.2.7 (Build 96) – 10.12.2026
+- **Banner verdeckt nichts mehr:** der Platz für das Banner (Bildschirme rücken hoch) richtet sich jetzt nach dem tatsächlichen Zustand des Banners (Größen-Ereignis des AdMob-Plugins) statt nur nach dem gewünschten Zustand. Vorher konnte das Banner z. B. in den Einstellungen sichtbar bleiben und den „Zurück“-Button verdecken. Taucht es auf einem Bildschirm ohne Banner auf, wird es sofort wieder ausgeblendet
+- **Android 15:** Kamera-Aussparung ab Android 11 über `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` statt des veralteten `SHORT_EDGES` (Hinweis aus der Play Console). Die Meldungen zu AdMob und Play Core betreffen Google-Bibliotheken und verschwinden mit deren Updates
+
 ## v2.2.6 (Build 95) – 09.12.2026 – Startversion
 - **Werbung aktiv (Android):** `testing:false`; eigene Anzeigenblöcke „Banner“ (…/9867096080), „Rettung“ (…/5053799865), „Zwischen Runden“ (…/2160218226)
 - iOS bleibt im Testmodus (noch Google-Test-IDs), bis die iOS-App in AdMob angelegt ist

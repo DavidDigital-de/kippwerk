@@ -21,7 +21,12 @@ public class MainActivity extends BridgeActivity {
         // Musik darf direkt beim Start laufen (sonst blockiert die WebView Ton bis zum ersten Tippen)
         try { getBridge().getWebView().getSettings().setMediaPlaybackRequiresUserGesture(false); } catch (Exception ignored) {}
         // Inhalt darf neben die Kamera-Aussparung (sonst bleibt dort ein Streifen)
-        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
+        // (ab Android 11 der neue Modus ALWAYS – SHORT_EDGES ist seit Android 15 veraltet)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.R) {
+            WindowManager.LayoutParams lp = getWindow().getAttributes();
+            lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS;
+            getWindow().setAttributes(lp);
+        } else if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.P) {
             WindowManager.LayoutParams lp = getWindow().getAttributes();
             lp.layoutInDisplayCutoutMode = WindowManager.LayoutParams.LAYOUT_IN_DISPLAY_CUTOUT_MODE_SHORT_EDGES;
             getWindow().setAttributes(lp);

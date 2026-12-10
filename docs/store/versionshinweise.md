@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.2.7 (Build 96)
+
+<de-DE>
+Neu in KIPPWERK:
+• Das Werbebanner verdeckt keine Buttons mehr, z. B. „Zurück“ in den Einstellungen
+• Bessere Darstellung auf Android 15
+• Kleine Verbesserungen
+</de-DE>
+<en-US>
+New in KIPPWERK:
+• The ad banner no longer covers buttons, e.g. “Back” in settings
+• Better display on Android 15
+• Small improvements
+</en-US>
+
 ## v2.2.6 (Build 95) – Startversion
 
 <de-DE>

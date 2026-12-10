@@ -62,14 +62,20 @@ const Ads=(()=>{
     function mock(v){let m=document.getElementById('adMock');
       if(!m){m=document.createElement('div');m.id='adMock';m.innerHTML='<div><i>Anzeige</i><b>Testanzeige</b></div>';document.body.appendChild(m)}
       m.hidden=!v}
-    function apply(){const w=want();if(w===on)return;on=w;document.body.classList.toggle('adon',w);
-      if(window.KW_MOCK_ADS){mock(w);return}
+    // Platz für das Banner (body.adon) richtet sich nach dem, was das Banner WIRKLICH tut (Größen-Ereignis des Plugins),
+    // nicht nur nach dem Wunsch – so wird nie ein Button verdeckt, auch wenn das Banner später/unerwartet erscheint.
+    function apply(){const w=want();if(w===on)return;on=w;
+      if(window.KW_MOCK_ADS){document.body.classList.toggle('adon',w);mock(w);return}
       busy=busy.then(async()=>{try{
         if(w){if(!shown){await P.showBanner({adId:id('banner'),adSize:'ADAPTIVE_BANNER',position:'BOTTOM_CENTER',margin:0,isTesting:TEST});shown=true}else await P.resumeBanner()}
         else if(shown)await P.hideBanner();
-      }catch(e){document.body.classList.remove('adon');on=false}})}
+      }catch(e){on=false;shown=false}})}
     function start(){if(started)return;started=true;
-      if(P&&!window.KW_MOCK_ADS){try{P.addListener('bannerAdSizeChanged',s=>setH(s&&s.height));P.addListener('bannerAdFailedToLoad',()=>{document.body.classList.remove('adon');on=false;shown=false})}catch(e){}}
+      if(P&&!window.KW_MOCK_ADS){try{P.addListener('bannerAdSizeChanged',s=>{const h=(s&&s.height)||0;
+          if(h>0){setH(h);document.body.classList.add('adon');
+            if(!on)busy=busy.then(()=>P.hideBanner().catch(()=>{}))}            // sichtbar, obwohl hier keins sein soll → wieder ausblenden
+          else document.body.classList.remove('adon')});
+        P.addListener('bannerAdFailedToLoad',()=>{document.body.classList.remove('adon');on=false;shown=false})}catch(e){}}
       new MutationObserver(apply).observe(document.body,{subtree:true,attributes:true,attributeFilter:['class']});apply()}
     return{start,apply}})();
   if(window.KW_MOCK_ADS)setTimeout(()=>Banner.start(),0);

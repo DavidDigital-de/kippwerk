@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.2.7','Werbebanner verdeckt keine Buttons mehr (z. B. „Zurück“ in den Einstellungen) · Anzeige neben der Kamera-Aussparung für Android 15 angepasst'],
  ['2.2.6','Startversion: Werbung aktiv'],
  ['2.2.5','Werbebanner jetzt auch während des Spiels ganz unten – das Spielfeld passt sich an, nichts wird verdeckt'],
  ['2.2.4','Hauptmenü aufgeräumt: Datenschutz-Einstellungen (Werbung) jetzt nur noch unter ⚙ Einstellungen'],
