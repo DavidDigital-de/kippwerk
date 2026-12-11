@@ -94,10 +94,11 @@ function showMenu(){
   if(paused)$('resumeInfo').textContent=(mode==='daily'?`Tagesspiel ${dayLabel(dailyNo())} · noch ${movesLeft} Züge`:mode==='level'?`Etappe ${stg(lvNo)} · noch ${movesLeft} Züge`:`Endlos ${bLabel(BK)} · ${score.toLocaleString(LOC())} Punkte`);
   $('heroTag').textContent=paused?'Pause':'Kippen. Verbinden. Kettenreaktion.';
   $('homeVer').textContent=(document.querySelector('footer')||{}).textContent?.split('·').slice(0,2).join('·').trim()||'';
-  ['overOv','lvlOv','levelsOv','settingsOv','streakOv','loginOv','profOv','custOv'].forEach(i=>$(i).classList.add('hidden'));$('startOv').classList.remove('hidden');
+  ['overOv','lvlOv','levelsOv','settingsOv','streakOv','loginOv','profOv','custOv','friendsOv'].forEach(i=>$(i).classList.add('hidden'));$('startOv').classList.remove('hidden');
   try{renderAvatarChip();maybeShowLogin()}catch(e){}
   try{Cloud.onMenu()}catch(e){}
   try{Top5.refresh()}catch(e){}
+  try{setTimeout(()=>{Friends.showNote();Friends.sync()},300)}catch(e){}   // Freunde: Hinweise & Abgleich (nur wenn Freunde schon genutzt)
   try{Awards.check()}catch(e){}
 }
 $('dailyBtn').onclick=()=>start('daily');
@@ -127,7 +128,7 @@ function renderSettings(){renderSizeSegs();
   document.querySelectorAll('.seg[data-key]').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',settings[sg.dataset.key]===b.dataset.v)));
   $('privacyBtn2').style.display=Ads.privacyRequired?'':'none';
   renderGamesRow();
-  $('resetScores').textContent='🏆 Bestenliste löschen';$('resetLevels').textContent='🗺 Level-Fortschritt löschen';resetArm={};
+  $('resetScores').textContent='🏆 Bestenliste löschen';$('resetLevels').textContent='🗺 Level-Fortschritt löschen';$('resetFriends').textContent='👥 Freunde-Daten löschen';resetArm={};
 }
 function openSettings(from){
   settingsReturn=from;
@@ -163,6 +164,7 @@ function armReset(id,label,fn){
   setTimeout(()=>{if(resetArm[id]){resetArm[id]=false;$(id).textContent=label}},3000)}
 $('resetScores').onclick=()=>armReset('resetScores','🏆 Bestenliste löschen',()=>{scores={endless:[],daily:[]};saveScores();best=0;try{localStorage.removeItem('kippwerk_best')}catch(e){};render()});
 $('resetLevels').onclick=()=>armReset('resetLevels','🗺 Level-Fortschritt löschen',()=>{LP={};saveLP()});
+$('resetFriends').onclick=()=>armReset('resetFriends','👥 Freunde-Daten löschen',()=>{try{Friends.wipe()}catch(e){}});
 $('privacyBtn2').onclick=()=>Ads.privacy();
 function renderGamesRow(){$('gamesRow').style.display=Games.available?'':'none';$('gamesDiagRow').style.display=Games.available?'':'none';
   $('gamesName').textContent='🎮 '+Games.label;$('gamesState').textContent=Games.signedIn?('✓ angemeldet'+(Games.savesOn?' · ☁ '+(Cloud.last||'…'):'')):'Anmelden'}

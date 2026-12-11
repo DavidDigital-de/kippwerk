@@ -45,11 +45,13 @@
         <div class="home-chips"><button class="avachip" id="menuProfile" title="Profil" aria-label="Profil"></button><button class="streakchip" id="menuStreak" title="Deine Serie"><span class="fl">🔥</span><span id="menuStreakNum">0</span></button><span class="lifechip" id="menuLives" title="Extra-Leben (für ULTRA-Combos)" style="display:none">❤ <b id="menuLivesNum">0</b></span></div>
         <div class="home-icons">
           <button class="icon-btn" id="menuColl" title="Sammlung">🎨<span class="dot" id="collDot" style="display:none"></span></button>
+          <button class="icon-btn" id="menuFriends" title="Freunde">👥<span class="dot" id="frDot" style="display:none">!</span></button>
           <button class="icon-btn" id="menuScores" title="Bestenliste">🏆</button>
           <button class="icon-btn" id="menuSettings" title="Einstellungen">⚙</button>
         </div>
       </div>
       <button class="resume" id="resumeBtn" style="display:none"><span class="rs-play">▶</span><span class="rs-txt"><b>Weiterspielen</b><small id="resumeInfo"></small></span></button>
+      <div class="frnote" id="frNote" hidden></div>
       <div class="home-upper">
       <div class="hero">
         <div class="hero-word">KIPP<span>WERK</span></div>
@@ -75,7 +77,6 @@
         <div class="hl l" data-for="endlessBtn" style="grid-row:3"><b>Endlos</b><small id="endlessSub"></small><button class="szchip" id="sizePick" aria-haspopup="menu"><span id="endlessSize"></span> ▾</button></div>
         <div class="hl r" data-for="menuHelp" style="grid-row:3"><b>Hilfe</b></div>
       </div>
-      <div class="popmenu" id="popMenu" role="menu" hidden></div>
       <div class="updbar" id="updBar" hidden><span id="updTxt">Neue Version verfügbar</span><button class="btn lvl" id="updGo">Aktualisieren</button><button class="updno" id="updNo" aria-label="Später">✕</button></div>
       <div class="home-foot">
         <div class="home-ver" id="homeVer"></div>
@@ -176,6 +177,7 @@
       <div class="settings">
         <button class="set danger" id="resetScores">🏆 Bestenliste löschen</button>
         <button class="set danger" id="resetLevels">🗺 Level-Fortschritt löschen</button>
+        <button class="set danger" id="resetFriends">👥 Freunde-Daten löschen</button>
       </div>
       <button class="btn alt" id="closeSettings">FERTIG</button>
     </div>
@@ -316,6 +318,7 @@
           <p><b>🌍 Weltweit (App):</b> Bist du bei <b>Google Play Games</b> (Android) bzw. <b>Game Center</b> (iPhone) angemeldet, zeigt die Bestenliste direkt die <b>weltweite Rangliste</b> – mit Heute, Diese Woche und Gesamt, deinem Platz und Details wie Combo, Züge und Steine. Dein Spielername kommt dann aus deinem Profil. Deine besten Endlos-Runden je Feldgröße und dein gewertetes Tagesspiel werden automatisch eingetragen. Ohne Anmeldung (oder offline) siehst du die Ergebnisse auf diesem Gerät. Android und iPhone haben getrennte Ranglisten.</p>
           <p><b>🏆 Top 5 im Menü (App):</b> Bist du bei Google Play Games bzw. Game Center angemeldet, zeigt das Hauptmenü die besten 5 im Tagesspiel – umschaltbar zwischen Heute, Woche und Alle. Bist du nicht unter den ersten 5, steht deine Platzierung darunter. Antippen öffnet die ganze Rangliste. (Bei Google beginnt „Heute“ um 08:00 Uhr im Winter bzw. 09:00 Uhr im Sommer. Beim Tagesspiel zählt die Woche <b>Montag bis Sonntag</b> (dein bestes Ergebnis der Woche). Bei Endlos zählt die beste Runde von Montag bis Sonntag.)</p>
           <p><b>🎁 Belohnungen für die Rangliste:</b> Wer im Tagesspiel vorne liegt, bekommt nach Ablauf des Tages bzw. der Woche eine Belohnung: <b>Tagessieg</b> 👑 +1 ❤ · Tag Top 3 🥈 und Top 10 ⭐ als Abzeichen · <b>Wochensieg</b> 🏆 +3 ❤ · Woche Top 3 🥇 +1 ❤ · Woche Top 10 🎖. Gewertet wird der Platz, den die App zuletzt gesehen hat – öffne die App also ruhig noch einmal am Abend. Deine Erfolge stehen auf der 🔥 Serien-Seite.</p>
+          <p><b>👥 Freunde:</b> Über 👥 im Menü bekommst du deinen <b>Freundescode</b> (KIPP-……). Teile ihn oder gib den Code eines Freundes ein. Du siehst die <b>Serie</b> deiner Freunde und ob sie <b>heute gespielt</b> haben, vergleichst euch in der <b>Freundes-Rangliste</b> (Tagesspiel heute, jedes Endlos-Feld, Etappen-Sterne) und kannst sie mit ⚔️ <b>herausfordern</b>: Endlos-Rekord, Tagesspiel oder Etappe – die Herausforderung gilt 3 Tage. 3 Siege bringen das Abzeichen <b>Herausforderer</b>. Überholt dich ein Freund, erscheint ein Hinweis im Menü mit <b>Revanche</b>. Freunde-Daten löschen: ⚙ Einstellungen.</p>
           <p><b>☁ Spielstand auf mehreren Geräten:</b> Bist du bei Google Play Games bzw. Game Center angemeldet, speichert KIPPWERK Level, Sterne, Rekorde, Tagesspiele, Serie, Name und Einstellungen in deinem Konto. Auf einem anderen Gerät mit demselben Konto (Android ↔ Android, iPhone ↔ iPad) wird alles automatisch übernommen – dabei zählt immer das Bessere, nichts geht verloren. Auf dem iPhone muss dafür iCloud eingeschaltet sein.</p>
           <p><b>🎬 Rettung:</b> Feld voll oder keine Züge mehr? Ein freiwilliges Video räumt 6 Steine weg bzw. gibt 5 Extra-Züge (einmal pro Runde, nicht im Tagesspiel).</p>
         </section>
@@ -338,9 +341,15 @@
       </div>
       <div class="helpclose"><button class="btn" id="closeHelp">VERSTANDEN</button></div>
     </div>
+    <div class="overlay hidden" id="friendsOv">
+      <h2>👥 FREUNDE</h2>
+      <div class="tabs" id="frTabs"><button data-t="list" class="on">👥 Freunde</button><button data-t="rank">🏆 Rangliste</button><button data-t="ch">⚔️ Duelle<span id="frChN"></span></button></div>
+      <div id="frBody" class="fr-body"></div>
+      <button class="btn alt" id="closeFriends">SCHLIESSEN</button>
+    </div>
     <div class="overlay hidden" id="scoresOv">
       <h2>🏆 BESTENLISTE</h2>
-      <div class="tabs"><button id="tabEndless" class="on">∞ Endlos</button><button id="tabDaily">📅 Tagesspiel</button><button id="tabMine">🗓 Meine Tage</button></div>
+      <div class="tabs"><button id="tabEndless" class="on">∞ Endlos</button><button id="tabDaily">📅 Tagesspiel</button><button id="tabMine">🗓 Meine Tage</button><button id="tabFriends">👥 Freunde</button></div>
       <div class="subtabs" id="periodTabs" style="display:none"><button data-p="day">Heute</button><button data-p="yday" id="pYday" style="display:none">Gestern</button><button data-p="week">Woche (So–Sa)</button><button data-p="all">All the best</button></div>
       <div class="subtabs" id="sizeTabs"><button data-n="5">5×5</button><button data-n="6">6×6</button><button data-n="7">7×7</button><button data-n="8">8×8</button></div>
       <p class="hint" id="periodInfo" style="display:none;margin:0"></p>
@@ -356,7 +365,8 @@
   <div class="pad">
     <button data-d="L">⇦</button><button data-d="U">⇧</button><button data-d="D">⇩</button><button data-d="R">⇨</button>
   </div>
-  <footer>KIPPWERK v2.2.7 · Build 96 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
+  <div class="popmenu" id="popMenu" role="menu" hidden></div>
+  <footer>KIPPWERK v2.3.0 · Build 97 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
 </div>
 <script>
 <!-- @include i18n -->

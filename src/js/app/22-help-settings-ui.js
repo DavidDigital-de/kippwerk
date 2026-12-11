@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.3.0','Neu: Freunde! 👥 im Menü – Freunde per Freundescode hinzufügen, Serie und „heute gespielt“ sehen, eigene Freundes-Rangliste (Tagesspiel, jedes Endlos-Feld, Etappen-Sterne) und Herausforderungen (3 Tage). Hinweis im Menü, wenn dich ein Freund überholt – mit „Revanche“. Neues Abzeichen „Herausforderer“'],
  ['2.2.7','Werbebanner verdeckt keine Buttons mehr (z. B. „Zurück“ in den Einstellungen) · Anzeige neben der Kamera-Aussparung für Android 15 angepasst'],
  ['2.2.6','Startversion: Werbung aktiv'],
  ['2.2.5','Werbebanner jetzt auch während des Spiels ganz unten – das Spielfeld passt sich an, nichts wird verdeckt'],
@@ -340,6 +341,7 @@ $('overScoresBtn').onclick=()=>openScores(mode);
 $('tabEndless').onclick=()=>{scoresTab='endless';renderScores()};
 $('tabDaily').onclick=()=>{scoresTab='daily';renderScores()};
 $('tabMine').onclick=()=>{scoresTab='mine';renderScores()};
+$('tabFriends').onclick=()=>{try{Friends.open('rank')}catch(e){}};
 $('closeScores').onclick=()=>{$('scoresOv').classList.add('hidden');
   if(scoresReturn==='over')$('overOv').classList.remove('hidden');else if(scoresReturn==='start'||scoresReturn==='pause')showMenu()};
 $('helpBtn').onclick=()=>{if(busy)return;if(over){if(!document.querySelector('.overlay:not(.hidden)')){started=false;showMenu()}return}

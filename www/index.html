@@ -720,6 +720,48 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .ib-goal .bar i{display:block;height:100%;background:var(--c3);transition:width .3s}
 .ib-goal.ok{color:var(--c2)}.ib-goal.ok .bar i{background:var(--c2)}
 .ib-hint{color:var(--muted);font-size:12px;text-align:center}
+/* ---------- Freunde (v2.3) ---------- */
+#friendsOv{gap:10px}
+.fr-body{width:min(100%,420px);display:flex;flex-direction:column;gap:8px;align-items:stretch}
+.fr-body .stk-card{width:100%;box-sizing:border-box}
+.fr-body .hint{margin:4px 0;text-align:center}
+.fr-code{text-align:center}
+.fr-code b{display:block;font:700 26px "Space Grotesk",sans-serif;letter-spacing:.08em;color:var(--c3);margin:2px 0 8px}
+.fr-btns{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin-top:6px}
+.btn.sm{padding:7px 14px;font-size:13px;border-radius:10px}
+.fr-add{display:flex;gap:6px}
+.fr-add input{flex:1;min-width:0;background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:10px;padding:9px 12px;font:600 14px "Space Grotesk",sans-serif;text-transform:uppercase}
+.fr-add input::placeholder{text-transform:none;color:var(--muted)}
+.fr-add input:focus{outline:none;border-color:var(--c3)}
+.fr-h{font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:8px 2px 0;text-align:left}
+.fr-row{display:flex;align-items:center;gap:10px;padding:7px 4px;text-align:left}
+.fr-body>.fr-row{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:8px 10px}
+.stk-card .fr-row+.fr-row{border-top:1px solid var(--line)}
+.fr-row.me{background:color-mix(in srgb,var(--c3) 14%,transparent);border-radius:8px}
+.fr-in{border-color:var(--c3)!important}
+.fr-ava{width:28px;height:28px;border-radius:9px;flex:none;box-shadow:inset 0 -3px 0 rgba(0,0,0,.25)}
+.fr-n{flex:1;min-width:0;display:flex;flex-direction:column}
+.fr-n b{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.fr-n small{color:var(--muted);font-size:12px}
+.fr-rk{width:26px;text-align:center;font-weight:700;flex:none}
+.fr-v{font-variant-numeric:tabular-nums}.fr-v small{color:var(--muted);font-weight:400}
+.fr-ib{background:none;border:1px solid var(--line);color:var(--text);border-radius:9px;min-width:34px;height:34px;font-size:15px;cursor:pointer;flex:none}
+.fr-ib.rm{color:var(--muted);font-size:13px}
+.fr-ib.rm.arm{border-color:#ff5d73;color:#ff5d73;padding:0 8px;font-size:12px}
+.fr-rt{flex-wrap:wrap;justify-content:center}
+.fr-ok{color:var(--c2);font-weight:700;font-size:13px}.fr-bad{color:#ff5d73;font-weight:700;font-size:13px}
+.fr-ch .fr-btns{justify-content:flex-end}
+/* Hinweis im Menü (überholt / Herausforderung) */
+.frnote{display:flex;align-items:center;gap:8px;width:min(100%,420px);box-sizing:border-box;background:var(--panel);border:1px solid var(--c1);border-radius:14px;padding:8px 10px;margin:4px auto 0;animation:frIn .35s ease}
+.frnote.good{border-color:var(--c2)}
+.frnote[hidden]{display:none}
+.fn-ic{font-size:20px;flex:none}
+.fn-t{flex:1;min-width:0;display:flex;flex-direction:column;font-size:13px;text-align:left}
+.fn-t small{color:var(--muted);font-size:11px}
+@keyframes frIn{from{opacity:0;transform:translateY(-6px)}to{opacity:1;transform:none}}
+.fr-body .stk-card .fr-n small,.fr-body .stk-card .fr-row>small{display:block;text-transform:none;letter-spacing:0;font-size:12px;margin:0;color:var(--muted)}
+.fr-ch .fr-n{display:block}.fr-ch .fr-n b{display:inline}
+#frTabs button{white-space:nowrap;padding:8px 11px}
 /* Breite Bildschirme (PC, Tablet quer): Info-Leiste als Seitenleiste rechts neben dem Feld */
 .playrow{display:contents}
 @media (min-aspect-ratio:1/1) and (min-width:760px) and (min-height:520px){
@@ -783,11 +825,13 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
         <div class="home-chips"><button class="avachip" id="menuProfile" title="Profil" aria-label="Profil"></button><button class="streakchip" id="menuStreak" title="Deine Serie"><span class="fl">🔥</span><span id="menuStreakNum">0</span></button><span class="lifechip" id="menuLives" title="Extra-Leben (für ULTRA-Combos)" style="display:none">❤ <b id="menuLivesNum">0</b></span></div>
         <div class="home-icons">
           <button class="icon-btn" id="menuColl" title="Sammlung">🎨<span class="dot" id="collDot" style="display:none"></span></button>
+          <button class="icon-btn" id="menuFriends" title="Freunde">👥<span class="dot" id="frDot" style="display:none">!</span></button>
           <button class="icon-btn" id="menuScores" title="Bestenliste">🏆</button>
           <button class="icon-btn" id="menuSettings" title="Einstellungen">⚙</button>
         </div>
       </div>
       <button class="resume" id="resumeBtn" style="display:none"><span class="rs-play">▶</span><span class="rs-txt"><b>Weiterspielen</b><small id="resumeInfo"></small></span></button>
+      <div class="frnote" id="frNote" hidden></div>
       <div class="home-upper">
       <div class="hero">
         <div class="hero-word">KIPP<span>WERK</span></div>
@@ -813,7 +857,6 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
         <div class="hl l" data-for="endlessBtn" style="grid-row:3"><b>Endlos</b><small id="endlessSub"></small><button class="szchip" id="sizePick" aria-haspopup="menu"><span id="endlessSize"></span> ▾</button></div>
         <div class="hl r" data-for="menuHelp" style="grid-row:3"><b>Hilfe</b></div>
       </div>
-      <div class="popmenu" id="popMenu" role="menu" hidden></div>
       <div class="updbar" id="updBar" hidden><span id="updTxt">Neue Version verfügbar</span><button class="btn lvl" id="updGo">Aktualisieren</button><button class="updno" id="updNo" aria-label="Später">✕</button></div>
       <div class="home-foot">
         <div class="home-ver" id="homeVer"></div>
@@ -914,6 +957,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
       <div class="settings">
         <button class="set danger" id="resetScores">🏆 Bestenliste löschen</button>
         <button class="set danger" id="resetLevels">🗺 Level-Fortschritt löschen</button>
+        <button class="set danger" id="resetFriends">👥 Freunde-Daten löschen</button>
       </div>
       <button class="btn alt" id="closeSettings">FERTIG</button>
     </div>
@@ -1054,6 +1098,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
           <p><b>🌍 Weltweit (App):</b> Bist du bei <b>Google Play Games</b> (Android) bzw. <b>Game Center</b> (iPhone) angemeldet, zeigt die Bestenliste direkt die <b>weltweite Rangliste</b> – mit Heute, Diese Woche und Gesamt, deinem Platz und Details wie Combo, Züge und Steine. Dein Spielername kommt dann aus deinem Profil. Deine besten Endlos-Runden je Feldgröße und dein gewertetes Tagesspiel werden automatisch eingetragen. Ohne Anmeldung (oder offline) siehst du die Ergebnisse auf diesem Gerät. Android und iPhone haben getrennte Ranglisten.</p>
           <p><b>🏆 Top 5 im Menü (App):</b> Bist du bei Google Play Games bzw. Game Center angemeldet, zeigt das Hauptmenü die besten 5 im Tagesspiel – umschaltbar zwischen Heute, Woche und Alle. Bist du nicht unter den ersten 5, steht deine Platzierung darunter. Antippen öffnet die ganze Rangliste. (Bei Google beginnt „Heute“ um 08:00 Uhr im Winter bzw. 09:00 Uhr im Sommer. Beim Tagesspiel zählt die Woche <b>Montag bis Sonntag</b> (dein bestes Ergebnis der Woche). Bei Endlos zählt die beste Runde von Montag bis Sonntag.)</p>
           <p><b>🎁 Belohnungen für die Rangliste:</b> Wer im Tagesspiel vorne liegt, bekommt nach Ablauf des Tages bzw. der Woche eine Belohnung: <b>Tagessieg</b> 👑 +1 ❤ · Tag Top 3 🥈 und Top 10 ⭐ als Abzeichen · <b>Wochensieg</b> 🏆 +3 ❤ · Woche Top 3 🥇 +1 ❤ · Woche Top 10 🎖. Gewertet wird der Platz, den die App zuletzt gesehen hat – öffne die App also ruhig noch einmal am Abend. Deine Erfolge stehen auf der 🔥 Serien-Seite.</p>
+          <p><b>👥 Freunde:</b> Über 👥 im Menü bekommst du deinen <b>Freundescode</b> (KIPP-……). Teile ihn oder gib den Code eines Freundes ein. Du siehst die <b>Serie</b> deiner Freunde und ob sie <b>heute gespielt</b> haben, vergleichst euch in der <b>Freundes-Rangliste</b> (Tagesspiel heute, jedes Endlos-Feld, Etappen-Sterne) und kannst sie mit ⚔️ <b>herausfordern</b>: Endlos-Rekord, Tagesspiel oder Etappe – die Herausforderung gilt 3 Tage. 3 Siege bringen das Abzeichen <b>Herausforderer</b>. Überholt dich ein Freund, erscheint ein Hinweis im Menü mit <b>Revanche</b>. Freunde-Daten löschen: ⚙ Einstellungen.</p>
           <p><b>☁ Spielstand auf mehreren Geräten:</b> Bist du bei Google Play Games bzw. Game Center angemeldet, speichert KIPPWERK Level, Sterne, Rekorde, Tagesspiele, Serie, Name und Einstellungen in deinem Konto. Auf einem anderen Gerät mit demselben Konto (Android ↔ Android, iPhone ↔ iPad) wird alles automatisch übernommen – dabei zählt immer das Bessere, nichts geht verloren. Auf dem iPhone muss dafür iCloud eingeschaltet sein.</p>
           <p><b>🎬 Rettung:</b> Feld voll oder keine Züge mehr? Ein freiwilliges Video räumt 6 Steine weg bzw. gibt 5 Extra-Züge (einmal pro Runde, nicht im Tagesspiel).</p>
         </section>
@@ -1076,9 +1121,15 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
       </div>
       <div class="helpclose"><button class="btn" id="closeHelp">VERSTANDEN</button></div>
     </div>
+    <div class="overlay hidden" id="friendsOv">
+      <h2>👥 FREUNDE</h2>
+      <div class="tabs" id="frTabs"><button data-t="list" class="on">👥 Freunde</button><button data-t="rank">🏆 Rangliste</button><button data-t="ch">⚔️ Duelle<span id="frChN"></span></button></div>
+      <div id="frBody" class="fr-body"></div>
+      <button class="btn alt" id="closeFriends">SCHLIESSEN</button>
+    </div>
     <div class="overlay hidden" id="scoresOv">
       <h2>🏆 BESTENLISTE</h2>
-      <div class="tabs"><button id="tabEndless" class="on">∞ Endlos</button><button id="tabDaily">📅 Tagesspiel</button><button id="tabMine">🗓 Meine Tage</button></div>
+      <div class="tabs"><button id="tabEndless" class="on">∞ Endlos</button><button id="tabDaily">📅 Tagesspiel</button><button id="tabMine">🗓 Meine Tage</button><button id="tabFriends">👥 Freunde</button></div>
       <div class="subtabs" id="periodTabs" style="display:none"><button data-p="day">Heute</button><button data-p="yday" id="pYday" style="display:none">Gestern</button><button data-p="week">Woche (So–Sa)</button><button data-p="all">All the best</button></div>
       <div class="subtabs" id="sizeTabs"><button data-n="5">5×5</button><button data-n="6">6×6</button><button data-n="7">7×7</button><button data-n="8">8×8</button></div>
       <p class="hint" id="periodInfo" style="display:none;margin:0"></p>
@@ -1094,7 +1145,8 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
   <div class="pad">
     <button data-d="L">⇦</button><button data-d="U">⇧</button><button data-d="D">⇩</button><button data-d="R">⇨</button>
   </div>
-  <footer>KIPPWERK v2.2.7 · Build 96 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
+  <div class="popmenu" id="popMenu" role="menu" hidden></div>
+  <footer>KIPPWERK v2.3.0 · Build 97 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
 </div>
 <script>
 /* ===== Englische Übersetzung: deutscher Originaltext → Englisch ===== */
@@ -1191,6 +1243,26 @@ const I18N_EN=new Map(Object.entries(Object.assign({},I18N_NAMES,{
   '– kommt ab Level 3 dazu (im Endlos-Modus; auf 7×7 und 8×8 von Anfang an)':'– joins from level 3 (in Endless; on 7×7 and 8×8 from the start)',
   '– nur Endlos auf 7×7 und 8×8, ab Level 40':'– Endless on 7×7 and 8×8 only, from level 40'
 })));
+// Freunde (v2.3)
+[['👥 FREUNDE','👥 FRIENDS'],['👥 Freunde','👥 Friends'],['Freunde','Friends'],['🏆 Rangliste','🏆 Ranking'],['⚔️ Duelle','⚔️ Challenges'],['👥 Freunde-Daten löschen','👥 Delete friends data'],
+ ['Ablehnen','Decline'],['An dich','For you'],['Annehmen','Accept'],['Auch hinzufügen','Add back'],['Code eines Freundes, z. B. KIPP-7K3D9Q','Friend code, e.g. KIPP-7K3D9Q'],
+ ['Das ist dein eigener Code','That is your own code'],['Dein Freundescode','Your friend code'],['Deine Freunde','Your friends'],['Diesen Code gibt es nicht','This code does not exist'],
+ ['Dieses Tagesspiel ist schon vorbei','This daily game is already over'],['Ein Freundescode hat 6 Zeichen','A friend code has 6 characters'],['Entfernen','Remove'],['Entfernen?','Remove?'],
+ ['Etappen · Sterne','Stages · stars'],['Etappen','Stages'],['Feld noch nicht freigeschaltet','board not unlocked yet'],['Fordere Freunde über ⚔️ in der Freundesliste heraus.','Challenge friends with ⚔️ in your friends list.'],
+ ['Freund','Friend'],['Freunde-Daten gelöscht','Friends data deleted'],['Füge Freunde hinzu, um dich mit ihnen zu messen.','Add friends to compete with them.'],
+ ['Herausfordern mit …','Challenge with …'],['Herausfordern','Challenge'],['Herausforderung gesendet!','Challenge sent!'],['Herausforderung gewonnen','Challenge won'],['Herausforderung verloren','Challenge lost'],
+ ['Herausforderungen gelten 3 Tage. Gewinne zählen für das Abzeichen „Herausforderer“.','Challenges last 3 days. Wins count towards the “Challenger” badge.'],
+ ['Höchstens 100 Freunde','100 friends at most'],['Ihr seid schon befreundet','You are already friends'],['Keine Freunde-Daten vorhanden','No friends data stored'],
+ ['Keine Verbindung – Freunde werden geladen, sobald du online bist.','No connection – friends will load once you are online.'],['Keine Verbindung','No connection'],
+ ['Keine offenen Herausforderungen.','No open challenges.'],['Kopiert','Copied'],['Lädt …','Loading …'],['lädt …','loading …'],
+ ['Noch keine Freunde. Teile deinen Code oder gib den Code eines Freundes ein.','No friends yet. Share your code or enter a friend’s code.'],
+ ['Revanche','Rematch'],['Senden fehlgeschlagen','Sending failed'],['Spiel mit mir KIPPWERK! Mein Freundescode:','Play KIPPWERK with me! My friend code:'],
+ ['Spiel zuerst eine Runde – dann kannst du herausfordern','Play a round first – then you can challenge'],['Tagesspiel heute','Daily game today'],['Tagesspiel · Heute','Daily game · Today'],
+ ['Teilen','Share'],['Von dir gesendet','Sent by you'],['fordert dich heraus','challenges you'],['gegen','against'],['gestern zuletzt','last played yesterday'],['gewonnen','won'],
+ ['hat deine Herausforderung geschafft','beat your challenge'],['hat dich als Freund hinzugefügt','added you as a friend'],['hat dich überholt','overtook you'],
+ ['heute gespielt','played today'],['heute noch nicht','not yet today'],['ist jetzt dein Freund!','is now your friend!'],['noch nicht freigeschaltet','not unlocked yet'],
+ ['noch nicht','not yet'],['noch 0 Tage','0 days left'],['noch 1 Tag','1 day left'],['noch 2 Tage','2 days left'],['noch 3 Tage','3 days left'],['offen','open'],['abgelaufen','expired'],['schaffen','to reach'],['schlage','beat'],['statt deiner','instead of your'],['verloren','lost'],
+ ['Herausforderer','Challenger'],['3 Herausforderungen gegen Freunde gewonnen','Win 3 challenges against friends']].forEach(([a,b])=>I18N_EN.set(a,b));
 const I18N_PATS=(()=>{
   const N=s=>I18N_NAMES[s]||s;
   const num=s=>s.replace(/\.(?=\d{3}\b)/g,',');           // 3.050 → 3,050
@@ -1325,7 +1397,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <p><b>🏆 Leaderboard:</b> Top 10 in Endless per board size – <b>Today</b>, <b>Yesterday</b> (worldwide), <b>Week</b> (best round Monday to Sunday) or <b>All time</b>. The <b>daily game</b> has three lists: <b>Today</b> (today's game), <b>Week (Mon–Sun)</b> (points from Monday to Sunday added up – every day played counts, with number of days and best day) and <b>All-time best</b> (the best daily games ever) – each with your <b>player name</b>. Your name and your unique <b>player ID</b> (e.g. KW-1A2B-3C4D) are in ⚙. The short code after the name (#1A2B) tells players with the same name apart.</p>
 <p><b>🌍 Worldwide (app):</b> When you are signed in to <b>Google Play Games</b> (Android) or <b>Game Center</b> (iPhone), the leaderboard shows the <b>worldwide ranking</b> right away – today, this week and all time, with your rank and details like combo, moves and stones. Your player name then comes from your profile. Your best Endless rounds per board size and your scored daily game are entered automatically. Without signing in (or offline) you see the results on this device. Android and iPhone have separate leaderboards.</p>
 <p><b>🏆 Top 5 in the menu (app):</b> When you're signed in to Google Play Games or Game Center, the main menu shows the top 5 of the daily game – switchable between Today, Week and All. If you're not in the top 5, your rank is shown below. Tap to open the full leaderboard. (On Google, “Today” resets at midnight UTC-7. For the daily game the week runs <b>Monday to Sunday</b> (your best result of the week). For Endless the best round from Monday to Sunday counts.)</p>
-<p><b>🎁 Leaderboard rewards:</b> Top daily-game players get a reward when the day or week ends: <b>daily win</b> 👑 +1 ❤ · day top 3 🥈 and top 10 ⭐ as badges · <b>weekly win</b> 🏆 +3 ❤ · week top 3 🥇 +1 ❤ · week top 10 🎖. The rank the app saw last counts – so feel free to open the app again in the evening. Your achievements are on the 🔥 streak page.</p>
+<p><b>🎁 Leaderboard rewards:</b> Top daily-game players get a reward when the day or week ends: <b>daily win</b> 👑 +1 ❤ · day top 3 🥈 and top 10 ⭐ as badges · <b>weekly win</b> 🏆 +3 ❤ · week top 3 🥇 +1 ❤ · week top 10 🎖. The rank the app saw last counts – so feel free to open the app again in the evening. Your achievements are on the 🔥 streak page.</p><p><b>👥 Friends:</b> With 👥 in the menu you get your <b>friend code</b> (KIPP-……). Share it or enter a friend’s code. You see your friends’ <b>streak</b> and whether they <b>played today</b>, compare in the <b>friends ranking</b> (daily game today, every endless board, stage stars) and can <b>challenge</b> them with ⚔️: endless record, daily game or stage – a challenge lasts 3 days. 3 wins earn the <b>Challenger</b> badge. If a friend overtakes you, a notice with <b>Rematch</b> appears in the menu. Delete friends data: ⚙ Settings.</p>
 <p><b>☁ Progress on several devices:</b> When you're signed in to Google Play Games or Game Center, KIPPWERK saves levels, stars, records, daily games, streak, name and settings to your account. On another device with the same account (Android ↔ Android, iPhone ↔ iPad) everything is restored automatically – the better value always wins, nothing gets lost. On iPhone, iCloud must be turned on.</p>
 <p><b>🎬 Rescue:</b> Board full or out of moves? An optional video clears 6 stones or gives 5 extra moves (once per round, not in the daily game).</p></section>
 <section id="hSerie"><h3>🔥 Streak</h3>
@@ -1341,7 +1413,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <li>🪰 <b>Kippi</b>, the KIPPWERK fly, is your companion: drops by now and then, cheers your combos, reminds you of the daily game – and never gets in the way. Turn off in ⚙.</li>
 <li>🎵 The music speeds up as the game gets harder – boss stages have their own track.</li></ul></section>
 <section id="hNeu"><h3>What's new</h3><div id="helpChangelog"></div></section>`;
-const CHANGES_EN={'2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
+const CHANGES_EN={'2.3.0':'New: friends! 👥 in the menu – add friends with your friend code, see their streak and whether they played today, compare in your own friends ranking (daily game, every endless board, stage stars) and challenge them (3 days). Notice in the menu when a friend overtakes you – with “Rematch”. New badge “Challenger”','2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
  '1.22.0':'Endless on 7×7 and 8×8: rocks from level 30, a 6th color from level 40 (★ Orange)',
  '1.21.0':'Rewards for daily and weekly ranks (extra lives, badges) – leaderboard achievements on the streak page',
  '1.20.2':'History: MONSTER (×5, purple) and ULTRA (×6+, white) have their own colors; Endless shows “last 40 moves” again',
@@ -1966,6 +2038,7 @@ function handleBack(){
   if(open('loginOv')){closeLogin();return}
   if(open('custOv')){closeCustom();return}
   if(open('profOv')){closeProfile();return}
+  if(open('friendsOv')){Friends.close();return}
   if(open('scoresOv')){$('closeScores').click();return}
   if(open('settingsOv')){$('closeSettings').click();return}
   if(open('lvlOv')){$('lvlMap').style.display!=='none'?$('lvlMap').click():openLevels();return}
@@ -2526,7 +2599,7 @@ function levelWin(){
   setTimeout(musicSync,0);try{Fly.react('win')}catch(e){}
   over=true;busy=false;started=false;countRound();
   const st=movesLeft>=LV.stars[1]?3:movesLeft>=LV.stars[0]?2:1;
-  const prev=LP[lvNo]||0;if(st>prev){LP[lvNo]=st;saveLP();}setTimeout(()=>Unlocks.check(),900)   // Welt geschafft → Belohnung
+  const prev=LP[lvNo]||0;if(st>prev){LP[lvNo]=st;saveLP();}try{Friends.onResult({k:'l',no:lvNo,v:st})}catch(e){}setTimeout(()=>Unlocks.check(),900)   // Welt geschafft → Belohnung
   sfx.level();haptic('win');banner('GESCHAFFT!');
   const last=lvNo>=LEVELS.length;
   setTimeout(()=>showLvl({kicker:'GESCHAFFT!',title:'ETAPPE '+stg(lvNo),stars:st,goalsProg:true,
@@ -2624,6 +2697,7 @@ $('lvScroll').addEventListener('scroll',()=>mapSync(),{passive:true});
 function finishGame(reason){
   setTimeout(musicSync,0);
   if(mode==='endless')countRound();
+  try{if(mode==='endless')Friends.onResult({k:'e',b:BK,v:score});else if(mode==='daily'&&!practice)Friends.onResult({k:'d',v:score})}catch(e){}   // Freunde: Herausforderung/Profil
   $('finalScore').textContent=score.toLocaleString(LOC());
   const daily=mode==='daily';
   $('shareBox').style.display=$('shareBtn').style.display=daily?'':'none';
@@ -2795,10 +2869,11 @@ function showMenu(){
   if(paused)$('resumeInfo').textContent=(mode==='daily'?`Tagesspiel ${dayLabel(dailyNo())} · noch ${movesLeft} Züge`:mode==='level'?`Etappe ${stg(lvNo)} · noch ${movesLeft} Züge`:`Endlos ${bLabel(BK)} · ${score.toLocaleString(LOC())} Punkte`);
   $('heroTag').textContent=paused?'Pause':'Kippen. Verbinden. Kettenreaktion.';
   $('homeVer').textContent=(document.querySelector('footer')||{}).textContent?.split('·').slice(0,2).join('·').trim()||'';
-  ['overOv','lvlOv','levelsOv','settingsOv','streakOv','loginOv','profOv','custOv'].forEach(i=>$(i).classList.add('hidden'));$('startOv').classList.remove('hidden');
+  ['overOv','lvlOv','levelsOv','settingsOv','streakOv','loginOv','profOv','custOv','friendsOv'].forEach(i=>$(i).classList.add('hidden'));$('startOv').classList.remove('hidden');
   try{renderAvatarChip();maybeShowLogin()}catch(e){}
   try{Cloud.onMenu()}catch(e){}
   try{Top5.refresh()}catch(e){}
+  try{setTimeout(()=>{Friends.showNote();Friends.sync()},300)}catch(e){}   // Freunde: Hinweise & Abgleich (nur wenn Freunde schon genutzt)
   try{Awards.check()}catch(e){}
 }
 $('dailyBtn').onclick=()=>start('daily');
@@ -2828,7 +2903,7 @@ function renderSettings(){renderSizeSegs();
   document.querySelectorAll('.seg[data-key]').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',settings[sg.dataset.key]===b.dataset.v)));
   $('privacyBtn2').style.display=Ads.privacyRequired?'':'none';
   renderGamesRow();
-  $('resetScores').textContent='🏆 Bestenliste löschen';$('resetLevels').textContent='🗺 Level-Fortschritt löschen';resetArm={};
+  $('resetScores').textContent='🏆 Bestenliste löschen';$('resetLevels').textContent='🗺 Level-Fortschritt löschen';$('resetFriends').textContent='👥 Freunde-Daten löschen';resetArm={};
 }
 function openSettings(from){
   settingsReturn=from;
@@ -2864,6 +2939,7 @@ function armReset(id,label,fn){
   setTimeout(()=>{if(resetArm[id]){resetArm[id]=false;$(id).textContent=label}},3000)}
 $('resetScores').onclick=()=>armReset('resetScores','🏆 Bestenliste löschen',()=>{scores={endless:[],daily:[]};saveScores();best=0;try{localStorage.removeItem('kippwerk_best')}catch(e){};render()});
 $('resetLevels').onclick=()=>armReset('resetLevels','🗺 Level-Fortschritt löschen',()=>{LP={};saveLP()});
+$('resetFriends').onclick=()=>armReset('resetFriends','👥 Freunde-Daten löschen',()=>{try{Friends.wipe()}catch(e){}});
 $('privacyBtn2').onclick=()=>Ads.privacy();
 function renderGamesRow(){$('gamesRow').style.display=Games.available?'':'none';$('gamesDiagRow').style.display=Games.available?'':'none';
   $('gamesName').textContent='🎮 '+Games.label;$('gamesState').textContent=Games.signedIn?('✓ angemeldet'+(Games.savesOn?' · ☁ '+(Cloud.last||'…'):'')):'Anmelden'}
@@ -2897,6 +2973,7 @@ $('setRemind').onchange=async e=>{if(e.target.checked){const ok=await Reminder.e
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.3.0','Neu: Freunde! 👥 im Menü – Freunde per Freundescode hinzufügen, Serie und „heute gespielt“ sehen, eigene Freundes-Rangliste (Tagesspiel, jedes Endlos-Feld, Etappen-Sterne) und Herausforderungen (3 Tage). Hinweis im Menü, wenn dich ein Freund überholt – mit „Revanche“. Neues Abzeichen „Herausforderer“'],
  ['2.2.7','Werbebanner verdeckt keine Buttons mehr (z. B. „Zurück“ in den Einstellungen) · Anzeige neben der Kamera-Aussparung für Android 15 angepasst'],
  ['2.2.6','Startversion: Werbung aktiv'],
  ['2.2.5','Werbebanner jetzt auch während des Spiels ganz unten – das Spielfeld passt sich an, nichts wird verdeckt'],
@@ -3236,6 +3313,7 @@ $('overScoresBtn').onclick=()=>openScores(mode);
 $('tabEndless').onclick=()=>{scoresTab='endless';renderScores()};
 $('tabDaily').onclick=()=>{scoresTab='daily';renderScores()};
 $('tabMine').onclick=()=>{scoresTab='mine';renderScores()};
+$('tabFriends').onclick=()=>{try{Friends.open('rank')}catch(e){}};
 $('closeScores').onclick=()=>{$('scoresOv').classList.add('hidden');
   if(scoresReturn==='over')$('overOv').classList.remove('hidden');else if(scoresReturn==='start'||scoresReturn==='pause')showMenu()};
 $('helpBtn').onclick=()=>{if(busy)return;if(over){if(!document.querySelector('.overlay:not(.hidden)')){started=false;showMenu()}return}
@@ -3501,6 +3579,7 @@ const BADGES=[
   {id:'neuner',e:'🏔️',n:'Neuner-Profi',d:'Endlos 9×9 bis Level 40',pts:100,goal:40,val:()=>MaxLv.get('9')},
   {id:'zehner',e:'🪐',n:'Zehner-Legende',d:'Endlos 10×10 bis Level 40',pts:150,goal:40,val:()=>MaxLv.get('10')},
   {id:'ultra8',e:'💎',n:'ULTRA ×8',d:'Combo ×8 oder mehr',pts:50,goal:1,val:()=>0},
+  {id:'herausforderer',e:'⚔️',n:'Herausforderer',d:'3 Herausforderungen gegen Freunde gewonnen',pts:40,goal:3,val:()=>Friends.wins(),inc:true},
   {id:'wochensieger',e:'🗓️',n:'Wochensieger',d:'Platz 1 in der Tagesspiel-Woche (Mo–So)',pts:100,goal:1,val:()=>(Awards.all().w1||0)>0?1:0}];
 const Badges=(()=>{
   const K='kippwerk_badges';
@@ -3808,6 +3887,256 @@ $('updGo').onclick=()=>AppUpd.go();
 $('updNo').onclick=()=>AppUpd.skip();
 setTimeout(()=>AppUpd.check(),4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>AppUpd.check(),1500)});
+// ---------- Freunde (v2.3): Freundescode, Freundesliste, Freundes-Rangliste, Herausforderungen, Überholt-Hinweise ----------
+// Firebase per REST (anonyme Anmeldung + Firestore, Region Frankfurt) – ohne zusätzliche Bibliothek.
+// Datenschutz: Firebase wird erst genutzt, wenn die Freunde-Seite einmal geöffnet wurde.
+// Öffentliches Profil: Name, Freundescode, Serie, Tagesspiel heute, Endlos-Rekorde, Etappen-Sterne.
+const FB={key:'AIzaSyDaSqgs7MO2QrnZ0eGNJTNYiNBfBjNMvHY',pid:'kippwerk-82e67'};
+const Friends=(()=>{
+  const K='kippwerk_friends',FSB='https://firestore.googleapis.com/v1/projects/'+FB.pid+'/databases/(default)/documents';
+  const AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',CH_DAYS=3,MAXF=100;
+  let S={};try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(o&&typeof o==='object')S=o}catch(e){}
+  S.fb=S.fb||{};S.frc=S.frc||[];S.sent=S.sent||[];S.wins=S.wins||0;S.seen=S.seen||{};S.notes=S.notes||[];
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
+  const R={busy:false,last:0,lastPub:0,ok:false,err:'',friends:null,prof:{},inbox:[],tab:'list',rank:'daily',rmArm:null,active:null};
+  const tr=s=>I18N.tr(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+  const me=()=>S.fb.uid,on=()=>!!S.fb.uid;
+
+  // ---- Firebase REST ----
+  async function ft(u,o,ms){const c=new AbortController(),t=setTimeout(()=>c.abort(),ms||10000);try{return await fetch(u,Object.assign({},o,{signal:c.signal}))}finally{clearTimeout(t)}}
+  async function token(){const A=S.fb;if(A.idt&&A.exp>Date.now()+60000)return A.idt;let r,j;
+    if(A.rt){r=await ft('https://securetoken.googleapis.com/v1/token?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/x-www-form-urlencoded'},body:'grant_type=refresh_token&refresh_token='+encodeURIComponent(A.rt)});j=await r.json().catch(()=>({}));
+      if(r.ok){A.idt=j.id_token;A.rt=j.refresh_token;A.uid=j.user_id;A.exp=Date.now()+(+j.expires_in)*1000;save();return A.idt}
+      if(!/TOKEN_EXPIRED|USER_NOT_FOUND|INVALID_REFRESH_TOKEN|USER_DISABLED/.test((j.error&&j.error.message)||''))throw new Error('auth');delete A.rt}
+    r=await ft('https://identitytoolkit.googleapis.com/v1/accounts:signUp?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:'{"returnSecureToken":true}'});j=await r.json().catch(()=>({}));
+    if(!r.ok)throw new Error((j.error&&j.error.message)||'signup');
+    A.idt=j.idToken;A.rt=j.refreshToken;A.uid=j.localId;A.exp=Date.now()+(+j.expiresIn)*1000;A.code=null;save();return A.idt}
+  const V=v=>v==null?{nullValue:null}:typeof v==='boolean'?{booleanValue:v}:typeof v==='number'?(Number.isInteger(v)?{integerValue:String(v)}:{doubleValue:v}):typeof v==='string'?{stringValue:v}:Array.isArray(v)?{arrayValue:{values:v.map(V)}}:{mapValue:{fields:F(v)}};
+  function F(o){const f={};for(const k in o)if(o[k]!==undefined)f[k]=V(o[k]);return f}
+  const U=v=>!v?null:'stringValue'in v?v.stringValue:'integerValue'in v?+v.integerValue:'doubleValue'in v?v.doubleValue:'booleanValue'in v?v.booleanValue:'arrayValue'in v?(v.arrayValue.values||[]).map(U):'mapValue'in v?O(v.mapValue.fields||{}):null;
+  function O(f){const o={};for(const k in f)o[k]=U(f[k]);return o}
+  const doc=d=>Object.assign(O(d.fields||{}),{_id:d.name.split('/').pop()});
+  async function req(m,p,body){const t=await token();const r=await ft(FSB+p,{method:m,headers:{'Authorization':'Bearer '+t,'Content-Type':'application/json'},body:body?JSON.stringify(body):undefined});
+    if(r.status===404&&(m==='GET'||m==='DELETE'))return null;const j=await r.json().catch(()=>({}));
+    if(!r.ok){const e=new Error((j.error&&j.error.status)||('http '+r.status));e.code=r.status;throw e}return j}
+  const get=async p=>{const j=await req('GET',p);return j&&j.fields?doc(j):null};
+  const set=(p,o)=>req('PATCH',p,{fields:F(o)});
+  const add=(col,id,o)=>req('POST',col+(id?'?documentId='+encodeURIComponent(id):''),{fields:F(o)});
+  const del=p=>req('DELETE',p);
+  const list=async col=>{const j=await req('GET',col+'?pageSize=200');return(j&&j.documents||[]).map(doc)};
+
+  // ---- eigenes Profil ----
+  const myName=()=>{try{return String(profName()||'').slice(0,16)}catch(e){return playerName||''}};
+  const myDay=()=>{const d=loadDaily();return d&&!d.prac?+d.score||0:0};
+  const myBest=b=>{try{return bestFor(b)||0}catch(e){return 0}};
+  const lvDone=()=>Object.values(LP).filter(v=>v>0).length;
+  function profile(){const e={};for(const b of BOARDS){const v=myBest(b);if(v>0)e[b]=v}
+    return{n:myName(),code:S.fb.code||'',sk:ST&&ST.last&&ST.last>=addDays(todayKey(),-1)?ST.cur||0:0,sl:(ST&&ST.last)||'',dd:todayKey(),day:myDay(),e,stars:totalStars(),lv:lvDone(),ts:Date.now(),v:APP_VER}}
+  async function ensureCode(){if(S.fb.code)return S.fb.code;
+    for(let k=0;k<6;k++){let c='';for(let i=0;i<6;i++)c+=AB[(Math.random()*AB.length)|0];
+      try{await add('/codes',c,{uid:me()});S.fb.code=c;save();return c}catch(e){if(e.code!==409&&e.code!==403)throw e}}throw new Error('code')}
+  async function publish(){if(!on()||!S.fb.code)return;await set('/users/'+me(),profile());R.lastPub=Date.now()}
+  let pubT=null;function pubSoon(){if(!on()||!S.fb.code)return;clearTimeout(pubT);pubT=setTimeout(()=>publish().catch(()=>{}),3000)}
+
+  // ---- Abgleich ----
+  async function sync(force){if(R.busy)return;if(!force&&!on())return;if(!force&&Date.now()-R.last<90000)return;
+    R.busy=true;R.last=Date.now();
+    try{await token();await ensureCode();if(force||Date.now()-R.lastPub>60000)await publish();
+      R.friends=(await list('/users/'+me()+'/friends')).map(f=>({uid:f._id,n:f.n||''}));S.frc=R.friends.slice(0,MAXF);
+      const gone=[];await Promise.all(R.friends.map(async f=>{try{const p=await get('/users/'+f.uid);if(p)R.prof[f.uid]=p;else gone.push(f.uid)}catch(e){}}));
+      for(const g of gone){del('/users/'+me()+'/friends/'+g).catch(()=>{});delete R.prof[g]}   // Freund hat seine Daten gelöscht
+      R.friends=R.friends.filter(f=>!gone.includes(f.uid));
+      R.inbox=(await list('/users/'+me()+'/inbox')).sort((a,b)=>(b.ts||0)-(a.ts||0));
+      await handleInbox();watch();R.ok=true;R.err='';save()}
+    catch(e){R.err=String(e&&e.message||e)}
+    finally{R.busy=false;badge();if(isOpen())render()}}
+  const isFriend=uid=>(R.friends||S.frc).some(f=>f.uid===uid);
+  async function send(uid,type,data,id){return add('/users/'+uid+'/inbox',id,Object.assign({type,from:me(),n:myName(),ts:Date.now()},data||{}))}
+  async function handleInbox(){const keep=[];
+    for(const it of R.inbox){
+      if(it.type==='add'&&isFriend(it.from)){del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
+      if(it.type==='chres'){const s=S.sent.find(x=>x.id===it.cid);
+        if(s&&s.st==='open'&&it.exp){s.st='exp'}else if(s&&s.st==='open'){s.st=it.won?'lost':'won';s.val=it.val||0;if(!it.won){S.wins++;note({k:'chwin',n:it.n});try{Badges.check()}catch(e){}}else note({k:'chlost',n:it.n,val:it.val})}
+        del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
+      if(it.type==='ch'&&it.exp&&it.exp<Date.now()){   // abgelaufen → als verloren melden
+        send(it.from,'chres',{cid:it.cid,won:false,val:0,exp:1}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
+      keep.push(it)}
+    R.inbox=keep;
+    for(const s of S.sent)if(s.st==='open'&&s.exp&&s.exp+864e5<Date.now())s.st='exp';   // keine Antwort → abgelaufen (zählt nicht)
+    save()}
+  // Überholt-Hinweise: Tagesspiel heute und Endlos-Rekorde der Felder, die du gespielt hast
+  function watch(){const t=todayKey(),d=myDay();const seen=S.seen[t]=S.seen[t]||{};
+    for(const k in S.seen)if(k!==t&&k!=='e')delete S.seen[k];const se=S.seen.e=S.seen.e||{};
+    for(const f of R.friends||[]){const p=R.prof[f.uid];if(!p)continue;const nm=p.n||f.n||'?';
+      if(d>0&&p.dd===t&&+p.day>d&&!(seen[f.uid]>d))note({k:'day',n:nm,a:+p.day,b:d});
+      if(p.dd===t)seen[f.uid]=Math.max(seen[f.uid]||0,+p.day||0);
+      for(const b of BOARDS){const mine=myBest(b),his=+(p.e&&p.e[b])||0,key=f.uid+'|'+b;
+        if(mine>0&&his>mine&&!((se[key]||0)>mine)&&se[key]!==undefined)note({k:'e',n:nm,b,a:his,c:mine});
+        se[key]=his}}}
+  function note(x){x.id=Date.now()+Math.random();S.notes.unshift(x);S.notes=S.notes.slice(0,5);save();showNote()}
+
+  // ---- Hinweis im Menü ----
+  function showNote(){const el=$('frNote');if(!el)return;const x=S.notes[0];if(!x||$('startOv').classList.contains('hidden')){el.hidden=true;return}
+    let ic='🏁',t='',s='',btn='';
+    if(x.k==='day'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Tagesspiel')} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.b)}`}
+    else if(x.k==='e'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.c)}`;btn=`<button class="btn sm" data-fa="rev" data-b="${x.b}">${tr('Revanche')}</button>`}
+    else if(x.k==='chwin'){ic='🏆';t=tr('Herausforderung gewonnen');s=`${tr('gegen')} ${esc(x.n)}`}
+    else if(x.k==='chlost'){ic='⚔️';t=`<b>${esc(x.n)}</b> ${tr('hat deine Herausforderung geschafft')}`;s=x.val?fmt(x.val):''}
+    el.innerHTML=`<span class="fn-ic">${ic}</span><span class="fn-t"><span>${t}</span><small>${s}</small></span>${btn}<button class="btn sm alt" data-fa="ok">OK</button>`;
+    el.className='frnote'+(x.k==='chwin'?' good':'');el.hidden=false}
+  document.addEventListener('click',e=>{const b=e.target.closest('#frNote [data-fa]');if(!b)return;const x=S.notes.shift();save();
+    if(b.dataset.fa==='rev'&&x&&boardOpen(x.b)){settings.size=x.b;saveSettings();showNote();start('endless');return}showNote()});
+
+  // ---- Freunde hinzufügen / entfernen ----
+  const norm=c=>{c=String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.startsWith('KIPP'))c=c.slice(4);return c};
+  const fmtCode=c=>c?'KIPP-'+c:'KIPP-······';
+  async function addUid(uid){if(uid===me()){toast(tr('Das ist dein eigener Code'));return false}
+    if(isFriend(uid)){toast(tr('Ihr seid schon befreundet'));return false}
+    if((R.friends||S.frc).length>=MAXF){toast(tr('Höchstens 100 Freunde'));return false}
+    let p=null;try{p=await get('/users/'+uid)}catch(e){}
+    await set('/users/'+me()+'/friends/'+uid,{n:(p&&p.n)||'',ts:Date.now()});
+    try{await send(uid,'add',{},'a_'+me())}catch(e){if(e.code!==409&&e.code!==403)throw e}
+    (R.friends||(R.friends=[])).push({uid,n:(p&&p.n)||''});if(p)R.prof[uid]=p;S.frc=R.friends.slice(0,MAXF);save();
+    try{sfx.level()}catch(e){}toast('👥 '+((p&&p.n)||tr('Freund'))+' '+tr('ist jetzt dein Freund!'));return true}
+  async function addCode(raw){const c=norm(raw);if(c.length!==6){toast(tr('Ein Freundescode hat 6 Zeichen'));return}
+    if(c===S.fb.code){toast(tr('Das ist dein eigener Code'));return}
+    try{const d=await get('/codes/'+c);if(!d||!d.uid){toast(tr('Diesen Code gibt es nicht'));return}
+      if(await addUid(d.uid)){$('frCodeIn').value='';render()}}catch(e){toast(tr('Keine Verbindung'))}}
+  async function remove(uid){try{await del('/users/'+me()+'/friends/'+uid)}catch(e){toast(tr('Keine Verbindung'));return}
+    R.friends=(R.friends||S.frc).filter(f=>f.uid!==uid);S.frc=R.friends.slice();save();render()}
+  function share(){const c=fmtCode(S.fb.code),txt=tr('Spiel mit mir KIPPWERK! Mein Freundescode:')+' '+c+'\nhttps://play.google.com/store/apps/details?id=de.daviddigital.kippwerk';
+    try{const C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&((C.Plugins&&C.Plugins.Share)||(C.registerPlugin&&C.registerPlugin('Share')));if(P){P.share({title:'KIPPWERK',text:txt,dialogTitle:tr('Teilen')}).catch(()=>{});return}}catch(e){}
+    if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
+    try{navigator.clipboard.writeText(txt);toast(tr('Kopiert'))}catch(e){}}
+
+  // ---- Herausforderungen ----
+  const CHK={e:'Endlos',d:'Tagesspiel',l:'Etappe'};
+  function chLabel(c){return c.k==='e'?tr('Endlos')+' '+bLabel(c.b)+' · '+tr('schlage')+' '+fmt(c.t)
+    :c.k==='d'?tr('Tagesspiel')+' '+tr('heute')+' · '+tr('schlage')+' '+fmt(c.t)
+    :tr('Etappe')+' '+stg(c.no)+' · '+'★'.repeat(c.t)+' '+tr('schaffen')}
+  function chOptions(){const o=[],b=curBoard(),bb=myBest(b);
+    if(bb>0)o.push({v:'e',t:'∞ '+tr('Endlos')+' '+bLabel(b)+' · '+fmt(bb)});
+    for(const x of BOARDS)if(x!==b&&myBest(x)>0&&o.length<4)o.push({v:'e'+x,t:'∞ '+tr('Endlos')+' '+bLabel(x)+' · '+fmt(myBest(x))});
+    const d=myDay();if(d>0)o.push({v:'d',t:'📅 '+tr('Tagesspiel heute')+' · '+fmt(d)});
+    let n=0;for(let i=LEVELS.length;i>=1;i--)if(LP[i]){n=i;break}
+    if(n)o.push({v:'l',t:'🗺 '+tr('Etappe')+' '+stg(n)+' · '+'★'.repeat(LP[n])});return{o,n}}
+  function challenge(uid,anchor){const {o,n}=chOptions();
+    if(!o.length){toast(tr('Spiel zuerst eine Runde – dann kannst du herausfordern'));return}
+    PopMenu.open(anchor,[{sep:1,t:tr('Herausfordern mit …')},...o],v=>{let c;
+      if(v==='d')c={k:'d',t:myDay(),day:todayKey()};else if(v==='l')c={k:'l',no:n,t:LP[n]};
+      else{const b=v==='e'?curBoard():v.slice(1);c={k:'e',b,t:myBest(b)}}
+      sendCh(uid,c)})}
+  async function sendCh(uid,c){const cid=me().slice(0,6)+Date.now().toString(36),exp=Date.now()+CH_DAYS*864e5;
+    try{await send(uid,'ch',Object.assign({cid,exp},c),'c_'+cid)}catch(e){toast(tr('Senden fehlgeschlagen'));return}
+    const p=R.prof[uid],f=(R.friends||S.frc).find(x=>x.uid===uid)||{};
+    S.sent.unshift(Object.assign({id:cid,to:uid,n:(p&&p.n)||f.n||'?',exp,st:'open',ts:Date.now()},c));S.sent=S.sent.slice(0,30);save();
+    toast('⚔️ '+tr('Herausforderung gesendet!'));render()}
+  function accept(it){
+    if(it.k==='d'&&it.day!==todayKey()){toast(tr('Dieses Tagesspiel ist schon vorbei'));return}
+    if(it.k==='e'&&!boardOpen(it.b)){toast(bLabel(it.b)+': '+tr('Feld noch nicht freigeschaltet'));return}
+    if(it.k==='l'&&it.no>unlocked()){toast(tr('Etappe')+' '+stg(it.no)+': '+tr('noch nicht freigeschaltet'));return}
+    R.active=it;closeFr();
+    if(it.k==='d'){const d=loadDaily();if(d&&!d.prac){onResult({k:'d',v:+d.score||0});showMenu();return}start('daily')}   // schon gespielt → gilt das erste Ergebnis
+    else if(it.k==='e'){settings.size=it.b;saveSettings();start('endless')}
+    else levelIntro(it.no)}
+  async function decline(it){try{await send(it.from,'chres',{cid:it.cid,won:false,val:0})}catch(e){}
+    try{await del('/users/'+me()+'/inbox/'+it._id)}catch(e){}R.inbox=R.inbox.filter(x=>x!==it);badge();render()}
+  // Ergebnis einer Runde: angenommene Herausforderung auswerten (Endlos/Tagesspiel: eine Runde; Etappe: geschafft mit genug Sternen)
+  function onResult(r){pubSoon();const it=R.active;if(!it||it.k!==r.k)return;
+    if(r.k==='e'&&String(r.b)!==String(it.b))return;if(r.k==='l'&&r.no!==it.no)return;
+    const won=r.k==='l'?r.v>=it.t:r.v>it.t;
+    if(r.k==='l'&&!won)return;                                   // Etappe: weiter versuchen
+    R.active=null;send(it.from,'chres',{cid:it.cid,won,val:r.v}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});
+    R.inbox=R.inbox.filter(x=>x._id!==it._id);badge();
+    if(won){S.wins++;save();setTimeout(()=>{toast('🏆 '+tr('Herausforderung gewonnen')+' – '+tr('gegen')+' '+(it.n||'?'));try{Badges.check()}catch(e){}},1400)}
+    else setTimeout(()=>toast('⚔️ '+tr('Herausforderung verloren')+' – '+(it.n||'?')+': '+fmt(it.t)),1400)}
+
+  // ---- Oberfläche ----
+  const isOpen=()=>!$('friendsOv').classList.contains('hidden');
+  let ret=null;
+  function openFr(tab){ret=!$('startOv').classList.contains('hidden')?'start':!$('scoresOv').classList.contains('hidden')?'scores':'start';
+    ['startOv','scoresOv'].forEach(i=>$(i).classList.add('hidden'));if(tab)R.tab=tab;render();$('friendsOv').classList.remove('hidden');$('friendsOv').scrollTop=0;sync(true)}
+  function closeFr(){$('friendsOv').classList.add('hidden');R.rmArm=null;if(ret==='scores')$('scoresOv').classList.remove('hidden');else showMenu()}
+  function badge(){const n=R.inbox.filter(i=>i.type==='ch'||i.type==='add').length,d=$('frDot');if(d)d.style.display=n?'':'none'}
+  const pStreak=p=>p&&p.sl&&p.sl>=addDays(todayKey(),-1)?+p.sk||0:0;
+  const played=p=>p&&p.dd===todayKey()&&+p.day>0;
+  const ava=(s)=>{const C=['var(--c0)','var(--c1)','var(--c2)','var(--c3)','var(--c4)'];let h=0;for(const ch of String(s||''))h=(h*31+ch.charCodeAt(0))|0;return C[Math.abs(h)%5]};
+  function render(){const b=$('frBody');if(!b)return;
+    document.querySelectorAll('#frTabs button').forEach(x=>x.classList.toggle('on',x.dataset.t===R.tab));
+    const n=R.inbox.filter(i=>i.type==='ch').length;$('frChN').textContent=n?' ('+n+')':'';
+    let h='';
+    if(!R.ok&&R.err&&!(R.friends||S.frc).length)h+=`<p class="hint">${tr('Keine Verbindung – Freunde werden geladen, sobald du online bist.')}</p>`;
+    else if(R.busy&&!R.friends&&!S.frc.length)h+=`<p class="hint">${tr('Lädt …')}</p>`;
+    if(R.tab==='list')h+=renderList();else if(R.tab==='rank')h+=renderRank();else h+=renderCh();
+    b.innerHTML=h}
+  function renderList(){const L=R.friends||S.frc;let h='';
+    h+=`<div class="stk-card fr-code"><small>${tr('Dein Freundescode')}</small><b>${fmtCode(S.fb.code)}</b>
+      <div class="fr-btns"><button class="btn sm" data-fa="share">↗ ${tr('Teilen')}</button></div></div>`;
+    h+=`<div class="fr-add"><input id="frCodeIn" maxlength="12" autocomplete="off" placeholder="${tr('Code eines Freundes, z. B. KIPP-7K3D9Q')}"><button class="btn sm" data-fa="addc">+</button></div>`;
+    const req=R.inbox.filter(i=>i.type==='add');
+    if(req.length)h+=req.map(it=>`<div class="fr-row fr-in"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b><small>${tr('hat dich als Freund hinzugefügt')}</small></span><button class="btn sm" data-fa="addb" data-u="${it.from}">${tr('Auch hinzufügen')}</button></div>`).join('');
+    h+=`<div class="fr-h">${tr('Deine Freunde')} (${L.length})</div>`;
+    if(!L.length)return h+`<p class="hint">${tr('Noch keine Freunde. Teile deinen Code oder gib den Code eines Freundes ein.')}</p>`;
+    return h+L.map(f=>{const p=R.prof[f.uid],nm=(p&&p.n)||f.n||'?',sk=pStreak(p);
+      const sub=p?`🔥 ${sk} · ${played(p)?tr('heute gespielt'):p.dd===addDays(todayKey(),-1)?tr('gestern zuletzt'):tr('heute noch nicht')}`:tr('lädt …');
+      return `<div class="fr-row"><span class="fr-ava" style="background:${ava(f.uid)}"></span><span class="fr-n"><b>${esc(nm)}</b><small>${sub}</small></span>
+        <button class="fr-ib" data-fa="ch" data-u="${f.uid}" aria-label="${tr('Herausfordern')}">⚔️</button><button class="fr-ib rm${R.rmArm===f.uid?' arm':''}" data-fa="rm" data-u="${f.uid}" aria-label="${tr('Entfernen')}">${R.rmArm===f.uid?tr('Entfernen?'):'✕'}</button></div>`}).join('')}
+  function renderRank(){const L=R.friends||S.frc,t=todayKey();
+    const rb=R.rank.startsWith('e')?R.rank.slice(1):null;
+    const used=BOARDS.filter(b=>myBest(b)>0||L.some(f=>R.prof[f.uid]&&R.prof[f.uid].e&&R.prof[f.uid].e[b]));
+    let h=`<div class="subtabs fr-rt"><button data-rk="daily" class="${R.rank==='daily'?'on':''}">📅 ${tr('Heute')}</button>`+
+      used.map(b=>`<button data-rk="e${b}" class="${R.rank==='e'+b?'on':''}">∞ ${bLabel(b)}</button>`).join('')+
+      `<button data-rk="lv" class="${R.rank==='lv'?'on':''}">🗺 ${tr('Etappen')}</button></div>`;
+    const val=(p,isMe)=>R.rank==='daily'?(isMe?myDay():(p&&p.dd===t?+p.day||0:0)):R.rank==='lv'?(isMe?totalStars():+(p&&p.stars)||0):(isMe?myBest(rb):+(p&&p.e&&p.e[rb])||0);
+    const rows=[{me:1,n:tr('Du'),v:val(null,1),u:me()||'me'}].concat(L.map(f=>{const p=R.prof[f.uid];return{n:(p&&p.n)||f.n||'?',v:val(p,0),u:f.uid}}));
+    rows.sort((a,b)=>b.v-a.v);let r=0,lastV=null;
+    h+=`<div class="stk-card fr-rank"><small>${R.rank==='daily'?tr('Tagesspiel · Heute'):R.rank==='lv'?tr('Etappen · Sterne'):tr('Endlos')+' '+bLabel(rb)+' · '+tr('Rekord')}</small>`+
+      rows.map((x,i)=>{if(x.v!==lastV){r=i+1;lastV=x.v}const md=x.v>0?(r===1?'🥇':r===2?'🥈':r===3?'🥉':r+'.'):'–';
+        return `<div class="fr-row${x.me?' me':''}"><span class="fr-rk">${md}</span><span class="fr-ava" style="background:${x.me?'var(--c3)':ava(x.u)}"></span><span class="fr-n"><b>${esc(x.n)}</b></span><b class="fr-v">${x.v>0?fmt(x.v)+(R.rank==='lv'?' ★':''):`<small>${tr('noch nicht')}</small>`}</b></div>`}).join('')+`</div>`;
+    if(!L.length)h+=`<p class="hint">${tr('Füge Freunde hinzu, um dich mit ihnen zu messen.')}</p>`;
+    return h}
+  function renderCh(){const inc=R.inbox.filter(i=>i.type==='ch');let h='';
+    h+=`<div class="fr-h">${tr('An dich')}</div>`;
+    h+=inc.length?inc.map(it=>{const left=Math.max(0,Math.ceil((it.exp-Date.now())/864e5));
+      return `<div class="stk-card fr-ch"><div class="fr-row"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b> ${tr('fordert dich heraus')}<small>${chLabel(it)} · ${tr('noch '+left+' '+(left===1?'Tag':'Tage'))}</small></span></div>
+        <div class="fr-btns"><button class="btn sm" data-fa="acc" data-i="${it._id}">⚔️ ${tr('Annehmen')}</button><button class="btn sm alt" data-fa="dec" data-i="${it._id}">${tr('Ablehnen')}</button></div></div>`}).join('')
+      :`<p class="hint">${tr('Keine offenen Herausforderungen.')}</p>`;
+    h+=`<div class="fr-h">${tr('Von dir gesendet')}</div>`;
+    h+=S.sent.length?`<div class="stk-card">`+S.sent.slice(0,10).map(s=>{const st=s.st==='won'?`<span class="fr-ok">${tr('gewonnen')}</span>`:s.st==='lost'?`<span class="fr-bad">${tr('verloren')}</span>`:s.st==='exp'?`<small>${tr('abgelaufen')}</small>`:`<small>${tr('offen')}</small>`;
+      return `<div class="fr-row"><span class="fr-ava" style="background:${ava(s.to)}"></span><span class="fr-n"><b>${esc(s.n)}</b><small>${chLabel(s)}</small></span>${st}</div>`}).join('')+`</div>`
+      :`<p class="hint">${tr('Fordere Freunde über ⚔️ in der Freundesliste heraus.')}</p>`;
+    h+=`<p class="hint">${tr('Herausforderungen gelten 3 Tage. Gewinne zählen für das Abzeichen „Herausforderer“.')}</p>`;
+    return h}
+  // Klicks
+  document.addEventListener('click',e=>{const t=e.target.closest('#friendsOv [data-fa],#friendsOv [data-rk],#frTabs [data-t]');if(!t)return;
+    if(t.dataset.t){R.tab=t.dataset.t;render();return}
+    if(t.dataset.rk){R.rank=t.dataset.rk;render();return}
+    const a=t.dataset.fa,u=t.dataset.u,it=t.dataset.i&&R.inbox.find(x=>x._id===t.dataset.i);
+    if(a==='share')share();
+    else if(a==='addc')addCode($('frCodeIn').value);
+    else if(a==='addb')addUid(u).then(()=>{const x=R.inbox.find(i=>i.type==='add'&&i.from===u);if(x){del('/users/'+me()+'/inbox/'+x._id).catch(()=>{});R.inbox=R.inbox.filter(i=>i!==x)}badge();render()}).catch(()=>toast(tr('Keine Verbindung')));
+    else if(a==='ch')challenge(u,t);
+    else if(a==='rm'){if(R.rmArm===u){R.rmArm=null;remove(u)}else{R.rmArm=u;render();setTimeout(()=>{if(R.rmArm===u){R.rmArm=null;render()}},3000)}}
+    else if(a==='acc'&&it)accept(it);
+    else if(a==='dec'&&it)decline(it)});
+  document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target&&e.target.id==='frCodeIn')addCode(e.target.value)});
+
+  // ---- Daten löschen (Einstellungen) ----
+  async function wipe(){if(!on()){toast(tr('Keine Freunde-Daten vorhanden'));return}
+    try{const u=me();
+      for(const f of await list('/users/'+u+'/friends').catch(()=>[]))await del('/users/'+u+'/friends/'+f._id).catch(()=>{});
+      for(const i of await list('/users/'+u+'/inbox').catch(()=>[]))await del('/users/'+u+'/inbox/'+i._id).catch(()=>{});
+      if(S.fb.code)await del('/codes/'+S.fb.code).catch(()=>{});
+      await del('/users/'+u).catch(()=>{});
+      const t=await token();await ft('https://identitytoolkit.googleapis.com/v1/accounts:delete?key='+FB.key,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({idToken:t})});
+      S={fb:{},frc:[],sent:[],wins:0,seen:{},notes:[]};save();R.friends=null;R.prof={};R.inbox=[];R.ok=false;badge();toast(tr('Freunde-Daten gelöscht'))}
+    catch(e){toast(tr('Keine Verbindung'))}}
+
+  $('menuFriends').onclick=()=>openFr();
+  $('closeFriends').onclick=closeFr;
+  if(on())setTimeout(()=>sync(),2500);
+  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+})();
 // ---------- Spielstand in der Cloud (geräteübergreifend, gleiche Plattform) ----------
 // Lesen → zusammenführen (es zählt jeweils das Bessere) → lokal übernehmen → zurückschreiben.
 const Cloud=(()=>{
@@ -4052,7 +4381,7 @@ const Fly=(()=>{
 try{if(localStorage.getItem('kippwerk_i18n_collect'))I18N.collect(true)}catch(e){}
 I18N.init(settings.lang,I18N_EN,I18N_PATS);applyLang(true);
 applyKippi();collBadge();setTimeout(()=>{Unlocks.check();applyKippi()},2500);setTimeout(newsAfterUpdate,1200);   // Feiertage, Welten, Serie … (Toast bei Neuem)
-window.__kw={unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,filled:grid.filter(Boolean).length,
+window.__kw={friends:Friends,bestFor,curBoard,showMenu,get mode(){return mode},unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,filled:grid.filter(Boolean).length,
   layout:grid.map(t=>t?t.color:'-').join(''),queue:nextQ.join('')}}};
 })();
 </script>

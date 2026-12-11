@@ -1,5 +1,26 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.3.0 (Build 97) – Freunde
+
+<de-DE>
+Neu in KIPPWERK: Freunde! 👥
+• Freunde per Freundescode hinzufügen
+• Serie deiner Freunde sehen und ob sie heute gespielt haben
+• Eigene Freundes-Rangliste: Tagesspiel, Endlos, Etappen
+• Freunde herausfordern ⚔️ – wer schafft mehr?
+• Hinweis, wenn dich ein Freund überholt – mit Revanche
+• Neues Abzeichen „Herausforderer“
+</de-DE>
+<en-US>
+New in KIPPWERK: Friends! 👥
+• Add friends with your friend code
+• See your friends’ streaks and whether they played today
+• Your own friends ranking: daily game, endless, stages
+• Challenge your friends ⚔️ – who scores more?
+• Notice when a friend overtakes you – with a rematch
+• New badge “Challenger”
+</en-US>
+
 ## v2.2.7 (Build 96)
 
 <de-DE>

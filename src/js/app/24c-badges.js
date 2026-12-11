@@ -25,6 +25,7 @@ const BADGES=[
   {id:'neuner',e:'🏔️',n:'Neuner-Profi',d:'Endlos 9×9 bis Level 40',pts:100,goal:40,val:()=>MaxLv.get('9')},
   {id:'zehner',e:'🪐',n:'Zehner-Legende',d:'Endlos 10×10 bis Level 40',pts:150,goal:40,val:()=>MaxLv.get('10')},
   {id:'ultra8',e:'💎',n:'ULTRA ×8',d:'Combo ×8 oder mehr',pts:50,goal:1,val:()=>0},
+  {id:'herausforderer',e:'⚔️',n:'Herausforderer',d:'3 Herausforderungen gegen Freunde gewonnen',pts:40,goal:3,val:()=>Friends.wins(),inc:true},
   {id:'wochensieger',e:'🗓️',n:'Wochensieger',d:'Platz 1 in der Tagesspiel-Woche (Mo–So)',pts:100,goal:1,val:()=>(Awards.all().w1||0)>0?1:0}];
 const Badges=(()=>{
   const K='kippwerk_badges';

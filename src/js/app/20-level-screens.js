@@ -23,7 +23,7 @@ function levelWin(){
   setTimeout(musicSync,0);try{Fly.react('win')}catch(e){}
   over=true;busy=false;started=false;countRound();
   const st=movesLeft>=LV.stars[1]?3:movesLeft>=LV.stars[0]?2:1;
-  const prev=LP[lvNo]||0;if(st>prev){LP[lvNo]=st;saveLP();}setTimeout(()=>Unlocks.check(),900)   // Welt geschafft → Belohnung
+  const prev=LP[lvNo]||0;if(st>prev){LP[lvNo]=st;saveLP();}try{Friends.onResult({k:'l',no:lvNo,v:st})}catch(e){}setTimeout(()=>Unlocks.check(),900)   // Welt geschafft → Belohnung
   sfx.level();haptic('win');banner('GESCHAFFT!');
   const last=lvNo>=LEVELS.length;
   setTimeout(()=>showLvl({kicker:'GESCHAFFT!',title:'ETAPPE '+stg(lvNo),stars:st,goalsProg:true,
@@ -121,6 +121,7 @@ $('lvScroll').addEventListener('scroll',()=>mapSync(),{passive:true});
 function finishGame(reason){
   setTimeout(musicSync,0);
   if(mode==='endless')countRound();
+  try{if(mode==='endless')Friends.onResult({k:'e',b:BK,v:score});else if(mode==='daily'&&!practice)Friends.onResult({k:'d',v:score})}catch(e){}   // Freunde: Herausforderung/Profil
   $('finalScore').textContent=score.toLocaleString(LOC());
   const daily=mode==='daily';
   $('shareBox').style.display=$('shareBtn').style.display=daily?'':'none';

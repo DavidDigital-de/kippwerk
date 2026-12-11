@@ -1,5 +1,17 @@
 # Changelog
 
+## v2.3.0 (Build 97) – 11.12.2026 – Freunde
+- **Neu: Freunde 👥** im Hauptmenü. Freundescode `KIPP-XXXXXX` (6 Zeichen, teilen per Teilen-Menü), Freund per Code hinzufügen, Anfrage „hat dich als Freund hinzugefügt“ mit „Auch hinzufügen“, Freund entfernen (zweimal tippen)
+- **Freundesliste:** Serie 🔥 und „heute gespielt“ / „gestern zuletzt“ / „heute noch nicht“
+- **Freundes-Rangliste:** Tagesspiel heute, jedes gespielte Endlos-Feld, Etappen-Sterne; zusätzlich Tab „👥 Freunde“ in der Bestenliste
+- **Herausforderungen ⚔️:** Endlos-Rekord (Feld), Tagesspiel heute oder höchste Etappe mit Sternen; 3 Tage gültig, annehmen/ablehnen, Ergebnis an den Absender; abgelaufene zählen nicht. Neues Abzeichen **Herausforderer** (3 Siege)
+- **Überholt-Hinweis** als Karte im Menü (Tagesspiel und Endlos-Rekorde) mit **Revanche** (startet das Feld direkt); außerdem Hinweise zu gewonnenen/verlorenen Herausforderungen
+- **Technik:** Firebase-Projekt `kippwerk-82e67` per REST wie in FLUMM (anonyme Anmeldung, Cloud Firestore, europe-west3). Firebase wird erst nach dem ersten Öffnen der Freunde-Seite benutzt. Regeln in `firestore.rules`. Freunde, die ihre Daten gelöscht haben, verschwinden automatisch aus der Liste
+- **Einstellungen:** „👥 Freunde-Daten löschen“ (Profil, Code, Liste, Posteingang, anonymes Konto)
+- **Rechtstexte:** Datenschutz/Privacy um Firebase ergänzt (Stand 11.12.2026), neue Seite `daten-loeschen.html` (DE/EN) für die Play Console
+- Auswahlmenü (`#popMenu`) liegt jetzt außerhalb des Hauptmenüs, damit es auch auf anderen Seiten erscheint
+- Hilfe und Englisch ergänzt
+
 ## v2.2.7 (Build 96) – 10.12.2026
 - **Banner verdeckt nichts mehr:** der Platz für das Banner (Bildschirme rücken hoch) richtet sich jetzt nach dem tatsächlichen Zustand des Banners (Größen-Ereignis des AdMob-Plugins) statt nur nach dem gewünschten Zustand. Vorher konnte das Banner z. B. in den Einstellungen sichtbar bleiben und den „Zurück“-Button verdecken. Taucht es auf einem Bildschirm ohne Banner auf, wird es sofort wieder ausgeblendet
 - **Android 15:** Kamera-Aussparung ab Android 11 über `LAYOUT_IN_DISPLAY_CUTOUT_MODE_ALWAYS` statt des veralteten `SHORT_EDGES` (Hinweis aus der Play Console). Die Meldungen zu AdMob und Play Core betreffen Google-Bibliotheken und verschwinden mit deren Updates
