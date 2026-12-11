@@ -20,9 +20,9 @@
 `KIPPWERK – Kipp-Puzzle`
 
 **Kurzbeschreibung (max. 80):**
-`Kippe das Feld, verbinde Farben, löse Ketten aus – mit Tagesspiel und Kippi!`
+`Kippe das Feld, verbinde Farben, löse Ketten aus – und fordere Freunde heraus!`
 
-**Vollständige Beschreibung (Stand v2.1.1):**
+**Vollständige Beschreibung (Stand v2.3.0):**
 ```
 KIPPWERK ist ein Puzzle, das du in zehn Sekunden verstehst – und das dich nicht mehr loslässt.
 
@@ -33,7 +33,10 @@ JEDE BEWEGUNG ZÄHLT
 Neue Steine kommen immer von der Gegenseite. Wer nur nach Gefühl wischt, hat das Feld schnell voll. Wer vorausdenkt, baut riesige Ketten.
 
 100 ETAPPEN IN 10 WELTEN
-Folge dem Pfad über die Etappen-Karte – Kippi sitzt immer auf deinem aktuellen Level. Knacke Etappen mit klaren Zielen, von entspannt bis knallhart: Punkte sammeln, Farben abräumen, Ketten auslösen, Felsen sprengen. Bis zu drei Sterne pro Etappe, ein Boss am Ende jeder Welt – und oben wartet das Tor zur nächsten.
+Folge dem durchgehenden Pfad von 1-1 bis 10-10 – jede Welt mit eigener Farbe und Landschaft, Kippi sitzt immer auf deinem aktuellen Level. Knacke Etappen mit klaren Zielen, von entspannt bis knallhart: Punkte sammeln, Farben abräumen, Ketten auslösen, Felsen sprengen. Bis zu drei Sterne pro Etappe und ein Boss am Ende jeder Welt.
+
+NEU: SPIEL MIT FREUNDEN 👥
+Füge Freunde per Freundescode hinzu und sieh ihre Serie und ob sie heute schon gespielt haben. Vergleicht euch in eurer eigenen Rangliste – Tagesspiel, jedes Endlos-Feld, Etappen-Sterne. Fordere sie heraus ⚔️: Wer knackt den Rekord, wer holt mehr Sterne? Überholt dich ein Freund, sagt dir KIPPWERK Bescheid – Zeit für die Revanche!
 
 TAGESSPIEL & SERIEN
 Jeden Tag dieselben Steine für alle – 40 Züge, eine gewertete Runde. Teile dein Ergebnis als Emoji-Raster, miss dich in der weltweiten Tages- und Wochenwertung und halte deine 🔥 Serie am Leben.
@@ -45,15 +48,15 @@ DEIN PROFIL & TÄGLICHER BONUS
 Dein Profil zeigt deine Bestwerte, eine Vitrine mit deinen wertvollsten Abzeichen und deine besten Platzierungen. Hol dir jeden Tag deinen Bonus: Extraleben, Serienschutz, Rahmen, Titel und Kippi-Outfits, die es nur hier gibt. Tag verpasst? Kein Problem – der Fortschritt pausiert nur.
 
 SAMMELN & ANPASSEN
-17 Designs, 12 Kippi-Outfits, dazu Rahmen, Titel und 24 Abzeichen. Alles rein optisch, freigeschaltet durch Welten, Serien, Abzeichen und den täglichen Bonus – kein Pay-to-win.
+17 Designs, 12 Kippi-Outfits, dazu Rahmen, Titel und 25 Abzeichen. Alles rein optisch, freigeschaltet durch Welten, Serien, Abzeichen und den täglichen Bonus – kein Pay-to-win.
 
 MIT KIPPI 🪰
 Kippi, die kleine KIPPWERK-Fliege, begleitet dich: Sie zeigt dir am Anfang, wie alles geht, schaut beim Spielen vorbei und feiert deine Combos.
 
 • Weltweite Ranglisten, Erfolge und Cloud-Spielstand über Google Play Games (freiwillig)
 • Hinweis, wenn dich jemand in der Rangliste überholt
-• Faire Werbung: freiwillige Videos für eine Rettung, nie mitten im Spiel
-• Kein Konto nötig, offline spielbar
+• Werbung: kleines Banner am unteren Rand, gelegentlich eine Anzeige zwischen zwei Runden und freiwillige Videos für eine Rettung
+• Kein Konto nötig, offline spielbar (Freunde und Ranglisten brauchen Internet)
 • Geführtes Tutorial, Musik, die mit dem Level schneller wird, satte Combo-Effekte
 • Farbschema und Symbole für Spieler mit Farbsehschwäche
 • Deutsch und Englisch
@@ -79,9 +82,9 @@ Play Console → Haupteintrag → *Übersetzungen verwalten* → **Englisch (USA
 **App name:** `KIPPWERK – Tilt Puzzle`
 
 **Short description (max. 80):**
-`Tilt the board, match colors, trigger chain reactions – daily game & Kippi!`
+`Tilt the board, match colors, trigger chain reactions – and challenge friends!`
 
-**Full description (as of v2.1.1):**
+**Full description (as of v2.3.0):**
 ```
 KIPPWERK is a puzzle you understand in ten seconds – and can't put down.
 
@@ -92,7 +95,10 @@ EVERY MOVE COUNTS
 New stones always arrive from the opposite side. Swipe on instinct and the board fills up fast. Think ahead and you build huge chains.
 
 100 STAGES IN 10 WORLDS
-Follow the path across the stage map – Kippi always sits on your current level. Clear stages with clear goals, from relaxed to brutal: score points, clear colors, trigger chains, blast rocks. Up to three stars per stage, a boss at the end of every world – and the gate to the next one waits at the top.
+Follow one continuous path from 1-1 to 10-10 – every world with its own color and landscape, Kippi always sits on your current level. Clear stages with clear goals, from relaxed to brutal: score points, clear colors, trigger chains, blast rocks. Up to three stars per stage and a boss at the end of every world.
+
+NEW: PLAY WITH FRIENDS 👥
+Add friends with your friend code and see their streak and whether they played today. Compare yourselves in your own ranking – daily game, every endless board, stage stars. Challenge them ⚔️: who beats the record, who earns more stars? If a friend overtakes you, KIPPWERK lets you know – time for a rematch!
 
 DAILY GAME & STREAKS
 The same stones for everyone, every day – 40 moves, one counted round. Share your result as an emoji grid, compete in the worldwide daily and weekly rankings and keep your 🔥 streak alive.
@@ -104,15 +110,15 @@ YOUR PROFILE & DAILY BONUS
 Your profile shows your best stats, a showcase of your most valuable badges and your best placements. Collect your bonus every day: extra lives, streak shields, frames, titles and Kippi outfits you can only get here. Missed a day? No problem – your progress just pauses.
 
 COLLECT & CUSTOMIZE
-17 themes, 12 Kippi outfits, plus frames, titles and 24 badges. All purely cosmetic, unlocked through worlds, streaks, badges and the daily bonus – no pay-to-win.
+17 themes, 12 Kippi outfits, plus frames, titles and 25 badges. All purely cosmetic, unlocked through worlds, streaks, badges and the daily bonus – no pay-to-win.
 
 WITH KIPPI 🪰
 Kippi, the little KIPPWERK fly, keeps you company: shows you the ropes, drops by while you play and cheers your combos.
 
 • Global leaderboards, achievements and cloud save via Google Play Games (optional)
 • Notice when someone overtakes you on the leaderboard
-• Fair ads: optional videos for a rescue, never mid-game
-• No account needed, plays offline
+• Ads: a small banner at the bottom, an occasional ad between two rounds and optional videos for a rescue
+• No account needed, plays offline (friends and leaderboards need internet)
 • Guided tutorial, music that speeds up as you level, punchy combo effects
 • Color scheme and symbols for color-blind players
 • English and German
