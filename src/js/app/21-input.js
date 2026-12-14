@@ -134,7 +134,7 @@ function renderSettings(){renderSizeSegs();
   document.querySelectorAll('.seg[data-key]').forEach(sg=>sg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',settings[sg.dataset.key]===b.dataset.v)));
   $('privacyBtn2').style.display=Ads.privacyRequired?'':'none';
   renderGamesRow();
-  $('resetScores').textContent='🏆 Bestenliste löschen';$('resetLevels').textContent='🗺 Level-Fortschritt löschen';$('resetFriends').textContent='👥 Freunde-Daten löschen';resetArm={};
+  ['resetScores','resetLevels','resetFriends'].forEach(i=>{const b=$(i),sm=b.querySelector('small');b.classList.remove('arm');if(sm)sm.textContent=I18N.tr(sm.dataset.d)});resetArm={};
 }
 function openSettings(from){
   settingsReturn=from;
@@ -164,10 +164,11 @@ function applyLang(boot){
   if(boot)return;
   try{render()}catch(e){}try{renderStreakChip()}catch(e){}
   try{if(!$('startOv').classList.contains('hidden'))showMenu()}catch(e){}}
-function armReset(id,label,fn){
-  if(resetArm[id]){fn();$(id).textContent='✓ Gelöscht';resetArm[id]=false;return}
-  resetArm[id]=true;$(id).textContent='⚠ Wirklich? Nochmal tippen';
-  setTimeout(()=>{if(resetArm[id]){resetArm[id]=false;$(id).textContent=label}},3000)}
+function armReset(id,label,fn){   // zweimal tippen zum Löschen; Untertitel zeigt den Zustand (v2.4.1)
+  const b=$(id),sm=b.querySelector('small'),set=t=>{if(sm)sm.textContent=t;else b.textContent=t};
+  if(resetArm[id]){fn();set('✓ Gelöscht');b.classList.remove('arm');resetArm[id]=false;return}
+  resetArm[id]=true;set('⚠ Wirklich? Nochmal tippen');b.classList.add('arm');
+  setTimeout(()=>{if(resetArm[id]){resetArm[id]=false;b.classList.remove('arm');set(sm?I18N.tr(sm.dataset.d):label)}},3000)}
 $('resetScores').onclick=()=>armReset('resetScores','🏆 Bestenliste löschen',()=>{scores={endless:[],daily:[]};saveScores();best=0;try{localStorage.removeItem('kippwerk_best')}catch(e){};render()});
 $('resetLevels').onclick=()=>armReset('resetLevels','🗺 Level-Fortschritt löschen',()=>{LP={};saveLP()});
 $('resetFriends').onclick=()=>armReset('resetFriends','👥 Freunde-Daten löschen',()=>{try{Friends.wipe()}catch(e){}});

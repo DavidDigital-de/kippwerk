@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.4.1 (Build 101) – 14.12.2026 – Bereich „Daten“
+- Einstellungen → Daten im Kachel-Stil mit Erklärung: „Eigene Bestenliste löschen“ (Ergebnisse und Rekorde auf diesem Gerät), „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1), „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil)
+- Sicherheitsabfrage („⚠ Wirklich? Nochmal tippen“ / „✓ Gelöscht“) erscheint jetzt im Untertitel, die Kachel wird rot umrandet
+
 ## v2.4.0 (Build 100) – 14.12.2026 – Duelle, QR-Code, Sammlungs-Hinweise
 - **Neu: Duelle ⚔️** (ersetzen das Senden der bisherigen Herausforderungen): Freund → ⚔️ → Feldgröße wählen (nur freigeschaltete) → neue Endlos-Runde mit festem Seed (`mulberry32`, gleiche Steine für beide). **Keine Rettung** (weder Video noch ❤) im Duell. Nach Rundenende geht das Duell an den Freund (Posteingang `ch`, `k:'v'`, mit `b`, `seed`, `t`); er bekommt eine Menü-Karte „… fordert dich zum Duell“ mit **Annehmen** und spielt dasselbe Feld (auch wenn es bei ihm noch nicht freigeschaltet ist). Ergebnis (`chres`) an beide: 🏆/💀 auf dem Rundenende-Bildschirm bzw. als Menü-Karte; der Verlierer bekommt **Revanche** (neues Duell, gleiche Feldgröße, neue Steine). Neue Runde mitten im angenommenen Duell oder App-Abbruch = aufgegeben (zählt als verloren). Alte Herausforderungen (v2.3) werden weiter ausgewertet
 - **Neu: Freunde per QR-Code** – eigener Code zusätzlich als QR (Link `daviddigital-de.github.io/kippwerk/f/?c=CODE`, neue Seite `www/f/index.html` → Play Store), „📷 QR scannen“ mit Google Code Scanner (`@capacitor-mlkit/barcode-scanning` 8.2.2, `scan()`, Android ohne Kamera-Berechtigung; Modul per `com.google.mlkit.vision.DEPENDENCIES=barcode_ui`). iOS: Plugin noch ohne SPM → Hinweis „Code eingeben“. QR-Erzeugung: `qrcode-generator` 2.0.4 (MIT) in `src/js/vendor/qrcode.js`

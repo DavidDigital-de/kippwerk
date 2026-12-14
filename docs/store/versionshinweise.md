@@ -1,5 +1,14 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.4.1 (Build 101) – Einstellungen
+
+<de-DE>
+• Einstellungen: Daten-Bereich klarer beschriftet
+</de-DE>
+<en-US>
+• Settings: clearer data section
+</en-US>
+
 ## v2.4.0 (Build 100) – Duelle & QR-Code
 
 <de-DE>
