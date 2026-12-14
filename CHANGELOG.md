@@ -1,5 +1,11 @@
 # Changelog
 
+## v2.3.1 (Build 98) – 14.12.2026 – Einstellungen
+- **Neu: Bereich „Unterstützen“** – „KIPPWERK bewerten“ öffnet direkt die Play-Store-Seite, „KIPPWERK teilen“ verschickt den Store-Link (Teilen-Menü bzw. Zwischenablage)
+- **Neu: „Weitere Apps von david.digital“** – FLUMM, DREHWERK und Frieda räumt auf mit Hinweis „Demnächst verfügbar“ (Liste `MORE_APPS` in `22-help-settings-ui.js`: Paket-ID eintragen, sobald eine App im Store ist) sowie „Alle Apps“ → Entwicklerseite `play.google.com/store/apps/developer?id=david.digital`
+- **Hilfe & Rechtliches** im Kachel-Stil mit Symbol, Untertitel und Pfeil (↗ = öffnet außerhalb, › = in der App)
+- Klasse `.stiles` (nicht `.tiles`, das ist das Spielfeld und wird nicht übersetzt)
+
 ## v2.3.0 (Build 97) – 11.12.2026 – Freunde
 - **Neu: Freunde 👥** im Hauptmenü. Freundescode `KIPP-XXXXXX` (6 Zeichen, teilen per Teilen-Menü), Freund per Code hinzufügen, Anfrage „hat dich als Freund hinzugefügt“ mit „Auch hinzufügen“, Freund entfernen (zweimal tippen)
 - **Freundesliste:** Serie 🔥 und „heute gespielt“ / „gestern zuletzt“ / „heute noch nicht“

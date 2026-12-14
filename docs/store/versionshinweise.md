@@ -1,5 +1,18 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.3.1 (Build 98) – Einstellungen
+
+<de-DE>
+• Neu in den Einstellungen: KIPPWERK bewerten und teilen
+• Weitere Apps von david.digital – demnächst verfügbar
+• Hilfe & Rechtliches übersichtlicher gestaltet
+</de-DE>
+<en-US>
+• New in settings: rate and share KIPPWERK
+• More apps by david.digital – coming soon
+• Clearer help & legal section
+</en-US>
+
 ## v2.3.0 (Build 97) – Freunde
 
 <de-DE>

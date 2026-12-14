@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.3.1','Einstellungen aufgeräumt: neuer Bereich „Unterstützen“ mit KIPPWERK bewerten (direkt im Play Store) und KIPPWERK teilen, „Weitere Apps von david.digital“ (FLUMM, DREHWERK und Frieda räumt auf – demnächst verfügbar) und übersichtlichere Hilfe & Rechtliches'],
  ['2.3.0','Neu: Freunde! 👥 im Menü – Freunde per Freundescode hinzufügen, Serie und „heute gespielt“ sehen, eigene Freundes-Rangliste (Tagesspiel, jedes Endlos-Feld, Etappen-Sterne) und Herausforderungen (3 Tage). Hinweis im Menü, wenn dich ein Freund überholt – mit „Revanche“. Neues Abzeichen „Herausforderer“'],
  ['2.2.7','Werbebanner verdeckt keine Buttons mehr (z. B. „Zurück“ in den Einstellungen) · Anzeige neben der Kamera-Aussparung für Android 15 angepasst'],
  ['2.2.6','Startversion: Werbung aktiv'],
@@ -108,6 +109,22 @@ function openNews(since,all){
 function closeNews(){$('newsOv').classList.add('hidden');if(newsReturn==='settings'){renderSettings();$('settingsOv').classList.remove('hidden')}else showMenu()}
 $('newsAll').onclick=()=>{const r=newsReturn;openNews(null,true);newsReturn=r};
 $('newsClose').onclick=closeNews;
+// ---------- Einstellungen: Unterstützen & weitere Apps (v2.3.1) ----------
+// Weitere Apps: url leer = „Demnächst verfügbar“; sobald eine App im Play Store ist, hier die Paket-ID eintragen.
+const PLAY='https://play.google.com/store/apps/details?id=';
+const MORE_APPS=[
+  {n:'FLUMM',e:'🟣',c:'var(--c4)',d:'Dein Hüpfball zum Pflegen',id:''},
+  {n:'DREHWERK',e:'🧊',c:'var(--c3)',d:'Sudoku trifft Zauberwürfel',id:''},
+  {n:'Frieda räumt auf',e:'🧹',c:'var(--c2)',d:'Zusammenfügen und Haus aufräumen',id:''}];
+(function(){const box=$('moreApps');if(!box)return;
+  box.innerHTML=MORE_APPS.map((a,i)=>`<${a.id?'a':'button'} class="set" data-app="${i}"${a.id?` href="${PLAY+a.id}" target="_blank" rel="noopener"`:''}><span class="si" style="--t:${a.c}">${a.e}</span><span class="st"><b>${a.n}</b><small>${a.d}</small></span>${a.id?'<span class="go">↗</span>':'<span class="soon">Demnächst verfügbar</span>'}</${a.id?'a':'button'}>`).join('')+
+    `<a class="set" href="https://play.google.com/store/apps/developer?id=david.digital" target="_blank" rel="noopener"><span class="si" style="--t:var(--c0)">📱</span><span class="st"><b>Alle Apps</b><small>david.digital im Play Store</small></span><span class="go">↗</span></a>`;
+  box.addEventListener('click',e=>{const b=e.target.closest('button[data-app]');if(b)toast('⏳ '+MORE_APPS[+b.dataset.app].n+' – '+I18N.tr('Demnächst verfügbar'))})})();
+$('shareApp').onclick=()=>{const txt=I18N.tr('Kennst du KIPPWERK? Kippen, verbinden, Kettenreaktion – kostenlos im Play Store:')+'\n'+PLAY+'de.daviddigital.kippwerk';
+  try{const C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&((C.Plugins&&C.Plugins.Share)||(C.registerPlugin&&C.registerPlugin('Share')));
+    if(P){P.share({title:'KIPPWERK',text:txt,dialogTitle:I18N.tr('Teilen')}).catch(()=>{});return}}catch(e){}
+  if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
+  try{navigator.clipboard.writeText(txt);toast(I18N.tr('Kopiert'))}catch(e){}};
 $('settingsNews').onclick=()=>openNews();
 // Feedback: Google-Formular (FEEDBACK_URL) oder vorausgefüllte E-Mail mit den 5 Testfragen
 const FEEDBACK_URL='',FEEDBACK_MAIL='david.digital@web.de';
