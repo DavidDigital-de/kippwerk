@@ -1,5 +1,14 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.3.2 (Build 99) – Fehlerbehebung
+
+<de-DE>
+• Die Auswahl der Feldgröße im Endlos-Modus wird nicht mehr abgeschnitten
+</de-DE>
+<en-US>
+• The board size list in endless mode is no longer cut off
+</en-US>
+
 ## v2.3.1 (Build 98) – Einstellungen
 
 <de-DE>

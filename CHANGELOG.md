@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.3.2 (Build 99) – 14.12.2026 – Feldgrößen-Liste
+- **Fix:** Die Aufklappliste der Feldgröße (Endlos) wurde unten vom Werbebanner abgeschnitten. `PopMenu.open` rechnet jetzt mit dem sichtbaren Bereich ohne Banner (`--adh`), öffnet nach oben, wenn dort mehr Platz ist, begrenzt die Höhe und scrollt; die aktuelle Größe wird in den sichtbaren Bereich gescrollt
+
 ## v2.3.1 (Build 98) – 14.12.2026 – Einstellungen
 - **Neu: Bereich „Unterstützen“** – „KIPPWERK bewerten“ öffnet direkt die Play-Store-Seite, „KIPPWERK teilen“ verschickt den Store-Link (Teilen-Menü bzw. Zwischenablage)
 - **Neu: „Weitere Apps von david.digital“** – FLUMM, DREHWERK und Frieda räumt auf mit Hinweis „Demnächst verfügbar“ (Liste `MORE_APPS` in `22-help-settings-ui.js`: Paket-ID eintragen, sobald eine App im Store ist) sowie „Alle Apps“ → Entwicklerseite `play.google.com/store/apps/developer?id=david.digital`

@@ -31,9 +31,15 @@ const PopMenu=(()=>{let cb=null;const el=()=>$('popMenu');
   function close(){const m=el();if(m&&!m.hidden){m.hidden=true;cb=null;return true}return false}
   function open(anchor,items,onPick){const m=el();cb=onPick;
     m.innerHTML=items.map(x=>x.sep?`<div class="pm-sep">${x.t||''}</div>`:`<button role="menuitem" data-v="${x.v}"${x.on?' class="on"':''}>${x.t}</button>`).join('');
-    m.hidden=false;const r=anchor.getBoundingClientRect(),w=m.offsetWidth,h=m.offsetHeight;
-    let x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=r.bottom+6;if(y+h>innerHeight-8)y=Math.max(8,r.top-h-6);
-    m.style.left=x+'px';m.style.top=y+'px'}
+    m.style.maxHeight='';m.hidden=false;const r=anchor.getBoundingClientRect(),w=m.offsetWidth;
+    // Sichtbarer Bereich ohne Werbebanner (liegt nativ über der Seite) und ohne Gerätekante
+    const cs=getComputedStyle(document.body),ad=document.body.classList.contains('adon')?parseFloat(cs.getPropertyValue('--adh'))||60:0,
+      sab=parseFloat(getComputedStyle(document.documentElement).getPropertyValue('--sab'))||0,top0=8,bot=innerHeight-Math.max(ad,sab)-8;
+    const below=bot-(r.bottom+6),above=(r.top-6)-top0,down=below>=m.scrollHeight||below>=above,avail=Math.max(120,down?below:above);
+    m.style.maxHeight=avail+'px';const h=m.offsetHeight;
+    const x=Math.min(Math.max(8,r.left+r.width/2-w/2),innerWidth-w-8),y=down?r.bottom+6:Math.max(top0,r.top-6-h);
+    m.style.left=x+'px';m.style.top=y+'px';
+    const on=m.querySelector('button.on');if(on&&on.offsetTop+on.offsetHeight>m.clientHeight)m.scrollTop=on.offsetTop-m.clientHeight/2}
   document.addEventListener('click',e=>{const m=el();if(!m||m.hidden)return;const b=e.target.closest('#popMenu button');
     if(b){const f=cb;close();if(f)f(b.dataset.v);e.stopPropagation();return}if(!e.target.closest('#popMenu'))close()},true);
   return{open,close,get isOpen(){const m=el();return !!m&&!m.hidden}}})();
