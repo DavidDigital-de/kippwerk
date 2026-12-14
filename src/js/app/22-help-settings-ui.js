@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.4.0','Neu: Duelle! ⚔️ beim Freund – Feldgröße wählen und eine Endlos-Runde spielen; dein Freund spielt dasselbe Feld mit denselben Steinen, ohne Rettung. Wer verliert, bekommt eine Revanche. Freunde per QR-Code: dein Code erscheint jetzt auch als QR-Code, 📷 QR scannen fügt einen Freund sofort hinzu. Sammlung: rote Punkte zeigen, in welchem Reiter es Neues gibt – und die Sammlung öffnet direkt dort'],
  ['2.3.2','Feldgrößen-Auswahl bei Endlos: Die Liste wird nicht mehr vom Werbebanner abgeschnitten – sie öffnet sich nach oben, wenn unten zu wenig Platz ist, und lässt sich sonst scrollen'],
  ['2.3.1','Einstellungen aufgeräumt: neuer Bereich „Unterstützen“ mit KIPPWERK bewerten (direkt im Play Store) und KIPPWERK teilen, „Weitere Apps von david.digital“ (FLUMM, DREHWERK und Frieda räumt auf – demnächst verfügbar) und übersichtlichere Hilfe & Rechtliches'],
  ['2.3.0','Neu: Freunde! 👥 im Menü – Freunde per Freundescode hinzufügen, Serie und „heute gespielt“ sehen, eigene Freundes-Rangliste (Tagesspiel, jedes Endlos-Feld, Etappen-Sterne) und Herausforderungen (3 Tage). Hinweis im Menü, wenn dich ein Freund überholt – mit „Revanche“. Neues Abzeichen „Herausforderer“'],

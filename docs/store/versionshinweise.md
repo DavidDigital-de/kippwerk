@@ -1,5 +1,24 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.4.0 (Build 100) – Duelle & QR-Code
+
+<de-DE>
+Neu: Duelle! ⚔️
+• Fordere Freunde heraus: Feldgröße wählen, eine Runde spielen
+• Beide spielen dieselben Steine – nur Können zählt
+• Verloren? Hol dir die Revanche!
+• Freunde jetzt auch per QR-Code hinzufügen 📷
+• Sammlung zeigt, wo es Neues gibt
+</de-DE>
+<en-US>
+New: Duels! ⚔️
+• Challenge friends: choose a board size, play one round
+• Both play the same stones – only skill counts
+• Lost? Go for a rematch!
+• Add friends by QR code 📷
+• Collection shows where there is something new
+</en-US>
+
 ## v2.3.2 (Build 99) – Fehlerbehebung
 
 <de-DE>

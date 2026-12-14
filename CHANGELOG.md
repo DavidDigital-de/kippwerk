@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.4.0 (Build 100) – 14.12.2026 – Duelle, QR-Code, Sammlungs-Hinweise
+- **Neu: Duelle ⚔️** (ersetzen das Senden der bisherigen Herausforderungen): Freund → ⚔️ → Feldgröße wählen (nur freigeschaltete) → neue Endlos-Runde mit festem Seed (`mulberry32`, gleiche Steine für beide). **Keine Rettung** (weder Video noch ❤) im Duell. Nach Rundenende geht das Duell an den Freund (Posteingang `ch`, `k:'v'`, mit `b`, `seed`, `t`); er bekommt eine Menü-Karte „… fordert dich zum Duell“ mit **Annehmen** und spielt dasselbe Feld (auch wenn es bei ihm noch nicht freigeschaltet ist). Ergebnis (`chres`) an beide: 🏆/💀 auf dem Rundenende-Bildschirm bzw. als Menü-Karte; der Verlierer bekommt **Revanche** (neues Duell, gleiche Feldgröße, neue Steine). Neue Runde mitten im angenommenen Duell oder App-Abbruch = aufgegeben (zählt als verloren). Alte Herausforderungen (v2.3) werden weiter ausgewertet
+- **Neu: Freunde per QR-Code** – eigener Code zusätzlich als QR (Link `daviddigital-de.github.io/kippwerk/f/?c=CODE`, neue Seite `www/f/index.html` → Play Store), „📷 QR scannen“ mit Google Code Scanner (`@capacitor-mlkit/barcode-scanning` 8.2.2, `scan()`, Android ohne Kamera-Berechtigung; Modul per `com.google.mlkit.vision.DEPENDENCIES=barcode_ui`). iOS: Plugin noch ohne SPM → Hinweis „Code eingeben“. QR-Erzeugung: `qrcode-generator` 2.0.4 (MIT) in `src/js/vendor/qrcode.js`
+- **Sammlung:** rote Punkte mit Anzahl an den Reitern mit Neuem; ohne Ziel-Reiter öffnet die Sammlung direkt beim ersten Reiter mit Neuem
+- Abzeichen „Herausforderer“: 3 gewonnene Duelle; Hilfe, Englisch, Datenschutz (Code Scanner) ergänzt
+- Firestore-Regeln unverändert (Typen `ch`/`chres` genügen)
+
 ## v2.3.2 (Build 99) – 14.12.2026 – Feldgrößen-Liste
 - **Fix:** Die Aufklappliste der Feldgröße (Endlos) wurde unten vom Werbebanner abgeschnitten. `PopMenu.open` rechnet jetzt mit dem sichtbaren Bereich ohne Banner (`--adh`), öffnet nach oben, wenn dort mehr Platz ist, begrenzt die Höhe und scrollt; die aktuelle Größe wird in den sichtbaren Bereich gescrollt
 

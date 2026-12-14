@@ -60,7 +60,7 @@ Die CI („Apps bauen“) bricht ab, wenn `www/index.html` nicht zu `src/` passt
 | `24a-login` | Rahmen, Titel, Profil-Bestwerte (`kippwerk_pstats`), täglicher Login-Bonus (`kippwerk_login`) |
 | `24e-profile` | Profil-Fenster, Profil anpassen, Avatar im Menü |
 | `24f-appupdate` | Hinweis auf neue App-Version (Play In-App-Update, App-Store-Link) |
-| `24g-friends` | Freunde (v2.3): Firebase per REST (anonyme Anmeldung, Firestore `kippwerk-82e67`, Frankfurt), Freundescode `/codes`, Profil `/users/{uid}`, Freundesliste `/users/{uid}/friends`, Posteingang `/users/{uid}/inbox` (add · ch · chres), Freundes-Rangliste, Herausforderungen (3 Tage), Überholt-Hinweis mit Revanche. Firebase erst nach dem ersten Öffnen der Seite; Regeln in `firestore.rules` |
+| `24g-friends` | Freunde (v2.3): Firebase per REST (anonyme Anmeldung, Firestore `kippwerk-82e67`, Frankfurt), Freundescode `/codes`, Profil `/users/{uid}`, Freundesliste `/users/{uid}/friends`, Posteingang `/users/{uid}/inbox` (add · ch · chres), Freundes-Rangliste, Duelle (v2.4: Feldwahl, gemeinsamer Seed, keine Rettung, Revanche; 3 Tage), QR-Code (vendor `qrcode.js`, Google Code Scanner), Überholt-Hinweis mit Revanche. Firebase erst nach dem ersten Öffnen der Seite; Regeln in `firestore.rules` |
 | `25-cloud-save` | Spielstand in der Cloud |
 | `26-tutorial` | Geführtes Tutorial mit Kippi |
 | `27-menu-tilt` | Menü-Steine folgen der Handy-Neigung |

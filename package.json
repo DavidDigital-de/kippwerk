@@ -1,6 +1,6 @@
 {
   "name": "kippwerk",
-  "version": "2.3.2",
+  "version": "2.4.0",
   "private": true,
   "description": "KIPPWERK – Kipp-Puzzle mit Tagesrätsel",
   "scripts": {
@@ -13,6 +13,7 @@
   },
   "dependencies": {
     "@capacitor-community/admob": "^8.3.0",
+    "@capacitor-mlkit/barcode-scanning": "8.2.2",
     "@capacitor/android": "^8.6.0",
     "@capacitor/app": "^8.1.2",
     "@capacitor/core": "^8.6.0",
@@ -26,6 +27,7 @@
   "devDependencies": {
     "@capacitor/assets": "^3.0.5",
     "@capacitor/cli": "^8.6.0",
-    "patch-package": "^8.0.1"
+    "patch-package": "^8.0.1",
+    "qrcode-generator": "^2.0.4"
   }
 }

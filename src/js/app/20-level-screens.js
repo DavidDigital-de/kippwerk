@@ -121,7 +121,9 @@ $('lvScroll').addEventListener('scroll',()=>mapSync(),{passive:true});
 function finishGame(reason){
   setTimeout(musicSync,0);
   if(mode==='endless')countRound();
+  let duelRes=null;try{if(mode==='endless')duelRes=Friends.duelEnd(score)}catch(e){}
   try{if(mode==='endless')Friends.onResult({k:'e',b:BK,v:score});else if(mode==='daily'&&!practice)Friends.onResult({k:'d',v:score})}catch(e){}   // Freunde: Herausforderung/Profil
+  showDuelRes(duelRes);
   $('finalScore').textContent=score.toLocaleString(LOC());
   const daily=mode==='daily';
   $('shareBox').style.display=$('shareBtn').style.display=daily?'':'none';
@@ -171,7 +173,9 @@ function newGame(){
   if(mode==='daily'){const s=hashStr('kippwerk-'+todayKey());rc=mulberry32(s);rp=mulberry32(s^0x9e3779b9);practice=!!loadDaily()}
   else if(tut){rc=mulberry32(20261117);rp=mulberry32(7);practice=false}
   else{rc=Math.random;rp=Math.random;practice=false}
-  if(mode==='endless'&&!tut)BK=curBoard();
+  let duel=null;try{duel=mode==='endless'&&!tut?Friends.duelCfg():null}catch(e){}   // Duell: gleiche Steine für beide (fester Seed)
+  if(duel){rc=mulberry32(duel.seed);rp=mulberry32(duel.seed^0x9e3779b9)}
+  if(mode==='endless'&&!tut)BK=duel?duel.b:curBoard();
   setSize(mode==='endless'&&!tut?bN(BK):6);
   grid=Array(N*N).fill(null);nextQ=[];score=0;cleared=0;level=1;busy=false;over=false;tileId=0;Audit.reset();
   best=bestFor(mode==='endless'?BK:N);
@@ -197,3 +201,10 @@ function newGame(){
   render();
 }
 
+
+// Ergebnis eines Duells auf dem Rundenende-Bildschirm (v2.4)
+let duelRev=null;
+function showDuelRes(r){const el=$('duelRes');if(!el)return;duelRev=r&&r.rev||null;if(!r){el.style.display='none';return}
+  el.innerHTML=`<span class="fn-ic">${r.ic}</span><span class="fn-t"><span>${r.t}</span><small>${r.s||''}</small></span>`+(r.rev?`<button class="btn sm" id="duelRevBtn">${I18N.tr('Revanche')}</button>`:'');
+  el.className='frnote'+(r.ic==='🏆'?' good':'');el.style.display=''}
+document.addEventListener('click',e=>{if(e.target.closest('#duelRevBtn')){const r=duelRev;duelRev=null;$('duelRes').style.display='none';try{Friends.revanche(r)}catch(x){}}});

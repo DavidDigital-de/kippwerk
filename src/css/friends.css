@@ -40,3 +40,6 @@
 .fr-body .stk-card .fr-n small,.fr-body .stk-card .fr-row>small{display:block;text-transform:none;letter-spacing:0;font-size:12px;margin:0;color:var(--muted)}
 .fr-ch .fr-n{display:block}.fr-ch .fr-n b{display:inline}
 #frTabs button{white-space:nowrap;padding:8px 11px}
+.fr-qr{width:150px;height:150px;margin:2px auto 6px;background:#fff;border-radius:12px;padding:6px;box-sizing:border-box}
+.fr-qr svg{width:100%;height:100%;display:block}
+#duelRes{margin:6px auto 10px}

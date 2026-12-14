@@ -7,7 +7,7 @@ const Friends=(()=>{
   const K='kippwerk_friends',FSB='https://firestore.googleapis.com/v1/projects/'+FB.pid+'/databases/(default)/documents';
   const AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',CH_DAYS=3,MAXF=100;
   let S={};try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(o&&typeof o==='object')S=o}catch(e){}
-  S.fb=S.fb||{};S.frc=S.frc||[];S.sent=S.sent||[];S.wins=S.wins||0;S.seen=S.seen||{};S.notes=S.notes||[];
+  S.fb=S.fb||{};S.frc=S.frc||[];S.sent=S.sent||[];S.wins=S.wins||0;S.seen=S.seen||{};S.notes=S.notes||[];S.nd=S.nd||{};
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
   const R={busy:false,last:0,lastPub:0,ok:false,err:'',friends:null,prof:{},inbox:[],tab:'list',rank:'daily',rmArm:null,active:null};
   const tr=s=>I18N.tr(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -67,12 +67,13 @@ const Friends=(()=>{
     for(const it of R.inbox){
       if(it.type==='add'&&isFriend(it.from)){del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
       if(it.type==='chres'){const s=S.sent.find(x=>x.id===it.cid);
-        if(s&&s.st==='open'&&it.exp){s.st='exp'}else if(s&&s.st==='open'){s.st=it.won?'lost':'won';s.val=it.val||0;if(!it.won){S.wins++;note({k:'chwin',n:it.n});try{Badges.check()}catch(e){}}else note({k:'chlost',n:it.n,val:it.val})}
+        if(s&&s.st==='open'&&it.exp){s.st='exp'}else if(s&&s.st==='open'){s.st=it.won?'lost':'won';s.val=it.val||0;if(!it.won){S.wins++;note({k:'chwin',n:it.n,val:it.val,t:s.t,duel:s.k==='v'});try{Badges.check()}catch(e){}}else note({k:'chlost',n:it.n,val:it.val,t:s.t,duel:s.k==='v',b:s.b,to:s.to})}
         del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
       if(it.type==='ch'&&it.exp&&it.exp<Date.now()){   // abgelaufen → als verloren melden
         send(it.from,'chres',{cid:it.cid,won:false,val:0,exp:1}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
+      if(it.type==='ch'&&it.k==='v'&&!S.nd[it.cid]){S.nd[it.cid]=1;note({k:'duin',n:it.n,b:it.b,t:it.t,cid:it.cid})}
       keep.push(it)}
-    R.inbox=keep;
+    R.inbox=keep;for(const k in S.nd)if(!keep.some(i=>i.cid===k))delete S.nd[k];
     for(const s of S.sent)if(s.st==='open'&&s.exp&&s.exp+864e5<Date.now())s.st='exp';   // keine Antwort → abgelaufen (zählt nicht)
     save()}
   // Überholt-Hinweise: Tagesspiel heute und Endlos-Rekorde der Felder, die du gespielt hast
@@ -91,12 +92,18 @@ const Friends=(()=>{
     let ic='🏁',t='',s='',btn='';
     if(x.k==='day'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Tagesspiel')} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.b)}`}
     else if(x.k==='e'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.c)}`;btn=`<button class="btn sm" data-fa="rev" data-b="${x.b}">${tr('Revanche')}</button>`}
-    else if(x.k==='chwin'){ic='🏆';t=tr('Herausforderung gewonnen');s=`${tr('gegen')} ${esc(x.n)}`}
+    else if(x.k==='chwin'){ic='🏆';t=x.duel?tr('Duell gewonnen'):tr('Herausforderung gewonnen');s=`${tr('gegen')} ${esc(x.n)}`+(x.duel&&x.t!=null?` · ${fmt(x.t)} : ${fmt(x.val||0)}`:'')}
+    else if(x.k==='chlost'&&x.duel){ic='💀';t=`<b>${esc(x.n)}</b> ${tr('hat dein Duell gewonnen')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${fmt(x.val||0)} : ${fmt(x.t||0)}`;btn=`<button class="btn sm" data-fa="drev">${tr('Revanche')}</button>`}
+    else if(x.k==='dlost'){ic='💀';t=`${tr('Duell aufgegeben')} – ${tr('gegen')} <b>${esc(x.n)}</b>`;s=`${tr('Endlos')} ${bLabel(x.b)}`;btn=`<button class="btn sm" data-fa="drev">${tr('Revanche')}</button>`}
     else if(x.k==='chlost'){ic='⚔️';t=`<b>${esc(x.n)}</b> ${tr('hat deine Herausforderung geschafft')}`;s=x.val?fmt(x.val):''}
+    else if(x.k==='duin'){ic='⚔️';t=`<b>${esc(x.n)}</b> ${tr('fordert dich zum Duell')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${tr('schlage')} ${fmt(x.t)}`;btn=`<button class="btn sm" data-fa="dacc">${tr('Annehmen')}</button>`}
     el.innerHTML=`<span class="fn-ic">${ic}</span><span class="fn-t"><span>${t}</span><small>${s}</small></span>${btn}<button class="btn sm alt" data-fa="ok">OK</button>`;
     el.className='frnote'+(x.k==='chwin'?' good':'');el.hidden=false}
   document.addEventListener('click',e=>{const b=e.target.closest('#frNote [data-fa]');if(!b)return;const x=S.notes.shift();save();
-    if(b.dataset.fa==='rev'&&x&&boardOpen(x.b)){settings.size=x.b;saveSettings();showNote();start('endless');return}showNote()});
+    if(b.dataset.fa==='rev'&&x&&boardOpen(x.b)){settings.size=x.b;saveSettings();showNote();start('endless');return}
+    if(b.dataset.fa==='drev'&&x){showNote();revanche({to:x.to,n:x.n,b:x.b});return}
+    if(b.dataset.fa==='dacc'&&x){const it=R.inbox.find(i=>i.cid===x.cid&&i.type==='ch');showNote();if(it)accept(it);else toast(tr('Dieses Duell ist nicht mehr offen'));return}
+    showNote()});
 
   // ---- Freunde hinzufügen / entfernen ----
   const norm=c=>{c=String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.startsWith('KIPP'))c=c.slice(4);return c};
@@ -115,48 +122,87 @@ const Friends=(()=>{
       if(await addUid(d.uid)){$('frCodeIn').value='';render()}}catch(e){toast(tr('Keine Verbindung'))}}
   async function remove(uid){try{await del('/users/'+me()+'/friends/'+uid)}catch(e){toast(tr('Keine Verbindung'));return}
     R.friends=(R.friends||S.frc).filter(f=>f.uid!==uid);S.frc=R.friends.slice();save();render()}
-  function share(){const c=fmtCode(S.fb.code),txt=tr('Spiel mit mir KIPPWERK! Mein Freundescode:')+' '+c+'\nhttps://play.google.com/store/apps/details?id=de.daviddigital.kippwerk';
+  // ---- QR-Code (v2.4): zeigt einen Link mit dem Code; mit der normalen Kamera gescannt führt er in den Play Store ----
+  const qrUrl=c=>'https://daviddigital-de.github.io/kippwerk/f/?c='+c;
+  function qrSvg(){if(!S.fb.code||typeof qrcode!=='function')return '';
+    try{const q=qrcode(0,'M');q.addData(qrUrl(S.fb.code));q.make();return '<div class="fr-qr">'+q.createSvgTag({cellSize:4,margin:2,scalable:true})+'</div>'}catch(e){return ''}}
+  async function scanQR(){const C=window.Capacitor,nat=C&&C.isNativePlatform&&C.isNativePlatform();
+    let P=null;try{P=nat&&((C.Plugins&&C.Plugins.BarcodeScanner)||(C.registerPlugin&&C.registerPlugin('BarcodeScanner')))}catch(e){}
+    if(!P){toast(tr('QR-Scannen gibt es nur in der App'));return}
+    try{
+      if(C.getPlatform()==='android'){const a=await P.isGoogleBarcodeScannerModuleAvailable();
+        if(!a||!a.available){toast(tr('Scanner wird eingerichtet – gleich nochmal tippen'));P.installGoogleBarcodeScannerModule().catch(()=>{});return}}
+      else{toast(tr('Auf dem iPhone bitte den Code eingeben'));return}   // Scanner-Plugin unterstützt iOS (SPM) noch nicht
+      const r=await P.scan({formats:['QR_CODE']});const b=r&&r.barcodes&&r.barcodes[0];const v=b&&(b.rawValue||b.displayValue);if(!v)return;
+      const m=String(v).match(/[?&]c=([0-9A-Za-z]{6})/)||String(v).match(/KIPP-?([0-9A-Za-z]{6})/i);
+      if(!m){toast(tr('Das ist kein KIPPWERK-Freundescode'));return}
+      await addCode(m[1])}
+    catch(e){const t=String(e&&e.message||e);if(!/cancel/i.test(t))toast(tr('Scannen nicht möglich'))}}
+  function share(){const c=fmtCode(S.fb.code),txt=tr('Spiel mit mir KIPPWERK! Mein Freundescode:')+' '+c+'\n'+qrUrl(S.fb.code);
     try{const C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&((C.Plugins&&C.Plugins.Share)||(C.registerPlugin&&C.registerPlugin('Share')));if(P){P.share({title:'KIPPWERK',text:txt,dialogTitle:tr('Teilen')}).catch(()=>{});return}}catch(e){}
     if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
     try{navigator.clipboard.writeText(txt);toast(tr('Kopiert'))}catch(e){}}
 
-  // ---- Herausforderungen ----
-  const CHK={e:'Endlos',d:'Tagesspiel',l:'Etappe'};
-  function chLabel(c){return c.k==='e'?tr('Endlos')+' '+bLabel(c.b)+' · '+tr('schlage')+' '+fmt(c.t)
+  // ---- Duelle (v2.4) ----
+  // Ablauf: Feldgröße wählen → neue Endlos-Runde mit festem Seed (gleiche Steine für beide, keine Rettung)
+  // → Ergebnis geht als Duell an den Freund (Posteingang „ch“, k:'v') → er spielt dasselbe Feld → Ergebnis „chres“ zurück.
+  // Wer verliert, bekommt „Revanche“ (neues Duell, gleiche Feldgröße, neue Steine).
+  // Ältere Herausforderungen (k:'e'|'d'|'l' aus v2.3) werden weiterhin angenommen und ausgewertet.
+  function chLabel(c){return c.k==='v'?'⚔️ '+tr('Duell')+' · '+tr('Endlos')+' '+bLabel(c.b)+(c.t!=null?' · '+tr('schlage')+' '+fmt(c.t):'')
+    :c.k==='e'?tr('Endlos')+' '+bLabel(c.b)+' · '+tr('schlage')+' '+fmt(c.t)
     :c.k==='d'?tr('Tagesspiel')+' '+tr('heute')+' · '+tr('schlage')+' '+fmt(c.t)
     :tr('Etappe')+' '+stg(c.no)+' · '+'★'.repeat(c.t)+' '+tr('schaffen')}
-  function chOptions(){const o=[],b=curBoard(),bb=myBest(b);
-    if(bb>0)o.push({v:'e',t:'∞ '+tr('Endlos')+' '+bLabel(b)+' · '+fmt(bb)});
-    for(const x of BOARDS)if(x!==b&&myBest(x)>0&&o.length<4)o.push({v:'e'+x,t:'∞ '+tr('Endlos')+' '+bLabel(x)+' · '+fmt(myBest(x))});
-    const d=myDay();if(d>0)o.push({v:'d',t:'📅 '+tr('Tagesspiel heute')+' · '+fmt(d)});
-    let n=0;for(let i=LEVELS.length;i>=1;i--)if(LP[i]){n=i;break}
-    if(n)o.push({v:'l',t:'🗺 '+tr('Etappe')+' '+stg(n)+' · '+'★'.repeat(LP[n])});return{o,n}}
-  function challenge(uid,anchor){const {o,n}=chOptions();
-    if(!o.length){toast(tr('Spiel zuerst eine Runde – dann kannst du herausfordern'));return}
-    PopMenu.open(anchor,[{sep:1,t:tr('Herausfordern mit …')},...o],v=>{let c;
-      if(v==='d')c={k:'d',t:myDay(),day:todayKey()};else if(v==='l')c={k:'l',no:n,t:LP[n]};
-      else{const b=v==='e'?curBoard():v.slice(1);c={k:'e',b,t:myBest(b)}}
-      sendCh(uid,c)})}
-  async function sendCh(uid,c){const cid=me().slice(0,6)+Date.now().toString(36),exp=Date.now()+CH_DAYS*864e5;
-    try{await send(uid,'ch',Object.assign({cid,exp},c),'c_'+cid)}catch(e){toast(tr('Senden fehlgeschlagen'));return}
-    const p=R.prof[uid],f=(R.friends||S.frc).find(x=>x.uid===uid)||{};
-    S.sent.unshift(Object.assign({id:cid,to:uid,n:(p&&p.n)||f.n||'?',exp,st:'open',ts:Date.now()},c));S.sent=S.sent.slice(0,30);save();
-    toast('⚔️ '+tr('Herausforderung gesendet!'));render()}
+  const nameOf=uid=>{const p=R.prof[uid],f=(R.friends||S.frc).find(x=>x.uid===uid)||{};return (p&&p.n)||f.n||'?'};
+  const newSeed=()=>(Math.random()*4294967296)>>>0;
+  // Duell starten: Feldgröße wählen (nur freigeschaltete)
+  function challenge(uid,anchor){const cur=curBoard(),open=BOARDS.filter(boardOpen);
+    const it=[{sep:1,t:'⚔️ '+tr('Duell')+' – '+tr('Feldgröße wählen')},...open.filter(k=>!bH(k)).map(k=>({v:k,t:bLabel(k),on:k===cur}))];
+    if(open.some(bH))it.push({sep:1,t:'🪨 '+tr('Mit Hindernissen')},...open.filter(bH).map(k=>({v:k,t:bLabel(k),on:k===cur})));
+    PopMenu.open(anchor,it,b=>startDuel({role:'send',to:uid,n:nameOf(uid),b,seed:newSeed()}))}
+  function startDuel(d){d.started=false;d.done=false;R.duel=d;S.duel=d;if(d.cid)S.notes=S.notes.filter(n=>n.cid!==d.cid);save();
+    try{closeFr()}catch(e){}$('friendsOv').classList.add('hidden');
+    toast('⚔️ '+tr('Duell')+' '+bLabel(d.b)+' – '+(d.role==='send'?tr('eine Runde, keine Rettung'):tr('schlage')+' '+fmt(d.t)));
+    start('endless')}
+  // von newGame(): Einstellungen für die Duell-Runde (oder null)
+  function duelCfg(){const d=R.duel;if(!d)return null;
+    if(d.started&&!d.done){abandon();return null}                // neue Runde mitten im Duell → aufgegeben
+    if(d.done){R.duel=null;S.duel=null;save();return null}
+    d.started=true;S.duel=d;save();return{b:d.b,seed:d.seed}}
+  function abandon(){const d=R.duel;R.duel=null;S.duel=null;save();if(!d)return;
+    if(d.role==='reply'){finishReply(d,0,true)}}
+  const inDuel=()=>!!(R.duel&&R.duel.started&&!R.duel.done);
+  // Rundenende (aus finishGame) → Text für den Ergebnisbildschirm
+  function duelEnd(sc){const d=R.duel;if(!d||!d.started||d.done)return null;d.done=true;S.duel=null;save();
+    if(d.role==='send'){const cid=me()?me().slice(0,6)+Date.now().toString(36):'x'+Date.now().toString(36),exp=Date.now()+CH_DAYS*864e5;
+      const c={k:'v',b:d.b,seed:d.seed,t:sc,cid,exp};
+      send(d.to,'ch',c,'c_'+cid).then(()=>{S.sent.unshift(Object.assign({id:cid,to:d.to,n:d.n,st:'open',ts:Date.now()},c));S.sent=S.sent.slice(0,30);save()})
+        .catch(()=>toast(tr('Senden fehlgeschlagen')));
+      return{ic:'⚔️',t:tr('Duell gesendet an')+' '+d.n,s:I18N.t('{n} muss {s} schlagen',{n:d.n,s:fmt(sc)})}}
+    return finishReply(d,sc,false)}
+  function finishReply(d,sc,quit){const won=sc>d.t;
+    send(d.from,'chres',{cid:d.cid,won,val:sc,k:'v',b:d.b}).catch(()=>{});
+    if(d.iid)del('/users/'+me()+'/inbox/'+d.iid).catch(()=>{});R.inbox=R.inbox.filter(x=>x._id!==d.iid);badge();
+    if(won){S.wins++;save();setTimeout(()=>{try{Badges.check()}catch(e){}},1500)}
+    const r=won?{ic:'🏆',t:tr('Duell gewonnen')+' – '+tr('gegen')+' '+d.n,s:fmt(sc)+' : '+fmt(d.t)}
+      :{ic:'💀',t:(quit?tr('Duell aufgegeben'):tr('Duell verloren'))+' – '+tr('gegen')+' '+d.n,s:fmt(sc)+' : '+fmt(d.t),rev:{to:d.from,n:d.n,b:d.b}};
+    if(quit)note({k:'dlost',n:d.n,val:d.t,b:d.b,to:d.from});return r}
+  function revanche(r){if(!r)return;startDuel({role:'send',to:r.to,n:r.n,b:r.b,seed:newSeed()})}
   function accept(it){
+    if(it.k==='v'){startDuel({role:'reply',from:it.from,n:it.n||nameOf(it.from),b:it.b,seed:+it.seed>>>0,t:+it.t||0,cid:it.cid,iid:it._id});return}
     if(it.k==='d'&&it.day!==todayKey()){toast(tr('Dieses Tagesspiel ist schon vorbei'));return}
     if(it.k==='e'&&!boardOpen(it.b)){toast(bLabel(it.b)+': '+tr('Feld noch nicht freigeschaltet'));return}
     if(it.k==='l'&&it.no>unlocked()){toast(tr('Etappe')+' '+stg(it.no)+': '+tr('noch nicht freigeschaltet'));return}
     R.active=it;closeFr();
-    if(it.k==='d'){const d=loadDaily();if(d&&!d.prac){onResult({k:'d',v:+d.score||0});showMenu();return}start('daily')}   // schon gespielt → gilt das erste Ergebnis
+    if(it.k==='d'){const d=loadDaily();if(d&&!d.prac){onResult({k:'d',v:+d.score||0});showMenu();return}start('daily')}
     else if(it.k==='e'){settings.size=it.b;saveSettings();start('endless')}
     else levelIntro(it.no)}
-  async function decline(it){try{await send(it.from,'chres',{cid:it.cid,won:false,val:0})}catch(e){}
+  async function decline(it){try{await send(it.from,'chres',{cid:it.cid,won:false,val:0,k:it.k,b:it.b})}catch(e){}
     try{await del('/users/'+me()+'/inbox/'+it._id)}catch(e){}R.inbox=R.inbox.filter(x=>x!==it);badge();render()}
-  // Ergebnis einer Runde: angenommene Herausforderung auswerten (Endlos/Tagesspiel: eine Runde; Etappe: geschafft mit genug Sternen)
+  // alte Herausforderungen (v2.3): Ergebnis einer normalen Runde auswerten
   function onResult(r){pubSoon();const it=R.active;if(!it||it.k!==r.k)return;
     if(r.k==='e'&&String(r.b)!==String(it.b))return;if(r.k==='l'&&r.no!==it.no)return;
     const won=r.k==='l'?r.v>=it.t:r.v>it.t;
-    if(r.k==='l'&&!won)return;                                   // Etappe: weiter versuchen
+    if(r.k==='l'&&!won)return;
     R.active=null;send(it.from,'chres',{cid:it.cid,won,val:r.v}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});
     R.inbox=R.inbox.filter(x=>x._id!==it._id);badge();
     if(won){S.wins++;save();setTimeout(()=>{toast('🏆 '+tr('Herausforderung gewonnen')+' – '+tr('gegen')+' '+(it.n||'?'));try{Badges.check()}catch(e){}},1400)}
@@ -181,8 +227,8 @@ const Friends=(()=>{
     if(R.tab==='list')h+=renderList();else if(R.tab==='rank')h+=renderRank();else h+=renderCh();
     b.innerHTML=h}
   function renderList(){const L=R.friends||S.frc;let h='';
-    h+=`<div class="stk-card fr-code"><small>${tr('Dein Freundescode')}</small><b>${fmtCode(S.fb.code)}</b>
-      <div class="fr-btns"><button class="btn sm" data-fa="share">↗ ${tr('Teilen')}</button></div></div>`;
+    h+=`<div class="stk-card fr-code"><small>${tr('Dein Freundescode')}</small><b>${fmtCode(S.fb.code)}</b>${qrSvg()}
+      <div class="fr-btns"><button class="btn sm" data-fa="share">↗ ${tr('Teilen')}</button><button class="btn sm" data-fa="scan">📷 ${tr('QR scannen')}</button></div></div>`;
     h+=`<div class="fr-add"><input id="frCodeIn" maxlength="12" autocomplete="off" placeholder="${tr('Code eines Freundes, z. B. KIPP-7K3D9Q')}"><button class="btn sm" data-fa="addc">+</button></div>`;
     const req=R.inbox.filter(i=>i.type==='add');
     if(req.length)h+=req.map(it=>`<div class="fr-row fr-in"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b><small>${tr('hat dich als Freund hinzugefügt')}</small></span><button class="btn sm" data-fa="addb" data-u="${it.from}">${tr('Auch hinzufügen')}</button></div>`).join('');
@@ -211,12 +257,12 @@ const Friends=(()=>{
     h+=inc.length?inc.map(it=>{const left=Math.max(0,Math.ceil((it.exp-Date.now())/864e5));
       return `<div class="stk-card fr-ch"><div class="fr-row"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b> ${tr('fordert dich heraus')}<small>${chLabel(it)} · ${tr('noch '+left+' '+(left===1?'Tag':'Tage'))}</small></span></div>
         <div class="fr-btns"><button class="btn sm" data-fa="acc" data-i="${it._id}">⚔️ ${tr('Annehmen')}</button><button class="btn sm alt" data-fa="dec" data-i="${it._id}">${tr('Ablehnen')}</button></div></div>`}).join('')
-      :`<p class="hint">${tr('Keine offenen Herausforderungen.')}</p>`;
+      :`<p class="hint">${tr('Keine offenen Duelle.')}</p>`;
     h+=`<div class="fr-h">${tr('Von dir gesendet')}</div>`;
     h+=S.sent.length?`<div class="stk-card">`+S.sent.slice(0,10).map(s=>{const st=s.st==='won'?`<span class="fr-ok">${tr('gewonnen')}</span>`:s.st==='lost'?`<span class="fr-bad">${tr('verloren')}</span>`:s.st==='exp'?`<small>${tr('abgelaufen')}</small>`:`<small>${tr('offen')}</small>`;
       return `<div class="fr-row"><span class="fr-ava" style="background:${ava(s.to)}"></span><span class="fr-n"><b>${esc(s.n)}</b><small>${chLabel(s)}</small></span>${st}</div>`}).join('')+`</div>`
-      :`<p class="hint">${tr('Fordere Freunde über ⚔️ in der Freundesliste heraus.')}</p>`;
-    h+=`<p class="hint">${tr('Herausforderungen gelten 3 Tage. Gewinne zählen für das Abzeichen „Herausforderer“.')}</p>`;
+      :`<p class="hint">${tr('Fordere Freunde über ⚔️ in der Freundesliste zum Duell.')}</p>`;
+    h+=`<p class="hint">${tr('Duelle gelten 3 Tage. Beide spielen dasselbe Feld mit denselben Steinen, ohne Rettung. Siege zählen für das Abzeichen „Herausforderer“.')}</p>`;
     return h}
   // Klicks
   document.addEventListener('click',e=>{const t=e.target.closest('#friendsOv [data-fa],#friendsOv [data-rk],#frTabs [data-t]');if(!t)return;
@@ -224,6 +270,7 @@ const Friends=(()=>{
     if(t.dataset.rk){R.rank=t.dataset.rk;render();return}
     const a=t.dataset.fa,u=t.dataset.u,it=t.dataset.i&&R.inbox.find(x=>x._id===t.dataset.i);
     if(a==='share')share();
+    else if(a==='scan')scanQR();
     else if(a==='addc')addCode($('frCodeIn').value);
     else if(a==='addb')addUid(u).then(()=>{const x=R.inbox.find(i=>i.type==='add'&&i.from===u);if(x){del('/users/'+me()+'/inbox/'+x._id).catch(()=>{});R.inbox=R.inbox.filter(i=>i!==x)}badge();render()}).catch(()=>toast(tr('Keine Verbindung')));
     else if(a==='ch')challenge(u,t);
@@ -245,6 +292,7 @@ const Friends=(()=>{
 
   $('menuFriends').onclick=()=>openFr();
   $('closeFriends').onclick=closeFr;
+  if(S.duel){const d=S.duel;S.duel=null;save();if(d.started&&!d.done&&d.role==='reply'&&on())setTimeout(()=>{R.duel=d;abandon()},3000)}   // App während Duell-Runde beendet
   if(on())setTimeout(()=>sync(),2500);
-  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
 })();

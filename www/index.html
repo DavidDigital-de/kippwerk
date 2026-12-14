@@ -700,6 +700,7 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .lvmap .mgate.open small{color:var(--wc,var(--c2));font-weight:700}
 .lvmap .mgate.soon{border:2px dashed var(--muted)}
 #levelsOv .wsw b{color:var(--wc,var(--text));transition:color .4s}
+.colltabs button{position:relative}.colltabs .tdot{position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#ff5d73;color:#fff;font:700 10.5px/17px "Space Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg,#0f1424);pointer-events:none}
 /* ---- Info-Leiste: nutzt freie Fläche auf hohen Bildschirmen ---- */
 .infobar{width:var(--W);display:none;flex-direction:column;gap:8px}
 .ib-row{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
@@ -771,6 +772,9 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .fr-body .stk-card .fr-n small,.fr-body .stk-card .fr-row>small{display:block;text-transform:none;letter-spacing:0;font-size:12px;margin:0;color:var(--muted)}
 .fr-ch .fr-n{display:block}.fr-ch .fr-n b{display:inline}
 #frTabs button{white-space:nowrap;padding:8px 11px}
+.fr-qr{width:150px;height:150px;margin:2px auto 6px;background:#fff;border-radius:12px;padding:6px;box-sizing:border-box}
+.fr-qr svg{width:100%;height:100%;display:block}
+#duelRes{margin:6px auto 10px}
 /* Breite Bildschirme (PC, Tablet quer): Info-Leiste als Seitenleiste rechts neben dem Feld */
 .playrow{display:contents}
 @media (min-aspect-ratio:1/1) and (min-width:760px) and (min-height:520px){
@@ -875,6 +879,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
       <h2 id="overTitle">FELD VOLL</h2>
       <div class="big" id="finalScore">0</div>
       <p id="overText"></p>
+      <div class="frnote" id="duelRes" style="display:none"></div>
       <div class="namerow" id="nameRow" style="display:none">
         <input id="nameInput" maxlength="12" placeholder="Dein Name" autocomplete="nickname" enterkeyhint="done">
         <button class="btn" id="saveName">EINTRAGEN</button>
@@ -1114,7 +1119,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
           <p><b>🌍 Weltweit (App):</b> Bist du bei <b>Google Play Games</b> (Android) bzw. <b>Game Center</b> (iPhone) angemeldet, zeigt die Bestenliste direkt die <b>weltweite Rangliste</b> – mit Heute, Diese Woche und Gesamt, deinem Platz und Details wie Combo, Züge und Steine. Dein Spielername kommt dann aus deinem Profil. Deine besten Endlos-Runden je Feldgröße und dein gewertetes Tagesspiel werden automatisch eingetragen. Ohne Anmeldung (oder offline) siehst du die Ergebnisse auf diesem Gerät. Android und iPhone haben getrennte Ranglisten.</p>
           <p><b>🏆 Top 5 im Menü (App):</b> Bist du bei Google Play Games bzw. Game Center angemeldet, zeigt das Hauptmenü die besten 5 im Tagesspiel – umschaltbar zwischen Heute, Woche und Alle. Bist du nicht unter den ersten 5, steht deine Platzierung darunter. Antippen öffnet die ganze Rangliste. (Bei Google beginnt „Heute“ um 08:00 Uhr im Winter bzw. 09:00 Uhr im Sommer. Beim Tagesspiel zählt die Woche <b>Montag bis Sonntag</b> (dein bestes Ergebnis der Woche). Bei Endlos zählt die beste Runde von Montag bis Sonntag.)</p>
           <p><b>🎁 Belohnungen für die Rangliste:</b> Wer im Tagesspiel vorne liegt, bekommt nach Ablauf des Tages bzw. der Woche eine Belohnung: <b>Tagessieg</b> 👑 +1 ❤ · Tag Top 3 🥈 und Top 10 ⭐ als Abzeichen · <b>Wochensieg</b> 🏆 +3 ❤ · Woche Top 3 🥇 +1 ❤ · Woche Top 10 🎖. Gewertet wird der Platz, den die App zuletzt gesehen hat – öffne die App also ruhig noch einmal am Abend. Deine Erfolge stehen auf der 🔥 Serien-Seite.</p>
-          <p><b>👥 Freunde:</b> Über 👥 im Menü bekommst du deinen <b>Freundescode</b> (KIPP-……). Teile ihn oder gib den Code eines Freundes ein. Du siehst die <b>Serie</b> deiner Freunde und ob sie <b>heute gespielt</b> haben, vergleichst euch in der <b>Freundes-Rangliste</b> (Tagesspiel heute, jedes Endlos-Feld, Etappen-Sterne) und kannst sie mit ⚔️ <b>herausfordern</b>: Endlos-Rekord, Tagesspiel oder Etappe – die Herausforderung gilt 3 Tage. 3 Siege bringen das Abzeichen <b>Herausforderer</b>. Überholt dich ein Freund, erscheint ein Hinweis im Menü mit <b>Revanche</b>. Freunde-Daten löschen: ⚙ Einstellungen.</p>
+          <p><b>👥 Freunde:</b> Über 👥 im Menü bekommst du deinen <b>Freundescode</b> (KIPP-……) mit <b>QR-Code</b>. Teile ihn, gib den Code eines Freundes ein oder <b>scanne seinen QR-Code</b> (📷). Du siehst die <b>Serie</b> deiner Freunde und ob sie <b>heute gespielt</b> haben und vergleichst euch in der <b>Freundes-Rangliste</b> (Tagesspiel heute, jedes Endlos-Feld, Etappen-Sterne). Mit ⚔️ forderst du einen Freund zum <b>Duell</b>: Feldgröße wählen, eine Endlos-Runde spielen – dein Freund spielt danach <b>dasselbe Feld mit denselben Steinen</b>, ohne Rettung. Wer verliert, bekommt eine <b>Revanche</b>. Ein Duell gilt 3 Tage, 3 Siege bringen das Abzeichen <b>Herausforderer</b>. Überholt dich ein Freund, erscheint ein Hinweis im Menü. Freunde-Daten löschen: ⚙ Einstellungen.</p>
           <p><b>☁ Spielstand auf mehreren Geräten:</b> Bist du bei Google Play Games bzw. Game Center angemeldet, speichert KIPPWERK Level, Sterne, Rekorde, Tagesspiele, Serie, Name und Einstellungen in deinem Konto. Auf einem anderen Gerät mit demselben Konto (Android ↔ Android, iPhone ↔ iPad) wird alles automatisch übernommen – dabei zählt immer das Bessere, nichts geht verloren. Auf dem iPhone muss dafür iCloud eingeschaltet sein.</p>
           <p><b>🎬 Rettung:</b> Feld voll oder keine Züge mehr? Ein freiwilliges Video räumt 6 Steine weg bzw. gibt 5 Extra-Züge (einmal pro Runde, nicht im Tagesspiel).</p>
         </section>
@@ -1162,7 +1167,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
     <button data-d="L">⇦</button><button data-d="U">⇧</button><button data-d="D">⇩</button><button data-d="R">⇨</button>
   </div>
   <div class="popmenu" id="popMenu" role="menu" hidden></div>
-  <footer>KIPPWERK v2.3.2 · Build 99 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
+  <footer>KIPPWERK v2.4.0 · Build 100 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
 </div>
 <script>
 /* ===== Englische Übersetzung: deutscher Originaltext → Englisch ===== */
@@ -1259,6 +1264,13 @@ const I18N_EN=new Map(Object.entries(Object.assign({},I18N_NAMES,{
   '– kommt ab Level 3 dazu (im Endlos-Modus; auf 7×7 und 8×8 von Anfang an)':'– joins from level 3 (in Endless; on 7×7 and 8×8 from the start)',
   '– nur Endlos auf 7×7 und 8×8, ab Level 40':'– Endless on 7×7 and 8×8 only, from level 40'
 })));
+// Duelle & QR (v2.4)
+[['Auf dem iPhone bitte den Code eingeben','On iPhone, please enter the code'],['Das ist kein KIPPWERK-Freundescode','That is not a KIPPWERK friend code'],
+ ['Dieses Duell ist nicht mehr offen','This duel is no longer open'],['Duell','Duel'],['Duell aufgegeben','Duel given up'],['Duell gesendet an','Duel sent to'],
+ ['Duell gewonnen','Duel won'],['Duell verloren','Duel lost'],['Feldgröße wählen','choose board size'],['QR scannen','Scan QR'],
+ ['QR-Scannen gibt es nur in der App','QR scanning is only available in the app'],['Scannen nicht möglich','Scanning not possible'],
+ ['Scanner wird eingerichtet – gleich nochmal tippen','Setting up the scanner – tap again in a moment'],['eine Runde, keine Rettung','one round, no rescue'],
+ ['fordert dich zum Duell','challenges you to a duel'],['hat dein Duell gewonnen','won your duel'],['{n} muss {s} schlagen','{n} has to beat {s}'],['Endlos','Endless'],['Tagesspiel','Daily game'],['heute','today']].forEach(([a,b])=>{if(!I18N_EN.has(a))I18N_EN.set(a,b)});
 // Einstellungen (v2.3.1)
 [['Unterstützen','Support'],['Weitere Apps von david.digital','More apps by david.digital'],['KIPPWERK bewerten','Rate KIPPWERK'],['Öffnet den Play Store','Opens the Play Store'],
  ['KIPPWERK teilen','Share KIPPWERK'],['Link an Freunde schicken','Send the link to friends'],['Was ist neu?','What’s new?'],['Hilfe & Anleitung','Help & guide'],
@@ -1272,13 +1284,13 @@ const I18N_EN=new Map(Object.entries(Object.assign({},I18N_NAMES,{
  ['Ablehnen','Decline'],['An dich','For you'],['Annehmen','Accept'],['Auch hinzufügen','Add back'],['Code eines Freundes, z. B. KIPP-7K3D9Q','Friend code, e.g. KIPP-7K3D9Q'],
  ['Das ist dein eigener Code','That is your own code'],['Dein Freundescode','Your friend code'],['Deine Freunde','Your friends'],['Diesen Code gibt es nicht','This code does not exist'],
  ['Dieses Tagesspiel ist schon vorbei','This daily game is already over'],['Ein Freundescode hat 6 Zeichen','A friend code has 6 characters'],['Entfernen','Remove'],['Entfernen?','Remove?'],
- ['Etappen · Sterne','Stages · stars'],['Etappen','Stages'],['Feld noch nicht freigeschaltet','board not unlocked yet'],['Fordere Freunde über ⚔️ in der Freundesliste heraus.','Challenge friends with ⚔️ in your friends list.'],
+ ['Etappen · Sterne','Stages · stars'],['Etappen','Stages'],['Feld noch nicht freigeschaltet','board not unlocked yet'],['Fordere Freunde über ⚔️ in der Freundesliste zum Duell.','Challenge friends to a duel with ⚔️ in your friends list.'],
  ['Freund','Friend'],['Freunde-Daten gelöscht','Friends data deleted'],['Füge Freunde hinzu, um dich mit ihnen zu messen.','Add friends to compete with them.'],
  ['Herausfordern mit …','Challenge with …'],['Herausfordern','Challenge'],['Herausforderung gesendet!','Challenge sent!'],['Herausforderung gewonnen','Challenge won'],['Herausforderung verloren','Challenge lost'],
- ['Herausforderungen gelten 3 Tage. Gewinne zählen für das Abzeichen „Herausforderer“.','Challenges last 3 days. Wins count towards the “Challenger” badge.'],
+ ['Duelle gelten 3 Tage. Beide spielen dasselbe Feld mit denselben Steinen, ohne Rettung. Siege zählen für das Abzeichen „Herausforderer“.','Duels last 3 days. Both play the same board with the same stones, without rescue. Wins count towards the “Challenger” badge.'],
  ['Höchstens 100 Freunde','100 friends at most'],['Ihr seid schon befreundet','You are already friends'],['Keine Freunde-Daten vorhanden','No friends data stored'],
  ['Keine Verbindung – Freunde werden geladen, sobald du online bist.','No connection – friends will load once you are online.'],['Keine Verbindung','No connection'],
- ['Keine offenen Herausforderungen.','No open challenges.'],['Kopiert','Copied'],['Lädt …','Loading …'],['lädt …','loading …'],
+ ['Keine offenen Duelle.','No open duels.'],['Kopiert','Copied'],['Lädt …','Loading …'],['lädt …','loading …'],
  ['Noch keine Freunde. Teile deinen Code oder gib den Code eines Freundes ein.','No friends yet. Share your code or enter a friend’s code.'],
  ['Revanche','Rematch'],['Senden fehlgeschlagen','Sending failed'],['Spiel mit mir KIPPWERK! Mein Freundescode:','Play KIPPWERK with me! My friend code:'],
  ['Spiel zuerst eine Runde – dann kannst du herausfordern','Play a round first – then you can challenge'],['Tagesspiel heute','Daily game today'],['Tagesspiel · Heute','Daily game · Today'],
@@ -1286,7 +1298,7 @@ const I18N_EN=new Map(Object.entries(Object.assign({},I18N_NAMES,{
  ['hat deine Herausforderung geschafft','beat your challenge'],['hat dich als Freund hinzugefügt','added you as a friend'],['hat dich überholt','overtook you'],
  ['heute gespielt','played today'],['heute noch nicht','not yet today'],['ist jetzt dein Freund!','is now your friend!'],['noch nicht freigeschaltet','not unlocked yet'],
  ['noch nicht','not yet'],['noch 0 Tage','0 days left'],['noch 1 Tag','1 day left'],['noch 2 Tage','2 days left'],['noch 3 Tage','3 days left'],['offen','open'],['abgelaufen','expired'],['schaffen','to reach'],['schlage','beat'],['statt deiner','instead of your'],['verloren','lost'],
- ['Herausforderer','Challenger'],['3 Herausforderungen gegen Freunde gewonnen','Win 3 challenges against friends']].forEach(([a,b])=>I18N_EN.set(a,b));
+ ['Herausforderer','Challenger'],['3 Duelle gegen Freunde gewonnen','Win 3 duels against friends']].forEach(([a,b])=>I18N_EN.set(a,b));
 const I18N_PATS=(()=>{
   const N=s=>I18N_NAMES[s]||s;
   const num=s=>s.replace(/\.(?=\d{3}\b)/g,',');           // 3.050 → 3,050
@@ -1421,7 +1433,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <p><b>🏆 Leaderboard:</b> Top 10 in Endless per board size – <b>Today</b>, <b>Yesterday</b> (worldwide), <b>Week</b> (best round Monday to Sunday) or <b>All time</b>. The <b>daily game</b> has three lists: <b>Today</b> (today's game), <b>Week (Mon–Sun)</b> (points from Monday to Sunday added up – every day played counts, with number of days and best day) and <b>All-time best</b> (the best daily games ever) – each with your <b>player name</b>. Your name and your unique <b>player ID</b> (e.g. KW-1A2B-3C4D) are in ⚙. The short code after the name (#1A2B) tells players with the same name apart.</p>
 <p><b>🌍 Worldwide (app):</b> When you are signed in to <b>Google Play Games</b> (Android) or <b>Game Center</b> (iPhone), the leaderboard shows the <b>worldwide ranking</b> right away – today, this week and all time, with your rank and details like combo, moves and stones. Your player name then comes from your profile. Your best Endless rounds per board size and your scored daily game are entered automatically. Without signing in (or offline) you see the results on this device. Android and iPhone have separate leaderboards.</p>
 <p><b>🏆 Top 5 in the menu (app):</b> When you're signed in to Google Play Games or Game Center, the main menu shows the top 5 of the daily game – switchable between Today, Week and All. If you're not in the top 5, your rank is shown below. Tap to open the full leaderboard. (On Google, “Today” resets at midnight UTC-7. For the daily game the week runs <b>Monday to Sunday</b> (your best result of the week). For Endless the best round from Monday to Sunday counts.)</p>
-<p><b>🎁 Leaderboard rewards:</b> Top daily-game players get a reward when the day or week ends: <b>daily win</b> 👑 +1 ❤ · day top 3 🥈 and top 10 ⭐ as badges · <b>weekly win</b> 🏆 +3 ❤ · week top 3 🥇 +1 ❤ · week top 10 🎖. The rank the app saw last counts – so feel free to open the app again in the evening. Your achievements are on the 🔥 streak page.</p><p><b>👥 Friends:</b> With 👥 in the menu you get your <b>friend code</b> (KIPP-……). Share it or enter a friend’s code. You see your friends’ <b>streak</b> and whether they <b>played today</b>, compare in the <b>friends ranking</b> (daily game today, every endless board, stage stars) and can <b>challenge</b> them with ⚔️: endless record, daily game or stage – a challenge lasts 3 days. 3 wins earn the <b>Challenger</b> badge. If a friend overtakes you, a notice with <b>Rematch</b> appears in the menu. Delete friends data: ⚙ Settings.</p>
+<p><b>🎁 Leaderboard rewards:</b> Top daily-game players get a reward when the day or week ends: <b>daily win</b> 👑 +1 ❤ · day top 3 🥈 and top 10 ⭐ as badges · <b>weekly win</b> 🏆 +3 ❤ · week top 3 🥇 +1 ❤ · week top 10 🎖. The rank the app saw last counts – so feel free to open the app again in the evening. Your achievements are on the 🔥 streak page.</p><p><b>👥 Friends:</b> With 👥 in the menu you get your <b>friend code</b> (KIPP-……) with a <b>QR code</b>. Share it, enter a friend’s code or <b>scan their QR code</b> (📷). You see your friends’ <b>streak</b> and whether they <b>played today</b> and compare in the <b>friends ranking</b> (daily game today, every endless board, stage stars). With ⚔️ you challenge a friend to a <b>duel</b>: choose a board size and play one endless round – your friend then plays <b>the same board with the same stones</b>, without rescue. The loser gets a <b>rematch</b>. A duel lasts 3 days, 3 wins earn the <b>Challenger</b> badge. If a friend overtakes you, a notice appears in the menu. Delete friends data: ⚙ Settings.</p>
 <p><b>☁ Progress on several devices:</b> When you're signed in to Google Play Games or Game Center, KIPPWERK saves levels, stars, records, daily games, streak, name and settings to your account. On another device with the same account (Android ↔ Android, iPhone ↔ iPad) everything is restored automatically – the better value always wins, nothing gets lost. On iPhone, iCloud must be turned on.</p>
 <p><b>🎬 Rescue:</b> Board full or out of moves? An optional video clears 6 stones or gives 5 extra moves (once per round, not in the daily game).</p></section>
 <section id="hSerie"><h3>🔥 Streak</h3>
@@ -1437,7 +1449,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <li>🪰 <b>Kippi</b>, the KIPPWERK fly, is your companion: drops by now and then, cheers your combos, reminds you of the daily game – and never gets in the way. Turn off in ⚙.</li>
 <li>🎵 The music speeds up as the game gets harder – boss stages have their own track.</li></ul></section>
 <section id="hNeu"><h3>What's new</h3><div id="helpChangelog"></div></section>`;
-const CHANGES_EN={'2.3.2':'Endless board size picker: the list is no longer cut off by the ad banner – it opens upwards when there is not enough room below and scrolls otherwise','2.3.1':'Settings tidied up: new “Support” section with Rate KIPPWERK (straight to the Play Store) and Share KIPPWERK, “More apps by david.digital” (FLUMM, DREHWERK and Frieda räumt auf – coming soon) and a clearer Help & legal section','2.3.0':'New: friends! 👥 in the menu – add friends with your friend code, see their streak and whether they played today, compare in your own friends ranking (daily game, every endless board, stage stars) and challenge them (3 days). Notice in the menu when a friend overtakes you – with “Rematch”. New badge “Challenger”','2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
+const CHANGES_EN={'2.4.0':'New: duels! ⚔️ at a friend – choose a board size and play one endless round; your friend plays the same board with the same stones, without rescue. The loser gets a rematch. Add friends by QR code: your code is now also shown as a QR code, 📷 Scan QR adds a friend instantly. Collection: red dots now show which tab has something new, and the collection opens straight at it','2.3.2':'Endless board size picker: the list is no longer cut off by the ad banner – it opens upwards when there is not enough room below and scrolls otherwise','2.3.1':'Settings tidied up: new “Support” section with Rate KIPPWERK (straight to the Play Store) and Share KIPPWERK, “More apps by david.digital” (FLUMM, DREHWERK and Frieda räumt auf – coming soon) and a clearer Help & legal section','2.3.0':'New: friends! 👥 in the menu – add friends with your friend code, see their streak and whether they played today, compare in your own friends ranking (daily game, every endless board, stage stars) and challenge them (3 days). Notice in the menu when a friend overtakes you – with “Rematch”. New badge “Challenger”','2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
  '1.22.0':'Endless on 7×7 and 8×8: rocks from level 30, a 6th color from level 40 (★ Orange)',
  '1.21.0':'Rewards for daily and weekly ranks (extra lives, badges) – leaderboard achievements on the streak page',
  '1.20.2':'History: MONSTER (×5, purple) and ULTRA (×6+, white) have their own colors; Endless shows “last 40 moves” again',
@@ -2545,7 +2557,8 @@ function countdown(){
 function gameOver(reason){
   over=true;busy=false;sfx.over();haptic('heavy');musicSync();try{Fly.react('over')}catch(e){}
   let canVideo=false,canLife=false;try{canVideo=!rescued&&!!Ads.canRescue;canLife=lives>0}catch(e){ErrLog.add('gameOver',e&&e.message,e&&e.stack)}
-  if(mode!=='daily'&&(canVideo||canLife))try{
+  let duel=false;try{duel=Friends.inDuel()}catch(e){}   // im Duell keine Rettung (fair: eine Runde)
+  if(mode!=='daily'&&!duel&&(canVideo||canLife))try{
     rescueKind=reason;
     $('rescueTitle').textContent=reason==='moves'?'KEINE ZÜGE MEHR':'FELD VOLL';
     $('rescueScore').textContent=mode==='level'?'ETAPPE '+stg(lvNo):score.toLocaleString(LOC());
@@ -2721,7 +2734,9 @@ $('lvScroll').addEventListener('scroll',()=>mapSync(),{passive:true});
 function finishGame(reason){
   setTimeout(musicSync,0);
   if(mode==='endless')countRound();
+  let duelRes=null;try{if(mode==='endless')duelRes=Friends.duelEnd(score)}catch(e){}
   try{if(mode==='endless')Friends.onResult({k:'e',b:BK,v:score});else if(mode==='daily'&&!practice)Friends.onResult({k:'d',v:score})}catch(e){}   // Freunde: Herausforderung/Profil
+  showDuelRes(duelRes);
   $('finalScore').textContent=score.toLocaleString(LOC());
   const daily=mode==='daily';
   $('shareBox').style.display=$('shareBtn').style.display=daily?'':'none';
@@ -2771,7 +2786,9 @@ function newGame(){
   if(mode==='daily'){const s=hashStr('kippwerk-'+todayKey());rc=mulberry32(s);rp=mulberry32(s^0x9e3779b9);practice=!!loadDaily()}
   else if(tut){rc=mulberry32(20261117);rp=mulberry32(7);practice=false}
   else{rc=Math.random;rp=Math.random;practice=false}
-  if(mode==='endless'&&!tut)BK=curBoard();
+  let duel=null;try{duel=mode==='endless'&&!tut?Friends.duelCfg():null}catch(e){}   // Duell: gleiche Steine für beide (fester Seed)
+  if(duel){rc=mulberry32(duel.seed);rp=mulberry32(duel.seed^0x9e3779b9)}
+  if(mode==='endless'&&!tut)BK=duel?duel.b:curBoard();
   setSize(mode==='endless'&&!tut?bN(BK):6);
   grid=Array(N*N).fill(null);nextQ=[];score=0;cleared=0;level=1;busy=false;over=false;tileId=0;Audit.reset();
   best=bestFor(mode==='endless'?BK:N);
@@ -2797,6 +2814,13 @@ function newGame(){
   render();
 }
 
+
+// Ergebnis eines Duells auf dem Rundenende-Bildschirm (v2.4)
+let duelRev=null;
+function showDuelRes(r){const el=$('duelRes');if(!el)return;duelRev=r&&r.rev||null;if(!r){el.style.display='none';return}
+  el.innerHTML=`<span class="fn-ic">${r.ic}</span><span class="fn-t"><span>${r.t}</span><small>${r.s||''}</small></span>`+(r.rev?`<button class="btn sm" id="duelRevBtn">${I18N.tr('Revanche')}</button>`:'');
+  el.className='frnote'+(r.ic==='🏆'?' good':'');el.style.display=''}
+document.addEventListener('click',e=>{if(e.target.closest('#duelRevBtn')){const r=duelRev;duelRev=null;$('duelRes').style.display='none';try{Friends.revanche(r)}catch(x){}}});
 // ---------- Input ----------
 const keys={ArrowLeft:'L',ArrowRight:'R',ArrowUp:'U',ArrowDown:'D',a:'L',d:'R',w:'U',s:'D',A:'L',D:'R',W:'U',S:'D'};
 document.addEventListener('keydown',e=>{
@@ -3003,6 +3027,7 @@ $('setRemind').onchange=async e=>{if(e.target.checked){const ok=await Reminder.e
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.4.0','Neu: Duelle! ⚔️ beim Freund – Feldgröße wählen und eine Endlos-Runde spielen; dein Freund spielt dasselbe Feld mit denselben Steinen, ohne Rettung. Wer verliert, bekommt eine Revanche. Freunde per QR-Code: dein Code erscheint jetzt auch als QR-Code, 📷 QR scannen fügt einen Freund sofort hinzu. Sammlung: rote Punkte zeigen, in welchem Reiter es Neues gibt – und die Sammlung öffnet direkt dort'],
  ['2.3.2','Feldgrößen-Auswahl bei Endlos: Die Liste wird nicht mehr vom Werbebanner abgeschnitten – sie öffnet sich nach oben, wenn unten zu wenig Platz ist, und lässt sich sonst scrollen'],
  ['2.3.1','Einstellungen aufgeräumt: neuer Bereich „Unterstützen“ mit KIPPWERK bewerten (direkt im Play Store) und KIPPWERK teilen, „Weitere Apps von david.digital“ (FLUMM, DREHWERK und Frieda räumt auf – demnächst verfügbar) und übersichtlichere Hilfe & Rechtliches'],
  ['2.3.0','Neu: Freunde! 👥 im Menü – Freunde per Freundescode hinzufügen, Serie und „heute gespielt“ sehen, eigene Freundes-Rangliste (Tagesspiel, jedes Endlos-Feld, Etappen-Sterne) und Herausforderungen (3 Tage). Hinweis im Menü, wenn dich ein Freund überholt – mit „Revanche“. Neues Abzeichen „Herausforderer“'],
@@ -3627,7 +3652,7 @@ const BADGES=[
   {id:'neuner',e:'🏔️',n:'Neuner-Profi',d:'Endlos 9×9 bis Level 40',pts:100,goal:40,val:()=>MaxLv.get('9')},
   {id:'zehner',e:'🪐',n:'Zehner-Legende',d:'Endlos 10×10 bis Level 40',pts:150,goal:40,val:()=>MaxLv.get('10')},
   {id:'ultra8',e:'💎',n:'ULTRA ×8',d:'Combo ×8 oder mehr',pts:50,goal:1,val:()=>0},
-  {id:'herausforderer',e:'⚔️',n:'Herausforderer',d:'3 Herausforderungen gegen Freunde gewonnen',pts:40,goal:3,val:()=>Friends.wins(),inc:true},
+  {id:'herausforderer',e:'⚔️',n:'Herausforderer',d:'3 Duelle gegen Freunde gewonnen',pts:40,goal:3,val:()=>Friends.wins(),inc:true},
   {id:'wochensieger',e:'🗓️',n:'Wochensieger',d:'Platz 1 in der Tagesspiel-Woche (Mo–So)',pts:100,goal:1,val:()=>(Awards.all().w1||0)>0?1:0}];
 const Badges=(()=>{
   const K='kippwerk_badges';
@@ -3764,7 +3789,8 @@ const CollSeen=(()=>{const K='kippwerk_coll_seen';
   const cur=()=>[...REWARDS.filter(r=>r.id!=='std'&&r.id!=='none'&&Unlocks.has(r.t,r.id)).map(r=>r.t+':'+r.id),...BADGES.filter(b=>Badges.has(b.id)).map(b=>'badge:'+b.id)];
   let seen=null;try{seen=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
   if(!Array.isArray(seen)){seen=cur();try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}}   // erster Start: nichts als neu zählen
-  return{fresh:()=>cur().filter(k=>!seen.includes(k)),isNew:k=>!/:(std|none)$/.test(k)&&!seen.includes(k),markTab(t){const pre=t==='themes'?'theme:':t==='kippi'?'kippi:':t==='boards'?'board:':'badge:';
+  const PRE={themes:'theme:',kippi:'kippi:',badges:'badge:',boards:'board:'};
+  return{fresh:()=>cur().filter(k=>!seen.includes(k)),freshIn:t=>cur().filter(k=>k.startsWith(PRE[t])&&!seen.includes(k)).length,isNew:k=>!/:(std|none)$/.test(k)&&!seen.includes(k),markTab(t){const pre=t==='themes'?'theme:':t==='kippi'?'kippi:':t==='boards'?'board:':'badge:';
     let ch=false;for(const k of cur())if(k.startsWith(pre)&&!seen.includes(k)){seen.push(k);ch=true}if(ch)try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}}}})();
 function collBadge(){const n=CollSeen.fresh().length,d=$('collDot');if(!d)return;d.textContent=n>9?'9+':String(n);d.style.display=n?'':'none'}
 let collReturn=null,collTab='themes';
@@ -3799,8 +3825,12 @@ function renderCollection(){
       if(!un&&r&&r.prog){const[v,g]=r.prog();pr=`<div class="pb"><i style="width:${Math.min(100,Math.round(v/g*100))}%"></i></div><small>Level ${Math.min(v,g)} / ${g}</small>`}
       const n=bN(k),cells=Array.from({length:Math.min(n,5)*Math.min(n,5)},(_,i)=>`<i${bH(k)&&(i%7===3)?' class="rk"':''}></i>`).join('');
       return `<button class="tcard bcard${un?'':' lock'}${cur===k?' on':''}" data-bd="${k}" ${un?'':'disabled'}><div class="bm" style="--m:${Math.min(n,5)}">${cells}</div>${un?'':'🔒 '}${bLabel(k,true)}<small>${un?(cur===k?I18N.tr('aktiv'):I18N.tr('frei')):I18N.tr(r?r.how:'')}</small>${pr}${un&&r?nw('board:'+k):''}</button>`}).join('')}
-  CollSeen.markTab(collTab);collBadge()}
+  CollSeen.markTab(collTab);collBadge();
+  // rote Punkte an den Reitern, in denen noch Neues liegt (v2.4)
+  $('collTabs').querySelectorAll('button[data-t]').forEach(b=>{let d=b.querySelector('.tdot');const n=b.dataset.t===collTab?0:CollSeen.freshIn(b.dataset.t);
+    if(!d){d=document.createElement('span');d.className='tdot';b.appendChild(d)}d.textContent=n>9?'9+':String(n);d.style.display=n?'':'none'})}
 function openCollection(tab){Unlocks.check(true);Badges.check(true);if(tab)collTab=tab;
+  else if(!CollSeen.freshIn(collTab)){const t=['themes','kippi','badges','boards'].find(x=>CollSeen.freshIn(x));if(t)collTab=t}   // direkt zum Reiter mit Neuem
   collReturn=!$('settingsOv').classList.contains('hidden')?'settings':!$('streakOv').classList.contains('hidden')?'streak':'start';
   ['settingsOv','streakOv','startOv'].forEach(i=>$(i).classList.add('hidden'));renderCollection();$('collOv').classList.remove('hidden');$('collOv').scrollTop=0}
 function closeCollection(){$('collOv').classList.add('hidden');collBadge();
@@ -3935,6 +3965,2294 @@ $('updGo').onclick=()=>AppUpd.go();
 $('updNo').onclick=()=>AppUpd.skip();
 setTimeout(()=>AppUpd.check(),4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>AppUpd.check(),1500)});
+// qrcode-generator 2.0.4 (MIT, Kazuhiko Arase) – nur für den Freunde-QR-Code
+//---------------------------------------------------------------------
+//
+// QR Code Generator for JavaScript
+//
+// Copyright (c) 2009 Kazuhiko Arase
+//
+// URL: http://www.d-project.com/
+//
+// Licensed under the MIT license:
+//  http://www.opensource.org/licenses/mit-license.php
+//
+// The word 'QR Code' is registered trademark of
+// DENSO WAVE INCORPORATED
+//  http://www.denso-wave.com/qrcode/faqpatent-e.html
+//
+//---------------------------------------------------------------------
+
+var qrcode = function() {
+
+  //---------------------------------------------------------------------
+  // qrcode
+  //---------------------------------------------------------------------
+
+  /**
+   * qrcode
+   * @param typeNumber 1 to 40
+   * @param errorCorrectionLevel 'L','M','Q','H'
+   */
+  var qrcode = function(typeNumber, errorCorrectionLevel) {
+
+    var PAD0 = 0xEC;
+    var PAD1 = 0x11;
+
+    var _typeNumber = typeNumber;
+    var _errorCorrectionLevel = QRErrorCorrectionLevel[errorCorrectionLevel];
+    var _modules = null;
+    var _moduleCount = 0;
+    var _dataCache = null;
+    var _dataList = [];
+
+    var _this = {};
+
+    var makeImpl = function(test, maskPattern) {
+
+      _moduleCount = _typeNumber * 4 + 17;
+      _modules = function(moduleCount) {
+        var modules = new Array(moduleCount);
+        for (var row = 0; row < moduleCount; row += 1) {
+          modules[row] = new Array(moduleCount);
+          for (var col = 0; col < moduleCount; col += 1) {
+            modules[row][col] = null;
+          }
+        }
+        return modules;
+      }(_moduleCount);
+
+      setupPositionProbePattern(0, 0);
+      setupPositionProbePattern(_moduleCount - 7, 0);
+      setupPositionProbePattern(0, _moduleCount - 7);
+      setupPositionAdjustPattern();
+      setupTimingPattern();
+      setupTypeInfo(test, maskPattern);
+
+      if (_typeNumber >= 7) {
+        setupTypeNumber(test);
+      }
+
+      if (_dataCache == null) {
+        _dataCache = createData(_typeNumber, _errorCorrectionLevel, _dataList);
+      }
+
+      mapData(_dataCache, maskPattern);
+    };
+
+    var setupPositionProbePattern = function(row, col) {
+
+      for (var r = -1; r <= 7; r += 1) {
+
+        if (row + r <= -1 || _moduleCount <= row + r) continue;
+
+        for (var c = -1; c <= 7; c += 1) {
+
+          if (col + c <= -1 || _moduleCount <= col + c) continue;
+
+          if ( (0 <= r && r <= 6 && (c == 0 || c == 6) )
+              || (0 <= c && c <= 6 && (r == 0 || r == 6) )
+              || (2 <= r && r <= 4 && 2 <= c && c <= 4) ) {
+            _modules[row + r][col + c] = true;
+          } else {
+            _modules[row + r][col + c] = false;
+          }
+        }
+      }
+    };
+
+    var getBestMaskPattern = function() {
+
+      var minLostPoint = 0;
+      var pattern = 0;
+
+      for (var i = 0; i < 8; i += 1) {
+
+        makeImpl(true, i);
+
+        var lostPoint = QRUtil.getLostPoint(_this);
+
+        if (i == 0 || minLostPoint > lostPoint) {
+          minLostPoint = lostPoint;
+          pattern = i;
+        }
+      }
+
+      return pattern;
+    };
+
+    var setupTimingPattern = function() {
+
+      for (var r = 8; r < _moduleCount - 8; r += 1) {
+        if (_modules[r][6] != null) {
+          continue;
+        }
+        _modules[r][6] = (r % 2 == 0);
+      }
+
+      for (var c = 8; c < _moduleCount - 8; c += 1) {
+        if (_modules[6][c] != null) {
+          continue;
+        }
+        _modules[6][c] = (c % 2 == 0);
+      }
+    };
+
+    var setupPositionAdjustPattern = function() {
+
+      var pos = QRUtil.getPatternPosition(_typeNumber);
+
+      for (var i = 0; i < pos.length; i += 1) {
+
+        for (var j = 0; j < pos.length; j += 1) {
+
+          var row = pos[i];
+          var col = pos[j];
+
+          if (_modules[row][col] != null) {
+            continue;
+          }
+
+          for (var r = -2; r <= 2; r += 1) {
+
+            for (var c = -2; c <= 2; c += 1) {
+
+              if (r == -2 || r == 2 || c == -2 || c == 2
+                  || (r == 0 && c == 0) ) {
+                _modules[row + r][col + c] = true;
+              } else {
+                _modules[row + r][col + c] = false;
+              }
+            }
+          }
+        }
+      }
+    };
+
+    var setupTypeNumber = function(test) {
+
+      var bits = QRUtil.getBCHTypeNumber(_typeNumber);
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[Math.floor(i / 3)][i % 3 + _moduleCount - 8 - 3] = mod;
+      }
+
+      for (var i = 0; i < 18; i += 1) {
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+        _modules[i % 3 + _moduleCount - 8 - 3][Math.floor(i / 3)] = mod;
+      }
+    };
+
+    var setupTypeInfo = function(test, maskPattern) {
+
+      var data = (_errorCorrectionLevel << 3) | maskPattern;
+      var bits = QRUtil.getBCHTypeInfo(data);
+
+      // vertical
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 6) {
+          _modules[i][8] = mod;
+        } else if (i < 8) {
+          _modules[i + 1][8] = mod;
+        } else {
+          _modules[_moduleCount - 15 + i][8] = mod;
+        }
+      }
+
+      // horizontal
+      for (var i = 0; i < 15; i += 1) {
+
+        var mod = (!test && ( (bits >> i) & 1) == 1);
+
+        if (i < 8) {
+          _modules[8][_moduleCount - i - 1] = mod;
+        } else if (i < 9) {
+          _modules[8][15 - i - 1 + 1] = mod;
+        } else {
+          _modules[8][15 - i - 1] = mod;
+        }
+      }
+
+      // fixed module
+      _modules[_moduleCount - 8][8] = (!test);
+    };
+
+    var mapData = function(data, maskPattern) {
+
+      var inc = -1;
+      var row = _moduleCount - 1;
+      var bitIndex = 7;
+      var byteIndex = 0;
+      var maskFunc = QRUtil.getMaskFunction(maskPattern);
+
+      for (var col = _moduleCount - 1; col > 0; col -= 2) {
+
+        if (col == 6) col -= 1;
+
+        while (true) {
+
+          for (var c = 0; c < 2; c += 1) {
+
+            if (_modules[row][col - c] == null) {
+
+              var dark = false;
+
+              if (byteIndex < data.length) {
+                dark = ( ( (data[byteIndex] >>> bitIndex) & 1) == 1);
+              }
+
+              var mask = maskFunc(row, col - c);
+
+              if (mask) {
+                dark = !dark;
+              }
+
+              _modules[row][col - c] = dark;
+              bitIndex -= 1;
+
+              if (bitIndex == -1) {
+                byteIndex += 1;
+                bitIndex = 7;
+              }
+            }
+          }
+
+          row += inc;
+
+          if (row < 0 || _moduleCount <= row) {
+            row -= inc;
+            inc = -inc;
+            break;
+          }
+        }
+      }
+    };
+
+    var createBytes = function(buffer, rsBlocks) {
+
+      var offset = 0;
+
+      var maxDcCount = 0;
+      var maxEcCount = 0;
+
+      var dcdata = new Array(rsBlocks.length);
+      var ecdata = new Array(rsBlocks.length);
+
+      for (var r = 0; r < rsBlocks.length; r += 1) {
+
+        var dcCount = rsBlocks[r].dataCount;
+        var ecCount = rsBlocks[r].totalCount - dcCount;
+
+        maxDcCount = Math.max(maxDcCount, dcCount);
+        maxEcCount = Math.max(maxEcCount, ecCount);
+
+        dcdata[r] = new Array(dcCount);
+
+        for (var i = 0; i < dcdata[r].length; i += 1) {
+          dcdata[r][i] = 0xff & buffer.getBuffer()[i + offset];
+        }
+        offset += dcCount;
+
+        var rsPoly = QRUtil.getErrorCorrectPolynomial(ecCount);
+        var rawPoly = qrPolynomial(dcdata[r], rsPoly.getLength() - 1);
+
+        var modPoly = rawPoly.mod(rsPoly);
+        ecdata[r] = new Array(rsPoly.getLength() - 1);
+        for (var i = 0; i < ecdata[r].length; i += 1) {
+          var modIndex = i + modPoly.getLength() - ecdata[r].length;
+          ecdata[r][i] = (modIndex >= 0)? modPoly.getAt(modIndex) : 0;
+        }
+      }
+
+      var totalCodeCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalCodeCount += rsBlocks[i].totalCount;
+      }
+
+      var data = new Array(totalCodeCount);
+      var index = 0;
+
+      for (var i = 0; i < maxDcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < dcdata[r].length) {
+            data[index] = dcdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      for (var i = 0; i < maxEcCount; i += 1) {
+        for (var r = 0; r < rsBlocks.length; r += 1) {
+          if (i < ecdata[r].length) {
+            data[index] = ecdata[r][i];
+            index += 1;
+          }
+        }
+      }
+
+      return data;
+    };
+
+    var createData = function(typeNumber, errorCorrectionLevel, dataList) {
+
+      var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, errorCorrectionLevel);
+
+      var buffer = qrBitBuffer();
+
+      for (var i = 0; i < dataList.length; i += 1) {
+        var data = dataList[i];
+        buffer.put(data.getMode(), 4);
+        buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+        data.write(buffer);
+      }
+
+      // calc num max data.
+      var totalDataCount = 0;
+      for (var i = 0; i < rsBlocks.length; i += 1) {
+        totalDataCount += rsBlocks[i].dataCount;
+      }
+
+      if (buffer.getLengthInBits() > totalDataCount * 8) {
+        throw 'code length overflow. ('
+          + buffer.getLengthInBits()
+          + '>'
+          + totalDataCount * 8
+          + ')';
+      }
+
+      // end code
+      if (buffer.getLengthInBits() + 4 <= totalDataCount * 8) {
+        buffer.put(0, 4);
+      }
+
+      // padding
+      while (buffer.getLengthInBits() % 8 != 0) {
+        buffer.putBit(false);
+      }
+
+      // padding
+      while (true) {
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD0, 8);
+
+        if (buffer.getLengthInBits() >= totalDataCount * 8) {
+          break;
+        }
+        buffer.put(PAD1, 8);
+      }
+
+      return createBytes(buffer, rsBlocks);
+    };
+
+    _this.addData = function(data, mode) {
+
+      mode = mode || 'Byte';
+
+      var newData = null;
+
+      switch(mode) {
+      case 'Numeric' :
+        newData = qrNumber(data);
+        break;
+      case 'Alphanumeric' :
+        newData = qrAlphaNum(data);
+        break;
+      case 'Byte' :
+        newData = qr8BitByte(data);
+        break;
+      case 'Kanji' :
+        newData = qrKanji(data);
+        break;
+      default :
+        throw 'mode:' + mode;
+      }
+
+      _dataList.push(newData);
+      _dataCache = null;
+    };
+
+    _this.isDark = function(row, col) {
+      if (row < 0 || _moduleCount <= row || col < 0 || _moduleCount <= col) {
+        throw row + ',' + col;
+      }
+      return _modules[row][col];
+    };
+
+    _this.getModuleCount = function() {
+      return _moduleCount;
+    };
+
+    _this.make = function() {
+      if (_typeNumber < 1) {
+        var typeNumber = 1;
+
+        for (; typeNumber < 40; typeNumber++) {
+          var rsBlocks = QRRSBlock.getRSBlocks(typeNumber, _errorCorrectionLevel);
+          var buffer = qrBitBuffer();
+
+          for (var i = 0; i < _dataList.length; i++) {
+            var data = _dataList[i];
+            buffer.put(data.getMode(), 4);
+            buffer.put(data.getLength(), QRUtil.getLengthInBits(data.getMode(), typeNumber) );
+            data.write(buffer);
+          }
+
+          var totalDataCount = 0;
+          for (var i = 0; i < rsBlocks.length; i++) {
+            totalDataCount += rsBlocks[i].dataCount;
+          }
+
+          if (buffer.getLengthInBits() <= totalDataCount * 8) {
+            break;
+          }
+        }
+
+        _typeNumber = typeNumber;
+      }
+
+      makeImpl(false, getBestMaskPattern() );
+    };
+
+    _this.createTableTag = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var qrHtml = '';
+
+      qrHtml += '<table style="';
+      qrHtml += ' border-width: 0px; border-style: none;';
+      qrHtml += ' border-collapse: collapse;';
+      qrHtml += ' padding: 0px; margin: ' + margin + 'px;';
+      qrHtml += '">';
+      qrHtml += '<tbody>';
+
+      for (var r = 0; r < _this.getModuleCount(); r += 1) {
+
+        qrHtml += '<tr>';
+
+        for (var c = 0; c < _this.getModuleCount(); c += 1) {
+          qrHtml += '<td style="';
+          qrHtml += ' border-width: 0px; border-style: none;';
+          qrHtml += ' border-collapse: collapse;';
+          qrHtml += ' padding: 0px; margin: 0px;';
+          qrHtml += ' width: ' + cellSize + 'px;';
+          qrHtml += ' height: ' + cellSize + 'px;';
+          qrHtml += ' background-color: ';
+          qrHtml += _this.isDark(r, c)? '#000000' : '#ffffff';
+          qrHtml += ';';
+          qrHtml += '"/>';
+        }
+
+        qrHtml += '</tr>';
+      }
+
+      qrHtml += '</tbody>';
+      qrHtml += '</table>';
+
+      return qrHtml;
+    };
+
+    _this.createSvgTag = function(cellSize, margin, alt, title) {
+
+      var opts = {};
+      if (typeof arguments[0] == 'object') {
+        // Called by options.
+        opts = arguments[0];
+        // overwrite cellSize and margin.
+        cellSize = opts.cellSize;
+        margin = opts.margin;
+        alt = opts.alt;
+        title = opts.title;
+      }
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      // Compose alt property surrogate
+      alt = (typeof alt === 'string') ? {text: alt} : alt || {};
+      alt.text = alt.text || null;
+      alt.id = (alt.text) ? alt.id || 'qrcode-description' : null;
+
+      // Compose title property surrogate
+      title = (typeof title === 'string') ? {text: title} : title || {};
+      title.text = title.text || null;
+      title.id = (title.text) ? title.id || 'qrcode-title' : null;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var c, mc, r, mr, qrSvg='', rect;
+
+      rect = 'l' + cellSize + ',0 0,' + cellSize +
+        ' -' + cellSize + ',0 0,-' + cellSize + 'z ';
+
+      qrSvg += '<svg version="1.1" xmlns="http://www.w3.org/2000/svg"';
+      qrSvg += !opts.scalable ? ' width="' + size + 'px" height="' + size + 'px"' : '';
+      qrSvg += ' viewBox="0 0 ' + size + ' ' + size + '" ';
+      qrSvg += ' preserveAspectRatio="xMinYMin meet"';
+      qrSvg += (title.text || alt.text) ? ' role="img" aria-labelledby="' +
+          escapeXml([title.id, alt.id].join(' ').trim() ) + '"' : '';
+      qrSvg += '>';
+      qrSvg += (title.text) ? '<title id="' + escapeXml(title.id) + '">' +
+          escapeXml(title.text) + '</title>' : '';
+      qrSvg += (alt.text) ? '<description id="' + escapeXml(alt.id) + '">' +
+          escapeXml(alt.text) + '</description>' : '';
+      qrSvg += '<rect width="100%" height="100%" fill="white" cx="0" cy="0"/>';
+      qrSvg += '<path d="';
+
+      for (r = 0; r < _this.getModuleCount(); r += 1) {
+        mr = r * cellSize + margin;
+        for (c = 0; c < _this.getModuleCount(); c += 1) {
+          if (_this.isDark(r, c) ) {
+            mc = c*cellSize+margin;
+            qrSvg += 'M' + mc + ',' + mr + rect;
+          }
+        }
+      }
+
+      qrSvg += '" stroke="transparent" fill="black"/>';
+      qrSvg += '</svg>';
+
+      return qrSvg;
+    };
+
+    _this.createDataURL = function(cellSize, margin) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      return createDataURL(size, size, function(x, y) {
+        if (min <= x && x < max && min <= y && y < max) {
+          var c = Math.floor( (x - min) / cellSize);
+          var r = Math.floor( (y - min) / cellSize);
+          return _this.isDark(r, c)? 0 : 1;
+        } else {
+          return 1;
+        }
+      } );
+    };
+
+    _this.createImgTag = function(cellSize, margin, alt) {
+
+      cellSize = cellSize || 2;
+      margin = (typeof margin == 'undefined')? cellSize * 4 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+
+      var img = '';
+      img += '<img';
+      img += '\u0020src="';
+      img += _this.createDataURL(cellSize, margin);
+      img += '"';
+      img += '\u0020width="';
+      img += size;
+      img += '"';
+      img += '\u0020height="';
+      img += size;
+      img += '"';
+      if (alt) {
+        img += '\u0020alt="';
+        img += escapeXml(alt);
+        img += '"';
+      }
+      img += '/>';
+
+      return img;
+    };
+
+    var escapeXml = function(s) {
+      var escaped = '';
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charAt(i);
+        switch(c) {
+        case '<': escaped += '&lt;'; break;
+        case '>': escaped += '&gt;'; break;
+        case '&': escaped += '&amp;'; break;
+        case '"': escaped += '&quot;'; break;
+        default : escaped += c; break;
+        }
+      }
+      return escaped;
+    };
+
+    var _createHalfASCII = function(margin) {
+      var cellSize = 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r1, r2, p;
+
+      var blocks = {
+        '██': '█',
+        '█ ': '▀',
+        ' █': '▄',
+        '  ': ' '
+      };
+
+      var blocksLastLineNoMargin = {
+        '██': '▀',
+        '█ ': '▀',
+        ' █': ' ',
+        '  ': ' '
+      };
+
+      var ascii = '';
+      for (y = 0; y < size; y += 2) {
+        r1 = Math.floor((y - min) / cellSize);
+        r2 = Math.floor((y + 1 - min) / cellSize);
+        for (x = 0; x < size; x += 1) {
+          p = '█';
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r1, Math.floor((x - min) / cellSize))) {
+            p = ' ';
+          }
+
+          if (min <= x && x < max && min <= y+1 && y+1 < max && _this.isDark(r2, Math.floor((x - min) / cellSize))) {
+            p += ' ';
+          }
+          else {
+            p += '█';
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          ascii += (margin < 1 && y+1 >= max) ? blocksLastLineNoMargin[p] : blocks[p];
+        }
+
+        ascii += '\n';
+      }
+
+      if (size % 2 && margin > 0) {
+        return ascii.substring(0, ascii.length - size - 1) + Array(size+1).join('▀');
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.createASCII = function(cellSize, margin) {
+      cellSize = cellSize || 1;
+
+      if (cellSize < 2) {
+        return _createHalfASCII(margin);
+      }
+
+      cellSize -= 1;
+      margin = (typeof margin == 'undefined')? cellSize * 2 : margin;
+
+      var size = _this.getModuleCount() * cellSize + margin * 2;
+      var min = margin;
+      var max = size - margin;
+
+      var y, x, r, p;
+
+      var white = Array(cellSize+1).join('██');
+      var black = Array(cellSize+1).join('  ');
+
+      var ascii = '';
+      var line = '';
+      for (y = 0; y < size; y += 1) {
+        r = Math.floor( (y - min) / cellSize);
+        line = '';
+        for (x = 0; x < size; x += 1) {
+          p = 1;
+
+          if (min <= x && x < max && min <= y && y < max && _this.isDark(r, Math.floor((x - min) / cellSize))) {
+            p = 0;
+          }
+
+          // Output 2 characters per pixel, to create full square. 1 character per pixels gives only half width of square.
+          line += p ? white : black;
+        }
+
+        for (r = 0; r < cellSize; r += 1) {
+          ascii += line + '\n';
+        }
+      }
+
+      return ascii.substring(0, ascii.length-1);
+    };
+
+    _this.renderTo2dContext = function(context, cellSize) {
+      cellSize = cellSize || 2;
+      var length = _this.getModuleCount();
+      for (var row = 0; row < length; row++) {
+        for (var col = 0; col < length; col++) {
+          context.fillStyle = _this.isDark(row, col) ? 'black' : 'white';
+          context.fillRect(col * cellSize, row * cellSize, cellSize, cellSize);
+        }
+      }
+    }
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrcode.stringToBytes
+  //---------------------------------------------------------------------
+
+  qrcode.stringToBytesFuncs = {
+    'default' : function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        bytes.push(c & 0xff);
+      }
+      return bytes;
+    }
+  };
+
+  qrcode.stringToBytes = qrcode.stringToBytesFuncs['default'];
+
+  //---------------------------------------------------------------------
+  // qrcode.createStringToBytes
+  //---------------------------------------------------------------------
+
+  /**
+   * @param unicodeData base64 string of byte array.
+   * [16bit Unicode],[16bit Bytes], ...
+   * @param numChars
+   */
+  qrcode.createStringToBytes = function(unicodeData, numChars) {
+
+    // create conversion map.
+
+    var unicodeMap = function() {
+
+      var bin = base64DecodeInputStream(unicodeData);
+      var read = function() {
+        var b = bin.read();
+        if (b == -1) throw 'eof';
+        return b;
+      };
+
+      var count = 0;
+      var unicodeMap = {};
+      while (true) {
+        var b0 = bin.read();
+        if (b0 == -1) break;
+        var b1 = read();
+        var b2 = read();
+        var b3 = read();
+        var k = String.fromCharCode( (b0 << 8) | b1);
+        var v = (b2 << 8) | b3;
+        unicodeMap[k] = v;
+        count += 1;
+      }
+      if (count != numChars) {
+        throw count + ' != ' + numChars;
+      }
+
+      return unicodeMap;
+    }();
+
+    var unknownChar = '?'.charCodeAt(0);
+
+    return function(s) {
+      var bytes = [];
+      for (var i = 0; i < s.length; i += 1) {
+        var c = s.charCodeAt(i);
+        if (c < 128) {
+          bytes.push(c);
+        } else {
+          var b = unicodeMap[s.charAt(i)];
+          if (typeof b == 'number') {
+            if ( (b & 0xff) == b) {
+              // 1byte
+              bytes.push(b);
+            } else {
+              // 2bytes
+              bytes.push(b >>> 8);
+              bytes.push(b & 0xff);
+            }
+          } else {
+            bytes.push(unknownChar);
+          }
+        }
+      }
+      return bytes;
+    };
+  };
+
+  //---------------------------------------------------------------------
+  // QRMode
+  //---------------------------------------------------------------------
+
+  var QRMode = {
+    MODE_NUMBER :    1 << 0,
+    MODE_ALPHA_NUM : 1 << 1,
+    MODE_8BIT_BYTE : 1 << 2,
+    MODE_KANJI :     1 << 3
+  };
+
+  //---------------------------------------------------------------------
+  // QRErrorCorrectionLevel
+  //---------------------------------------------------------------------
+
+  var QRErrorCorrectionLevel = {
+    L : 1,
+    M : 0,
+    Q : 3,
+    H : 2
+  };
+
+  //---------------------------------------------------------------------
+  // QRMaskPattern
+  //---------------------------------------------------------------------
+
+  var QRMaskPattern = {
+    PATTERN000 : 0,
+    PATTERN001 : 1,
+    PATTERN010 : 2,
+    PATTERN011 : 3,
+    PATTERN100 : 4,
+    PATTERN101 : 5,
+    PATTERN110 : 6,
+    PATTERN111 : 7
+  };
+
+  //---------------------------------------------------------------------
+  // QRUtil
+  //---------------------------------------------------------------------
+
+  var QRUtil = function() {
+
+    var PATTERN_POSITION_TABLE = [
+      [],
+      [6, 18],
+      [6, 22],
+      [6, 26],
+      [6, 30],
+      [6, 34],
+      [6, 22, 38],
+      [6, 24, 42],
+      [6, 26, 46],
+      [6, 28, 50],
+      [6, 30, 54],
+      [6, 32, 58],
+      [6, 34, 62],
+      [6, 26, 46, 66],
+      [6, 26, 48, 70],
+      [6, 26, 50, 74],
+      [6, 30, 54, 78],
+      [6, 30, 56, 82],
+      [6, 30, 58, 86],
+      [6, 34, 62, 90],
+      [6, 28, 50, 72, 94],
+      [6, 26, 50, 74, 98],
+      [6, 30, 54, 78, 102],
+      [6, 28, 54, 80, 106],
+      [6, 32, 58, 84, 110],
+      [6, 30, 58, 86, 114],
+      [6, 34, 62, 90, 118],
+      [6, 26, 50, 74, 98, 122],
+      [6, 30, 54, 78, 102, 126],
+      [6, 26, 52, 78, 104, 130],
+      [6, 30, 56, 82, 108, 134],
+      [6, 34, 60, 86, 112, 138],
+      [6, 30, 58, 86, 114, 142],
+      [6, 34, 62, 90, 118, 146],
+      [6, 30, 54, 78, 102, 126, 150],
+      [6, 24, 50, 76, 102, 128, 154],
+      [6, 28, 54, 80, 106, 132, 158],
+      [6, 32, 58, 84, 110, 136, 162],
+      [6, 26, 54, 82, 110, 138, 166],
+      [6, 30, 58, 86, 114, 142, 170]
+    ];
+    var G15 = (1 << 10) | (1 << 8) | (1 << 5) | (1 << 4) | (1 << 2) | (1 << 1) | (1 << 0);
+    var G18 = (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 5) | (1 << 2) | (1 << 0);
+    var G15_MASK = (1 << 14) | (1 << 12) | (1 << 10) | (1 << 4) | (1 << 1);
+
+    var _this = {};
+
+    var getBCHDigit = function(data) {
+      var digit = 0;
+      while (data != 0) {
+        digit += 1;
+        data >>>= 1;
+      }
+      return digit;
+    };
+
+    _this.getBCHTypeInfo = function(data) {
+      var d = data << 10;
+      while (getBCHDigit(d) - getBCHDigit(G15) >= 0) {
+        d ^= (G15 << (getBCHDigit(d) - getBCHDigit(G15) ) );
+      }
+      return ( (data << 10) | d) ^ G15_MASK;
+    };
+
+    _this.getBCHTypeNumber = function(data) {
+      var d = data << 12;
+      while (getBCHDigit(d) - getBCHDigit(G18) >= 0) {
+        d ^= (G18 << (getBCHDigit(d) - getBCHDigit(G18) ) );
+      }
+      return (data << 12) | d;
+    };
+
+    _this.getPatternPosition = function(typeNumber) {
+      return PATTERN_POSITION_TABLE[typeNumber - 1];
+    };
+
+    _this.getMaskFunction = function(maskPattern) {
+
+      switch (maskPattern) {
+
+      case QRMaskPattern.PATTERN000 :
+        return function(i, j) { return (i + j) % 2 == 0; };
+      case QRMaskPattern.PATTERN001 :
+        return function(i, j) { return i % 2 == 0; };
+      case QRMaskPattern.PATTERN010 :
+        return function(i, j) { return j % 3 == 0; };
+      case QRMaskPattern.PATTERN011 :
+        return function(i, j) { return (i + j) % 3 == 0; };
+      case QRMaskPattern.PATTERN100 :
+        return function(i, j) { return (Math.floor(i / 2) + Math.floor(j / 3) ) % 2 == 0; };
+      case QRMaskPattern.PATTERN101 :
+        return function(i, j) { return (i * j) % 2 + (i * j) % 3 == 0; };
+      case QRMaskPattern.PATTERN110 :
+        return function(i, j) { return ( (i * j) % 2 + (i * j) % 3) % 2 == 0; };
+      case QRMaskPattern.PATTERN111 :
+        return function(i, j) { return ( (i * j) % 3 + (i + j) % 2) % 2 == 0; };
+
+      default :
+        throw 'bad maskPattern:' + maskPattern;
+      }
+    };
+
+    _this.getErrorCorrectPolynomial = function(errorCorrectLength) {
+      var a = qrPolynomial([1], 0);
+      for (var i = 0; i < errorCorrectLength; i += 1) {
+        a = a.multiply(qrPolynomial([1, QRMath.gexp(i)], 0) );
+      }
+      return a;
+    };
+
+    _this.getLengthInBits = function(mode, type) {
+
+      if (1 <= type && type < 10) {
+
+        // 1 - 9
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 10;
+        case QRMode.MODE_ALPHA_NUM : return 9;
+        case QRMode.MODE_8BIT_BYTE : return 8;
+        case QRMode.MODE_KANJI     : return 8;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 27) {
+
+        // 10 - 26
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 12;
+        case QRMode.MODE_ALPHA_NUM : return 11;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 10;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else if (type < 41) {
+
+        // 27 - 40
+
+        switch(mode) {
+        case QRMode.MODE_NUMBER    : return 14;
+        case QRMode.MODE_ALPHA_NUM : return 13;
+        case QRMode.MODE_8BIT_BYTE : return 16;
+        case QRMode.MODE_KANJI     : return 12;
+        default :
+          throw 'mode:' + mode;
+        }
+
+      } else {
+        throw 'type:' + type;
+      }
+    };
+
+    _this.getLostPoint = function(qrcode) {
+
+      var moduleCount = qrcode.getModuleCount();
+
+      var lostPoint = 0;
+
+      // LEVEL1
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount; col += 1) {
+
+          var sameCount = 0;
+          var dark = qrcode.isDark(row, col);
+
+          for (var r = -1; r <= 1; r += 1) {
+
+            if (row + r < 0 || moduleCount <= row + r) {
+              continue;
+            }
+
+            for (var c = -1; c <= 1; c += 1) {
+
+              if (col + c < 0 || moduleCount <= col + c) {
+                continue;
+              }
+
+              if (r == 0 && c == 0) {
+                continue;
+              }
+
+              if (dark == qrcode.isDark(row + r, col + c) ) {
+                sameCount += 1;
+              }
+            }
+          }
+
+          if (sameCount > 5) {
+            lostPoint += (3 + sameCount - 5);
+          }
+        }
+      };
+
+      // LEVEL2
+
+      for (var row = 0; row < moduleCount - 1; row += 1) {
+        for (var col = 0; col < moduleCount - 1; col += 1) {
+          var count = 0;
+          if (qrcode.isDark(row, col) ) count += 1;
+          if (qrcode.isDark(row + 1, col) ) count += 1;
+          if (qrcode.isDark(row, col + 1) ) count += 1;
+          if (qrcode.isDark(row + 1, col + 1) ) count += 1;
+          if (count == 0 || count == 4) {
+            lostPoint += 3;
+          }
+        }
+      }
+
+      // LEVEL3
+
+      for (var row = 0; row < moduleCount; row += 1) {
+        for (var col = 0; col < moduleCount - 6; col += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row, col + 1)
+              &&  qrcode.isDark(row, col + 2)
+              &&  qrcode.isDark(row, col + 3)
+              &&  qrcode.isDark(row, col + 4)
+              && !qrcode.isDark(row, col + 5)
+              &&  qrcode.isDark(row, col + 6) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount - 6; row += 1) {
+          if (qrcode.isDark(row, col)
+              && !qrcode.isDark(row + 1, col)
+              &&  qrcode.isDark(row + 2, col)
+              &&  qrcode.isDark(row + 3, col)
+              &&  qrcode.isDark(row + 4, col)
+              && !qrcode.isDark(row + 5, col)
+              &&  qrcode.isDark(row + 6, col) ) {
+            lostPoint += 40;
+          }
+        }
+      }
+
+      // LEVEL4
+
+      var darkCount = 0;
+
+      for (var col = 0; col < moduleCount; col += 1) {
+        for (var row = 0; row < moduleCount; row += 1) {
+          if (qrcode.isDark(row, col) ) {
+            darkCount += 1;
+          }
+        }
+      }
+
+      var ratio = Math.abs(100 * darkCount / moduleCount / moduleCount - 50) / 5;
+      lostPoint += ratio * 10;
+
+      return lostPoint;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // QRMath
+  //---------------------------------------------------------------------
+
+  var QRMath = function() {
+
+    var EXP_TABLE = new Array(256);
+    var LOG_TABLE = new Array(256);
+
+    // initialize tables
+    for (var i = 0; i < 8; i += 1) {
+      EXP_TABLE[i] = 1 << i;
+    }
+    for (var i = 8; i < 256; i += 1) {
+      EXP_TABLE[i] = EXP_TABLE[i - 4]
+        ^ EXP_TABLE[i - 5]
+        ^ EXP_TABLE[i - 6]
+        ^ EXP_TABLE[i - 8];
+    }
+    for (var i = 0; i < 255; i += 1) {
+      LOG_TABLE[EXP_TABLE[i] ] = i;
+    }
+
+    var _this = {};
+
+    _this.glog = function(n) {
+
+      if (n < 1) {
+        throw 'glog(' + n + ')';
+      }
+
+      return LOG_TABLE[n];
+    };
+
+    _this.gexp = function(n) {
+
+      while (n < 0) {
+        n += 255;
+      }
+
+      while (n >= 256) {
+        n -= 255;
+      }
+
+      return EXP_TABLE[n];
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrPolynomial
+  //---------------------------------------------------------------------
+
+  function qrPolynomial(num, shift) {
+
+    if (typeof num.length == 'undefined') {
+      throw num.length + '/' + shift;
+    }
+
+    var _num = function() {
+      var offset = 0;
+      while (offset < num.length && num[offset] == 0) {
+        offset += 1;
+      }
+      var _num = new Array(num.length - offset + shift);
+      for (var i = 0; i < num.length - offset; i += 1) {
+        _num[i] = num[i + offset];
+      }
+      return _num;
+    }();
+
+    var _this = {};
+
+    _this.getAt = function(index) {
+      return _num[index];
+    };
+
+    _this.getLength = function() {
+      return _num.length;
+    };
+
+    _this.multiply = function(e) {
+
+      var num = new Array(_this.getLength() + e.getLength() - 1);
+
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        for (var j = 0; j < e.getLength(); j += 1) {
+          num[i + j] ^= QRMath.gexp(QRMath.glog(_this.getAt(i) ) + QRMath.glog(e.getAt(j) ) );
+        }
+      }
+
+      return qrPolynomial(num, 0);
+    };
+
+    _this.mod = function(e) {
+
+      if (_this.getLength() - e.getLength() < 0) {
+        return _this;
+      }
+
+      var ratio = QRMath.glog(_this.getAt(0) ) - QRMath.glog(e.getAt(0) );
+
+      var num = new Array(_this.getLength() );
+      for (var i = 0; i < _this.getLength(); i += 1) {
+        num[i] = _this.getAt(i);
+      }
+
+      for (var i = 0; i < e.getLength(); i += 1) {
+        num[i] ^= QRMath.gexp(QRMath.glog(e.getAt(i) ) + ratio);
+      }
+
+      // recursive call
+      return qrPolynomial(num, 0).mod(e);
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // QRRSBlock
+  //---------------------------------------------------------------------
+
+  var QRRSBlock = function() {
+
+    var RS_BLOCK_TABLE = [
+
+      // L
+      // M
+      // Q
+      // H
+
+      // 1
+      [1, 26, 19],
+      [1, 26, 16],
+      [1, 26, 13],
+      [1, 26, 9],
+
+      // 2
+      [1, 44, 34],
+      [1, 44, 28],
+      [1, 44, 22],
+      [1, 44, 16],
+
+      // 3
+      [1, 70, 55],
+      [1, 70, 44],
+      [2, 35, 17],
+      [2, 35, 13],
+
+      // 4
+      [1, 100, 80],
+      [2, 50, 32],
+      [2, 50, 24],
+      [4, 25, 9],
+
+      // 5
+      [1, 134, 108],
+      [2, 67, 43],
+      [2, 33, 15, 2, 34, 16],
+      [2, 33, 11, 2, 34, 12],
+
+      // 6
+      [2, 86, 68],
+      [4, 43, 27],
+      [4, 43, 19],
+      [4, 43, 15],
+
+      // 7
+      [2, 98, 78],
+      [4, 49, 31],
+      [2, 32, 14, 4, 33, 15],
+      [4, 39, 13, 1, 40, 14],
+
+      // 8
+      [2, 121, 97],
+      [2, 60, 38, 2, 61, 39],
+      [4, 40, 18, 2, 41, 19],
+      [4, 40, 14, 2, 41, 15],
+
+      // 9
+      [2, 146, 116],
+      [3, 58, 36, 2, 59, 37],
+      [4, 36, 16, 4, 37, 17],
+      [4, 36, 12, 4, 37, 13],
+
+      // 10
+      [2, 86, 68, 2, 87, 69],
+      [4, 69, 43, 1, 70, 44],
+      [6, 43, 19, 2, 44, 20],
+      [6, 43, 15, 2, 44, 16],
+
+      // 11
+      [4, 101, 81],
+      [1, 80, 50, 4, 81, 51],
+      [4, 50, 22, 4, 51, 23],
+      [3, 36, 12, 8, 37, 13],
+
+      // 12
+      [2, 116, 92, 2, 117, 93],
+      [6, 58, 36, 2, 59, 37],
+      [4, 46, 20, 6, 47, 21],
+      [7, 42, 14, 4, 43, 15],
+
+      // 13
+      [4, 133, 107],
+      [8, 59, 37, 1, 60, 38],
+      [8, 44, 20, 4, 45, 21],
+      [12, 33, 11, 4, 34, 12],
+
+      // 14
+      [3, 145, 115, 1, 146, 116],
+      [4, 64, 40, 5, 65, 41],
+      [11, 36, 16, 5, 37, 17],
+      [11, 36, 12, 5, 37, 13],
+
+      // 15
+      [5, 109, 87, 1, 110, 88],
+      [5, 65, 41, 5, 66, 42],
+      [5, 54, 24, 7, 55, 25],
+      [11, 36, 12, 7, 37, 13],
+
+      // 16
+      [5, 122, 98, 1, 123, 99],
+      [7, 73, 45, 3, 74, 46],
+      [15, 43, 19, 2, 44, 20],
+      [3, 45, 15, 13, 46, 16],
+
+      // 17
+      [1, 135, 107, 5, 136, 108],
+      [10, 74, 46, 1, 75, 47],
+      [1, 50, 22, 15, 51, 23],
+      [2, 42, 14, 17, 43, 15],
+
+      // 18
+      [5, 150, 120, 1, 151, 121],
+      [9, 69, 43, 4, 70, 44],
+      [17, 50, 22, 1, 51, 23],
+      [2, 42, 14, 19, 43, 15],
+
+      // 19
+      [3, 141, 113, 4, 142, 114],
+      [3, 70, 44, 11, 71, 45],
+      [17, 47, 21, 4, 48, 22],
+      [9, 39, 13, 16, 40, 14],
+
+      // 20
+      [3, 135, 107, 5, 136, 108],
+      [3, 67, 41, 13, 68, 42],
+      [15, 54, 24, 5, 55, 25],
+      [15, 43, 15, 10, 44, 16],
+
+      // 21
+      [4, 144, 116, 4, 145, 117],
+      [17, 68, 42],
+      [17, 50, 22, 6, 51, 23],
+      [19, 46, 16, 6, 47, 17],
+
+      // 22
+      [2, 139, 111, 7, 140, 112],
+      [17, 74, 46],
+      [7, 54, 24, 16, 55, 25],
+      [34, 37, 13],
+
+      // 23
+      [4, 151, 121, 5, 152, 122],
+      [4, 75, 47, 14, 76, 48],
+      [11, 54, 24, 14, 55, 25],
+      [16, 45, 15, 14, 46, 16],
+
+      // 24
+      [6, 147, 117, 4, 148, 118],
+      [6, 73, 45, 14, 74, 46],
+      [11, 54, 24, 16, 55, 25],
+      [30, 46, 16, 2, 47, 17],
+
+      // 25
+      [8, 132, 106, 4, 133, 107],
+      [8, 75, 47, 13, 76, 48],
+      [7, 54, 24, 22, 55, 25],
+      [22, 45, 15, 13, 46, 16],
+
+      // 26
+      [10, 142, 114, 2, 143, 115],
+      [19, 74, 46, 4, 75, 47],
+      [28, 50, 22, 6, 51, 23],
+      [33, 46, 16, 4, 47, 17],
+
+      // 27
+      [8, 152, 122, 4, 153, 123],
+      [22, 73, 45, 3, 74, 46],
+      [8, 53, 23, 26, 54, 24],
+      [12, 45, 15, 28, 46, 16],
+
+      // 28
+      [3, 147, 117, 10, 148, 118],
+      [3, 73, 45, 23, 74, 46],
+      [4, 54, 24, 31, 55, 25],
+      [11, 45, 15, 31, 46, 16],
+
+      // 29
+      [7, 146, 116, 7, 147, 117],
+      [21, 73, 45, 7, 74, 46],
+      [1, 53, 23, 37, 54, 24],
+      [19, 45, 15, 26, 46, 16],
+
+      // 30
+      [5, 145, 115, 10, 146, 116],
+      [19, 75, 47, 10, 76, 48],
+      [15, 54, 24, 25, 55, 25],
+      [23, 45, 15, 25, 46, 16],
+
+      // 31
+      [13, 145, 115, 3, 146, 116],
+      [2, 74, 46, 29, 75, 47],
+      [42, 54, 24, 1, 55, 25],
+      [23, 45, 15, 28, 46, 16],
+
+      // 32
+      [17, 145, 115],
+      [10, 74, 46, 23, 75, 47],
+      [10, 54, 24, 35, 55, 25],
+      [19, 45, 15, 35, 46, 16],
+
+      // 33
+      [17, 145, 115, 1, 146, 116],
+      [14, 74, 46, 21, 75, 47],
+      [29, 54, 24, 19, 55, 25],
+      [11, 45, 15, 46, 46, 16],
+
+      // 34
+      [13, 145, 115, 6, 146, 116],
+      [14, 74, 46, 23, 75, 47],
+      [44, 54, 24, 7, 55, 25],
+      [59, 46, 16, 1, 47, 17],
+
+      // 35
+      [12, 151, 121, 7, 152, 122],
+      [12, 75, 47, 26, 76, 48],
+      [39, 54, 24, 14, 55, 25],
+      [22, 45, 15, 41, 46, 16],
+
+      // 36
+      [6, 151, 121, 14, 152, 122],
+      [6, 75, 47, 34, 76, 48],
+      [46, 54, 24, 10, 55, 25],
+      [2, 45, 15, 64, 46, 16],
+
+      // 37
+      [17, 152, 122, 4, 153, 123],
+      [29, 74, 46, 14, 75, 47],
+      [49, 54, 24, 10, 55, 25],
+      [24, 45, 15, 46, 46, 16],
+
+      // 38
+      [4, 152, 122, 18, 153, 123],
+      [13, 74, 46, 32, 75, 47],
+      [48, 54, 24, 14, 55, 25],
+      [42, 45, 15, 32, 46, 16],
+
+      // 39
+      [20, 147, 117, 4, 148, 118],
+      [40, 75, 47, 7, 76, 48],
+      [43, 54, 24, 22, 55, 25],
+      [10, 45, 15, 67, 46, 16],
+
+      // 40
+      [19, 148, 118, 6, 149, 119],
+      [18, 75, 47, 31, 76, 48],
+      [34, 54, 24, 34, 55, 25],
+      [20, 45, 15, 61, 46, 16]
+    ];
+
+    var qrRSBlock = function(totalCount, dataCount) {
+      var _this = {};
+      _this.totalCount = totalCount;
+      _this.dataCount = dataCount;
+      return _this;
+    };
+
+    var _this = {};
+
+    var getRsBlockTable = function(typeNumber, errorCorrectionLevel) {
+
+      switch(errorCorrectionLevel) {
+      case QRErrorCorrectionLevel.L :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 0];
+      case QRErrorCorrectionLevel.M :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 1];
+      case QRErrorCorrectionLevel.Q :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 2];
+      case QRErrorCorrectionLevel.H :
+        return RS_BLOCK_TABLE[(typeNumber - 1) * 4 + 3];
+      default :
+        return undefined;
+      }
+    };
+
+    _this.getRSBlocks = function(typeNumber, errorCorrectionLevel) {
+
+      var rsBlock = getRsBlockTable(typeNumber, errorCorrectionLevel);
+
+      if (typeof rsBlock == 'undefined') {
+        throw 'bad rs block @ typeNumber:' + typeNumber +
+            '/errorCorrectionLevel:' + errorCorrectionLevel;
+      }
+
+      var length = rsBlock.length / 3;
+
+      var list = [];
+
+      for (var i = 0; i < length; i += 1) {
+
+        var count = rsBlock[i * 3 + 0];
+        var totalCount = rsBlock[i * 3 + 1];
+        var dataCount = rsBlock[i * 3 + 2];
+
+        for (var j = 0; j < count; j += 1) {
+          list.push(qrRSBlock(totalCount, dataCount) );
+        }
+      }
+
+      return list;
+    };
+
+    return _this;
+  }();
+
+  //---------------------------------------------------------------------
+  // qrBitBuffer
+  //---------------------------------------------------------------------
+
+  var qrBitBuffer = function() {
+
+    var _buffer = [];
+    var _length = 0;
+
+    var _this = {};
+
+    _this.getBuffer = function() {
+      return _buffer;
+    };
+
+    _this.getAt = function(index) {
+      var bufIndex = Math.floor(index / 8);
+      return ( (_buffer[bufIndex] >>> (7 - index % 8) ) & 1) == 1;
+    };
+
+    _this.put = function(num, length) {
+      for (var i = 0; i < length; i += 1) {
+        _this.putBit( ( (num >>> (length - i - 1) ) & 1) == 1);
+      }
+    };
+
+    _this.getLengthInBits = function() {
+      return _length;
+    };
+
+    _this.putBit = function(bit) {
+
+      var bufIndex = Math.floor(_length / 8);
+      if (_buffer.length <= bufIndex) {
+        _buffer.push(0);
+      }
+
+      if (bit) {
+        _buffer[bufIndex] |= (0x80 >>> (_length % 8) );
+      }
+
+      _length += 1;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrNumber
+  //---------------------------------------------------------------------
+
+  var qrNumber = function(data) {
+
+    var _mode = QRMode.MODE_NUMBER;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _data;
+
+      var i = 0;
+
+      while (i + 2 < data.length) {
+        buffer.put(strToNum(data.substring(i, i + 3) ), 10);
+        i += 3;
+      }
+
+      if (i < data.length) {
+        if (data.length - i == 1) {
+          buffer.put(strToNum(data.substring(i, i + 1) ), 4);
+        } else if (data.length - i == 2) {
+          buffer.put(strToNum(data.substring(i, i + 2) ), 7);
+        }
+      }
+    };
+
+    var strToNum = function(s) {
+      var num = 0;
+      for (var i = 0; i < s.length; i += 1) {
+        num = num * 10 + chatToNum(s.charAt(i) );
+      }
+      return num;
+    };
+
+    var chatToNum = function(c) {
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      }
+      throw 'illegal char :' + c;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrAlphaNum
+  //---------------------------------------------------------------------
+
+  var qrAlphaNum = function(data) {
+
+    var _mode = QRMode.MODE_ALPHA_NUM;
+    var _data = data;
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _data.length;
+    };
+
+    _this.write = function(buffer) {
+
+      var s = _data;
+
+      var i = 0;
+
+      while (i + 1 < s.length) {
+        buffer.put(
+          getCode(s.charAt(i) ) * 45 +
+          getCode(s.charAt(i + 1) ), 11);
+        i += 2;
+      }
+
+      if (i < s.length) {
+        buffer.put(getCode(s.charAt(i) ), 6);
+      }
+    };
+
+    var getCode = function(c) {
+
+      if ('0' <= c && c <= '9') {
+        return c.charCodeAt(0) - '0'.charCodeAt(0);
+      } else if ('A' <= c && c <= 'Z') {
+        return c.charCodeAt(0) - 'A'.charCodeAt(0) + 10;
+      } else {
+        switch (c) {
+        case ' ' : return 36;
+        case '$' : return 37;
+        case '%' : return 38;
+        case '*' : return 39;
+        case '+' : return 40;
+        case '-' : return 41;
+        case '.' : return 42;
+        case '/' : return 43;
+        case ':' : return 44;
+        default :
+          throw 'illegal char :' + c;
+        }
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qr8BitByte
+  //---------------------------------------------------------------------
+
+  var qr8BitByte = function(data) {
+
+    var _mode = QRMode.MODE_8BIT_BYTE;
+    var _data = data;
+    var _bytes = qrcode.stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return _bytes.length;
+    };
+
+    _this.write = function(buffer) {
+      for (var i = 0; i < _bytes.length; i += 1) {
+        buffer.put(_bytes[i], 8);
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // qrKanji
+  //---------------------------------------------------------------------
+
+  var qrKanji = function(data) {
+
+    var _mode = QRMode.MODE_KANJI;
+    var _data = data;
+
+    var stringToBytes = qrcode.stringToBytesFuncs['SJIS'];
+    if (!stringToBytes) {
+      throw 'sjis not supported.';
+    }
+    !function(c, code) {
+      // self test for sjis support.
+      var test = stringToBytes(c);
+      if (test.length != 2 || ( (test[0] << 8) | test[1]) != code) {
+        throw 'sjis not supported.';
+      }
+    }('\u53cb', 0x9746);
+
+    var _bytes = stringToBytes(data);
+
+    var _this = {};
+
+    _this.getMode = function() {
+      return _mode;
+    };
+
+    _this.getLength = function(buffer) {
+      return ~~(_bytes.length / 2);
+    };
+
+    _this.write = function(buffer) {
+
+      var data = _bytes;
+
+      var i = 0;
+
+      while (i + 1 < data.length) {
+
+        var c = ( (0xff & data[i]) << 8) | (0xff & data[i + 1]);
+
+        if (0x8140 <= c && c <= 0x9FFC) {
+          c -= 0x8140;
+        } else if (0xE040 <= c && c <= 0xEBBF) {
+          c -= 0xC140;
+        } else {
+          throw 'illegal char at ' + (i + 1) + '/' + c;
+        }
+
+        c = ( (c >>> 8) & 0xff) * 0xC0 + (c & 0xff);
+
+        buffer.put(c, 13);
+
+        i += 2;
+      }
+
+      if (i < data.length) {
+        throw 'illegal char at ' + (i + 1);
+      }
+    };
+
+    return _this;
+  };
+
+  //=====================================================================
+  // GIF Support etc.
+  //
+
+  //---------------------------------------------------------------------
+  // byteArrayOutputStream
+  //---------------------------------------------------------------------
+
+  var byteArrayOutputStream = function() {
+
+    var _bytes = [];
+
+    var _this = {};
+
+    _this.writeByte = function(b) {
+      _bytes.push(b & 0xff);
+    };
+
+    _this.writeShort = function(i) {
+      _this.writeByte(i);
+      _this.writeByte(i >>> 8);
+    };
+
+    _this.writeBytes = function(b, off, len) {
+      off = off || 0;
+      len = len || b.length;
+      for (var i = 0; i < len; i += 1) {
+        _this.writeByte(b[i + off]);
+      }
+    };
+
+    _this.writeString = function(s) {
+      for (var i = 0; i < s.length; i += 1) {
+        _this.writeByte(s.charCodeAt(i) );
+      }
+    };
+
+    _this.toByteArray = function() {
+      return _bytes;
+    };
+
+    _this.toString = function() {
+      var s = '';
+      s += '[';
+      for (var i = 0; i < _bytes.length; i += 1) {
+        if (i > 0) {
+          s += ',';
+        }
+        s += _bytes[i];
+      }
+      s += ']';
+      return s;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64EncodeOutputStream
+  //---------------------------------------------------------------------
+
+  var base64EncodeOutputStream = function() {
+
+    var _buffer = 0;
+    var _buflen = 0;
+    var _length = 0;
+    var _base64 = '';
+
+    var _this = {};
+
+    var writeEncoded = function(b) {
+      _base64 += String.fromCharCode(encode(b & 0x3f) );
+    };
+
+    var encode = function(n) {
+      if (n < 0) {
+        // error.
+      } else if (n < 26) {
+        return 0x41 + n;
+      } else if (n < 52) {
+        return 0x61 + (n - 26);
+      } else if (n < 62) {
+        return 0x30 + (n - 52);
+      } else if (n == 62) {
+        return 0x2b;
+      } else if (n == 63) {
+        return 0x2f;
+      }
+      throw 'n:' + n;
+    };
+
+    _this.writeByte = function(n) {
+
+      _buffer = (_buffer << 8) | (n & 0xff);
+      _buflen += 8;
+      _length += 1;
+
+      while (_buflen >= 6) {
+        writeEncoded(_buffer >>> (_buflen - 6) );
+        _buflen -= 6;
+      }
+    };
+
+    _this.flush = function() {
+
+      if (_buflen > 0) {
+        writeEncoded(_buffer << (6 - _buflen) );
+        _buffer = 0;
+        _buflen = 0;
+      }
+
+      if (_length % 3 != 0) {
+        // padding
+        var padlen = 3 - _length % 3;
+        for (var i = 0; i < padlen; i += 1) {
+          _base64 += '=';
+        }
+      }
+    };
+
+    _this.toString = function() {
+      return _base64;
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // base64DecodeInputStream
+  //---------------------------------------------------------------------
+
+  var base64DecodeInputStream = function(str) {
+
+    var _str = str;
+    var _pos = 0;
+    var _buffer = 0;
+    var _buflen = 0;
+
+    var _this = {};
+
+    _this.read = function() {
+
+      while (_buflen < 8) {
+
+        if (_pos >= _str.length) {
+          if (_buflen == 0) {
+            return -1;
+          }
+          throw 'unexpected end of file./' + _buflen;
+        }
+
+        var c = _str.charAt(_pos);
+        _pos += 1;
+
+        if (c == '=') {
+          _buflen = 0;
+          return -1;
+        } else if (c.match(/^\s$/) ) {
+          // ignore if whitespace.
+          continue;
+        }
+
+        _buffer = (_buffer << 6) | decode(c.charCodeAt(0) );
+        _buflen += 6;
+      }
+
+      var n = (_buffer >>> (_buflen - 8) ) & 0xff;
+      _buflen -= 8;
+      return n;
+    };
+
+    var decode = function(c) {
+      if (0x41 <= c && c <= 0x5a) {
+        return c - 0x41;
+      } else if (0x61 <= c && c <= 0x7a) {
+        return c - 0x61 + 26;
+      } else if (0x30 <= c && c <= 0x39) {
+        return c - 0x30 + 52;
+      } else if (c == 0x2b) {
+        return 62;
+      } else if (c == 0x2f) {
+        return 63;
+      } else {
+        throw 'c:' + c;
+      }
+    };
+
+    return _this;
+  };
+
+  //---------------------------------------------------------------------
+  // gifImage (B/W)
+  //---------------------------------------------------------------------
+
+  var gifImage = function(width, height) {
+
+    var _width = width;
+    var _height = height;
+    var _data = new Array(width * height);
+
+    var _this = {};
+
+    _this.setPixel = function(x, y, pixel) {
+      _data[y * _width + x] = pixel;
+    };
+
+    _this.write = function(out) {
+
+      //---------------------------------
+      // GIF Signature
+
+      out.writeString('GIF87a');
+
+      //---------------------------------
+      // Screen Descriptor
+
+      out.writeShort(_width);
+      out.writeShort(_height);
+
+      out.writeByte(0x80); // 2bit
+      out.writeByte(0);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Global Color Map
+
+      // black
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+      out.writeByte(0x00);
+
+      // white
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+      out.writeByte(0xff);
+
+      //---------------------------------
+      // Image Descriptor
+
+      out.writeString(',');
+      out.writeShort(0);
+      out.writeShort(0);
+      out.writeShort(_width);
+      out.writeShort(_height);
+      out.writeByte(0);
+
+      //---------------------------------
+      // Local Color Map
+
+      //---------------------------------
+      // Raster Data
+
+      var lzwMinCodeSize = 2;
+      var raster = getLZWRaster(lzwMinCodeSize);
+
+      out.writeByte(lzwMinCodeSize);
+
+      var offset = 0;
+
+      while (raster.length - offset > 255) {
+        out.writeByte(255);
+        out.writeBytes(raster, offset, 255);
+        offset += 255;
+      }
+
+      out.writeByte(raster.length - offset);
+      out.writeBytes(raster, offset, raster.length - offset);
+      out.writeByte(0x00);
+
+      //---------------------------------
+      // GIF Terminator
+      out.writeString(';');
+    };
+
+    var bitOutputStream = function(out) {
+
+      var _out = out;
+      var _bitLength = 0;
+      var _bitBuffer = 0;
+
+      var _this = {};
+
+      _this.write = function(data, length) {
+
+        if ( (data >>> length) != 0) {
+          throw 'length over';
+        }
+
+        while (_bitLength + length >= 8) {
+          _out.writeByte(0xff & ( (data << _bitLength) | _bitBuffer) );
+          length -= (8 - _bitLength);
+          data >>>= (8 - _bitLength);
+          _bitBuffer = 0;
+          _bitLength = 0;
+        }
+
+        _bitBuffer = (data << _bitLength) | _bitBuffer;
+        _bitLength = _bitLength + length;
+      };
+
+      _this.flush = function() {
+        if (_bitLength > 0) {
+          _out.writeByte(_bitBuffer);
+        }
+      };
+
+      return _this;
+    };
+
+    var getLZWRaster = function(lzwMinCodeSize) {
+
+      var clearCode = 1 << lzwMinCodeSize;
+      var endCode = (1 << lzwMinCodeSize) + 1;
+      var bitLength = lzwMinCodeSize + 1;
+
+      // Setup LZWTable
+      var table = lzwTable();
+
+      for (var i = 0; i < clearCode; i += 1) {
+        table.add(String.fromCharCode(i) );
+      }
+      table.add(String.fromCharCode(clearCode) );
+      table.add(String.fromCharCode(endCode) );
+
+      var byteOut = byteArrayOutputStream();
+      var bitOut = bitOutputStream(byteOut);
+
+      // clear code
+      bitOut.write(clearCode, bitLength);
+
+      var dataIndex = 0;
+
+      var s = String.fromCharCode(_data[dataIndex]);
+      dataIndex += 1;
+
+      while (dataIndex < _data.length) {
+
+        var c = String.fromCharCode(_data[dataIndex]);
+        dataIndex += 1;
+
+        if (table.contains(s + c) ) {
+
+          s = s + c;
+
+        } else {
+
+          bitOut.write(table.indexOf(s), bitLength);
+
+          if (table.size() < 0xfff) {
+
+            if (table.size() == (1 << bitLength) ) {
+              bitLength += 1;
+            }
+
+            table.add(s + c);
+          }
+
+          s = c;
+        }
+      }
+
+      bitOut.write(table.indexOf(s), bitLength);
+
+      // end code
+      bitOut.write(endCode, bitLength);
+
+      bitOut.flush();
+
+      return byteOut.toByteArray();
+    };
+
+    var lzwTable = function() {
+
+      var _map = {};
+      var _size = 0;
+
+      var _this = {};
+
+      _this.add = function(key) {
+        if (_this.contains(key) ) {
+          throw 'dup key:' + key;
+        }
+        _map[key] = _size;
+        _size += 1;
+      };
+
+      _this.size = function() {
+        return _size;
+      };
+
+      _this.indexOf = function(key) {
+        return _map[key];
+      };
+
+      _this.contains = function(key) {
+        return typeof _map[key] != 'undefined';
+      };
+
+      return _this;
+    };
+
+    return _this;
+  };
+
+  var createDataURL = function(width, height, getPixel) {
+    var gif = gifImage(width, height);
+    for (var y = 0; y < height; y += 1) {
+      for (var x = 0; x < width; x += 1) {
+        gif.setPixel(x, y, getPixel(x, y) );
+      }
+    }
+
+    var b = byteArrayOutputStream();
+    gif.write(b);
+
+    var base64 = base64EncodeOutputStream();
+    var bytes = b.toByteArray();
+    for (var i = 0; i < bytes.length; i += 1) {
+      base64.writeByte(bytes[i]);
+    }
+    base64.flush();
+
+    return 'data:image/gif;base64,' + base64;
+  };
+
+  //---------------------------------------------------------------------
+  // returns qrcode function.
+
+  return qrcode;
+}();
+
+// multibyte support
+!function() {
+
+  qrcode.stringToBytesFuncs['UTF-8'] = function(s) {
+    // http://stackoverflow.com/questions/18729405/how-to-convert-utf8-string-to-byte-array
+    function toUTF8Array(str) {
+      var utf8 = [];
+      for (var i=0; i < str.length; i++) {
+        var charcode = str.charCodeAt(i);
+        if (charcode < 0x80) utf8.push(charcode);
+        else if (charcode < 0x800) {
+          utf8.push(0xc0 | (charcode >> 6),
+              0x80 | (charcode & 0x3f));
+        }
+        else if (charcode < 0xd800 || charcode >= 0xe000) {
+          utf8.push(0xe0 | (charcode >> 12),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+        // surrogate pair
+        else {
+          i++;
+          // UTF-16 encodes 0x10000-0x10FFFF by
+          // subtracting 0x10000 and splitting the
+          // 20 bits of 0x0-0xFFFFF into two halves
+          charcode = 0x10000 + (((charcode & 0x3ff)<<10)
+            | (str.charCodeAt(i) & 0x3ff));
+          utf8.push(0xf0 | (charcode >>18),
+              0x80 | ((charcode>>12) & 0x3f),
+              0x80 | ((charcode>>6) & 0x3f),
+              0x80 | (charcode & 0x3f));
+        }
+      }
+      return utf8;
+    }
+    return toUTF8Array(s);
+  };
+
+}();
 // ---------- Freunde (v2.3): Freundescode, Freundesliste, Freundes-Rangliste, Herausforderungen, Überholt-Hinweise ----------
 // Firebase per REST (anonyme Anmeldung + Firestore, Region Frankfurt) – ohne zusätzliche Bibliothek.
 // Datenschutz: Firebase wird erst genutzt, wenn die Freunde-Seite einmal geöffnet wurde.
@@ -3944,7 +6262,7 @@ const Friends=(()=>{
   const K='kippwerk_friends',FSB='https://firestore.googleapis.com/v1/projects/'+FB.pid+'/databases/(default)/documents';
   const AB='23456789ABCDEFGHJKLMNPQRSTUVWXYZ',CH_DAYS=3,MAXF=100;
   let S={};try{const o=JSON.parse(localStorage.getItem(K)||'{}');if(o&&typeof o==='object')S=o}catch(e){}
-  S.fb=S.fb||{};S.frc=S.frc||[];S.sent=S.sent||[];S.wins=S.wins||0;S.seen=S.seen||{};S.notes=S.notes||[];
+  S.fb=S.fb||{};S.frc=S.frc||[];S.sent=S.sent||[];S.wins=S.wins||0;S.seen=S.seen||{};S.notes=S.notes||[];S.nd=S.nd||{};
   const save=()=>{try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}};
   const R={busy:false,last:0,lastPub:0,ok:false,err:'',friends:null,prof:{},inbox:[],tab:'list',rank:'daily',rmArm:null,active:null};
   const tr=s=>I18N.tr(s),esc=s=>String(s==null?'':s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -4004,12 +6322,13 @@ const Friends=(()=>{
     for(const it of R.inbox){
       if(it.type==='add'&&isFriend(it.from)){del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
       if(it.type==='chres'){const s=S.sent.find(x=>x.id===it.cid);
-        if(s&&s.st==='open'&&it.exp){s.st='exp'}else if(s&&s.st==='open'){s.st=it.won?'lost':'won';s.val=it.val||0;if(!it.won){S.wins++;note({k:'chwin',n:it.n});try{Badges.check()}catch(e){}}else note({k:'chlost',n:it.n,val:it.val})}
+        if(s&&s.st==='open'&&it.exp){s.st='exp'}else if(s&&s.st==='open'){s.st=it.won?'lost':'won';s.val=it.val||0;if(!it.won){S.wins++;note({k:'chwin',n:it.n,val:it.val,t:s.t,duel:s.k==='v'});try{Badges.check()}catch(e){}}else note({k:'chlost',n:it.n,val:it.val,t:s.t,duel:s.k==='v',b:s.b,to:s.to})}
         del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
       if(it.type==='ch'&&it.exp&&it.exp<Date.now()){   // abgelaufen → als verloren melden
         send(it.from,'chres',{cid:it.cid,won:false,val:0,exp:1}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});continue}
+      if(it.type==='ch'&&it.k==='v'&&!S.nd[it.cid]){S.nd[it.cid]=1;note({k:'duin',n:it.n,b:it.b,t:it.t,cid:it.cid})}
       keep.push(it)}
-    R.inbox=keep;
+    R.inbox=keep;for(const k in S.nd)if(!keep.some(i=>i.cid===k))delete S.nd[k];
     for(const s of S.sent)if(s.st==='open'&&s.exp&&s.exp+864e5<Date.now())s.st='exp';   // keine Antwort → abgelaufen (zählt nicht)
     save()}
   // Überholt-Hinweise: Tagesspiel heute und Endlos-Rekorde der Felder, die du gespielt hast
@@ -4028,12 +6347,18 @@ const Friends=(()=>{
     let ic='🏁',t='',s='',btn='';
     if(x.k==='day'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Tagesspiel')} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.b)}`}
     else if(x.k==='e'){t=`<b>${esc(x.n)}</b> ${tr('hat dich überholt')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${fmt(x.a)} ${tr('statt deiner')} ${fmt(x.c)}`;btn=`<button class="btn sm" data-fa="rev" data-b="${x.b}">${tr('Revanche')}</button>`}
-    else if(x.k==='chwin'){ic='🏆';t=tr('Herausforderung gewonnen');s=`${tr('gegen')} ${esc(x.n)}`}
+    else if(x.k==='chwin'){ic='🏆';t=x.duel?tr('Duell gewonnen'):tr('Herausforderung gewonnen');s=`${tr('gegen')} ${esc(x.n)}`+(x.duel&&x.t!=null?` · ${fmt(x.t)} : ${fmt(x.val||0)}`:'')}
+    else if(x.k==='chlost'&&x.duel){ic='💀';t=`<b>${esc(x.n)}</b> ${tr('hat dein Duell gewonnen')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${fmt(x.val||0)} : ${fmt(x.t||0)}`;btn=`<button class="btn sm" data-fa="drev">${tr('Revanche')}</button>`}
+    else if(x.k==='dlost'){ic='💀';t=`${tr('Duell aufgegeben')} – ${tr('gegen')} <b>${esc(x.n)}</b>`;s=`${tr('Endlos')} ${bLabel(x.b)}`;btn=`<button class="btn sm" data-fa="drev">${tr('Revanche')}</button>`}
     else if(x.k==='chlost'){ic='⚔️';t=`<b>${esc(x.n)}</b> ${tr('hat deine Herausforderung geschafft')}`;s=x.val?fmt(x.val):''}
+    else if(x.k==='duin'){ic='⚔️';t=`<b>${esc(x.n)}</b> ${tr('fordert dich zum Duell')}`;s=`${tr('Endlos')} ${bLabel(x.b)} · ${tr('schlage')} ${fmt(x.t)}`;btn=`<button class="btn sm" data-fa="dacc">${tr('Annehmen')}</button>`}
     el.innerHTML=`<span class="fn-ic">${ic}</span><span class="fn-t"><span>${t}</span><small>${s}</small></span>${btn}<button class="btn sm alt" data-fa="ok">OK</button>`;
     el.className='frnote'+(x.k==='chwin'?' good':'');el.hidden=false}
   document.addEventListener('click',e=>{const b=e.target.closest('#frNote [data-fa]');if(!b)return;const x=S.notes.shift();save();
-    if(b.dataset.fa==='rev'&&x&&boardOpen(x.b)){settings.size=x.b;saveSettings();showNote();start('endless');return}showNote()});
+    if(b.dataset.fa==='rev'&&x&&boardOpen(x.b)){settings.size=x.b;saveSettings();showNote();start('endless');return}
+    if(b.dataset.fa==='drev'&&x){showNote();revanche({to:x.to,n:x.n,b:x.b});return}
+    if(b.dataset.fa==='dacc'&&x){const it=R.inbox.find(i=>i.cid===x.cid&&i.type==='ch');showNote();if(it)accept(it);else toast(tr('Dieses Duell ist nicht mehr offen'));return}
+    showNote()});
 
   // ---- Freunde hinzufügen / entfernen ----
   const norm=c=>{c=String(c||'').toUpperCase().replace(/[^0-9A-Z]/g,'');if(c.startsWith('KIPP'))c=c.slice(4);return c};
@@ -4052,48 +6377,87 @@ const Friends=(()=>{
       if(await addUid(d.uid)){$('frCodeIn').value='';render()}}catch(e){toast(tr('Keine Verbindung'))}}
   async function remove(uid){try{await del('/users/'+me()+'/friends/'+uid)}catch(e){toast(tr('Keine Verbindung'));return}
     R.friends=(R.friends||S.frc).filter(f=>f.uid!==uid);S.frc=R.friends.slice();save();render()}
-  function share(){const c=fmtCode(S.fb.code),txt=tr('Spiel mit mir KIPPWERK! Mein Freundescode:')+' '+c+'\nhttps://play.google.com/store/apps/details?id=de.daviddigital.kippwerk';
+  // ---- QR-Code (v2.4): zeigt einen Link mit dem Code; mit der normalen Kamera gescannt führt er in den Play Store ----
+  const qrUrl=c=>'https://daviddigital-de.github.io/kippwerk/f/?c='+c;
+  function qrSvg(){if(!S.fb.code||typeof qrcode!=='function')return '';
+    try{const q=qrcode(0,'M');q.addData(qrUrl(S.fb.code));q.make();return '<div class="fr-qr">'+q.createSvgTag({cellSize:4,margin:2,scalable:true})+'</div>'}catch(e){return ''}}
+  async function scanQR(){const C=window.Capacitor,nat=C&&C.isNativePlatform&&C.isNativePlatform();
+    let P=null;try{P=nat&&((C.Plugins&&C.Plugins.BarcodeScanner)||(C.registerPlugin&&C.registerPlugin('BarcodeScanner')))}catch(e){}
+    if(!P){toast(tr('QR-Scannen gibt es nur in der App'));return}
+    try{
+      if(C.getPlatform()==='android'){const a=await P.isGoogleBarcodeScannerModuleAvailable();
+        if(!a||!a.available){toast(tr('Scanner wird eingerichtet – gleich nochmal tippen'));P.installGoogleBarcodeScannerModule().catch(()=>{});return}}
+      else{toast(tr('Auf dem iPhone bitte den Code eingeben'));return}   // Scanner-Plugin unterstützt iOS (SPM) noch nicht
+      const r=await P.scan({formats:['QR_CODE']});const b=r&&r.barcodes&&r.barcodes[0];const v=b&&(b.rawValue||b.displayValue);if(!v)return;
+      const m=String(v).match(/[?&]c=([0-9A-Za-z]{6})/)||String(v).match(/KIPP-?([0-9A-Za-z]{6})/i);
+      if(!m){toast(tr('Das ist kein KIPPWERK-Freundescode'));return}
+      await addCode(m[1])}
+    catch(e){const t=String(e&&e.message||e);if(!/cancel/i.test(t))toast(tr('Scannen nicht möglich'))}}
+  function share(){const c=fmtCode(S.fb.code),txt=tr('Spiel mit mir KIPPWERK! Mein Freundescode:')+' '+c+'\n'+qrUrl(S.fb.code);
     try{const C=window.Capacitor,P=C&&C.isNativePlatform&&C.isNativePlatform()&&((C.Plugins&&C.Plugins.Share)||(C.registerPlugin&&C.registerPlugin('Share')));if(P){P.share({title:'KIPPWERK',text:txt,dialogTitle:tr('Teilen')}).catch(()=>{});return}}catch(e){}
     if(navigator.share){navigator.share({text:txt}).catch(()=>{});return}
     try{navigator.clipboard.writeText(txt);toast(tr('Kopiert'))}catch(e){}}
 
-  // ---- Herausforderungen ----
-  const CHK={e:'Endlos',d:'Tagesspiel',l:'Etappe'};
-  function chLabel(c){return c.k==='e'?tr('Endlos')+' '+bLabel(c.b)+' · '+tr('schlage')+' '+fmt(c.t)
+  // ---- Duelle (v2.4) ----
+  // Ablauf: Feldgröße wählen → neue Endlos-Runde mit festem Seed (gleiche Steine für beide, keine Rettung)
+  // → Ergebnis geht als Duell an den Freund (Posteingang „ch“, k:'v') → er spielt dasselbe Feld → Ergebnis „chres“ zurück.
+  // Wer verliert, bekommt „Revanche“ (neues Duell, gleiche Feldgröße, neue Steine).
+  // Ältere Herausforderungen (k:'e'|'d'|'l' aus v2.3) werden weiterhin angenommen und ausgewertet.
+  function chLabel(c){return c.k==='v'?'⚔️ '+tr('Duell')+' · '+tr('Endlos')+' '+bLabel(c.b)+(c.t!=null?' · '+tr('schlage')+' '+fmt(c.t):'')
+    :c.k==='e'?tr('Endlos')+' '+bLabel(c.b)+' · '+tr('schlage')+' '+fmt(c.t)
     :c.k==='d'?tr('Tagesspiel')+' '+tr('heute')+' · '+tr('schlage')+' '+fmt(c.t)
     :tr('Etappe')+' '+stg(c.no)+' · '+'★'.repeat(c.t)+' '+tr('schaffen')}
-  function chOptions(){const o=[],b=curBoard(),bb=myBest(b);
-    if(bb>0)o.push({v:'e',t:'∞ '+tr('Endlos')+' '+bLabel(b)+' · '+fmt(bb)});
-    for(const x of BOARDS)if(x!==b&&myBest(x)>0&&o.length<4)o.push({v:'e'+x,t:'∞ '+tr('Endlos')+' '+bLabel(x)+' · '+fmt(myBest(x))});
-    const d=myDay();if(d>0)o.push({v:'d',t:'📅 '+tr('Tagesspiel heute')+' · '+fmt(d)});
-    let n=0;for(let i=LEVELS.length;i>=1;i--)if(LP[i]){n=i;break}
-    if(n)o.push({v:'l',t:'🗺 '+tr('Etappe')+' '+stg(n)+' · '+'★'.repeat(LP[n])});return{o,n}}
-  function challenge(uid,anchor){const {o,n}=chOptions();
-    if(!o.length){toast(tr('Spiel zuerst eine Runde – dann kannst du herausfordern'));return}
-    PopMenu.open(anchor,[{sep:1,t:tr('Herausfordern mit …')},...o],v=>{let c;
-      if(v==='d')c={k:'d',t:myDay(),day:todayKey()};else if(v==='l')c={k:'l',no:n,t:LP[n]};
-      else{const b=v==='e'?curBoard():v.slice(1);c={k:'e',b,t:myBest(b)}}
-      sendCh(uid,c)})}
-  async function sendCh(uid,c){const cid=me().slice(0,6)+Date.now().toString(36),exp=Date.now()+CH_DAYS*864e5;
-    try{await send(uid,'ch',Object.assign({cid,exp},c),'c_'+cid)}catch(e){toast(tr('Senden fehlgeschlagen'));return}
-    const p=R.prof[uid],f=(R.friends||S.frc).find(x=>x.uid===uid)||{};
-    S.sent.unshift(Object.assign({id:cid,to:uid,n:(p&&p.n)||f.n||'?',exp,st:'open',ts:Date.now()},c));S.sent=S.sent.slice(0,30);save();
-    toast('⚔️ '+tr('Herausforderung gesendet!'));render()}
+  const nameOf=uid=>{const p=R.prof[uid],f=(R.friends||S.frc).find(x=>x.uid===uid)||{};return (p&&p.n)||f.n||'?'};
+  const newSeed=()=>(Math.random()*4294967296)>>>0;
+  // Duell starten: Feldgröße wählen (nur freigeschaltete)
+  function challenge(uid,anchor){const cur=curBoard(),open=BOARDS.filter(boardOpen);
+    const it=[{sep:1,t:'⚔️ '+tr('Duell')+' – '+tr('Feldgröße wählen')},...open.filter(k=>!bH(k)).map(k=>({v:k,t:bLabel(k),on:k===cur}))];
+    if(open.some(bH))it.push({sep:1,t:'🪨 '+tr('Mit Hindernissen')},...open.filter(bH).map(k=>({v:k,t:bLabel(k),on:k===cur})));
+    PopMenu.open(anchor,it,b=>startDuel({role:'send',to:uid,n:nameOf(uid),b,seed:newSeed()}))}
+  function startDuel(d){d.started=false;d.done=false;R.duel=d;S.duel=d;if(d.cid)S.notes=S.notes.filter(n=>n.cid!==d.cid);save();
+    try{closeFr()}catch(e){}$('friendsOv').classList.add('hidden');
+    toast('⚔️ '+tr('Duell')+' '+bLabel(d.b)+' – '+(d.role==='send'?tr('eine Runde, keine Rettung'):tr('schlage')+' '+fmt(d.t)));
+    start('endless')}
+  // von newGame(): Einstellungen für die Duell-Runde (oder null)
+  function duelCfg(){const d=R.duel;if(!d)return null;
+    if(d.started&&!d.done){abandon();return null}                // neue Runde mitten im Duell → aufgegeben
+    if(d.done){R.duel=null;S.duel=null;save();return null}
+    d.started=true;S.duel=d;save();return{b:d.b,seed:d.seed}}
+  function abandon(){const d=R.duel;R.duel=null;S.duel=null;save();if(!d)return;
+    if(d.role==='reply'){finishReply(d,0,true)}}
+  const inDuel=()=>!!(R.duel&&R.duel.started&&!R.duel.done);
+  // Rundenende (aus finishGame) → Text für den Ergebnisbildschirm
+  function duelEnd(sc){const d=R.duel;if(!d||!d.started||d.done)return null;d.done=true;S.duel=null;save();
+    if(d.role==='send'){const cid=me()?me().slice(0,6)+Date.now().toString(36):'x'+Date.now().toString(36),exp=Date.now()+CH_DAYS*864e5;
+      const c={k:'v',b:d.b,seed:d.seed,t:sc,cid,exp};
+      send(d.to,'ch',c,'c_'+cid).then(()=>{S.sent.unshift(Object.assign({id:cid,to:d.to,n:d.n,st:'open',ts:Date.now()},c));S.sent=S.sent.slice(0,30);save()})
+        .catch(()=>toast(tr('Senden fehlgeschlagen')));
+      return{ic:'⚔️',t:tr('Duell gesendet an')+' '+d.n,s:I18N.t('{n} muss {s} schlagen',{n:d.n,s:fmt(sc)})}}
+    return finishReply(d,sc,false)}
+  function finishReply(d,sc,quit){const won=sc>d.t;
+    send(d.from,'chres',{cid:d.cid,won,val:sc,k:'v',b:d.b}).catch(()=>{});
+    if(d.iid)del('/users/'+me()+'/inbox/'+d.iid).catch(()=>{});R.inbox=R.inbox.filter(x=>x._id!==d.iid);badge();
+    if(won){S.wins++;save();setTimeout(()=>{try{Badges.check()}catch(e){}},1500)}
+    const r=won?{ic:'🏆',t:tr('Duell gewonnen')+' – '+tr('gegen')+' '+d.n,s:fmt(sc)+' : '+fmt(d.t)}
+      :{ic:'💀',t:(quit?tr('Duell aufgegeben'):tr('Duell verloren'))+' – '+tr('gegen')+' '+d.n,s:fmt(sc)+' : '+fmt(d.t),rev:{to:d.from,n:d.n,b:d.b}};
+    if(quit)note({k:'dlost',n:d.n,val:d.t,b:d.b,to:d.from});return r}
+  function revanche(r){if(!r)return;startDuel({role:'send',to:r.to,n:r.n,b:r.b,seed:newSeed()})}
   function accept(it){
+    if(it.k==='v'){startDuel({role:'reply',from:it.from,n:it.n||nameOf(it.from),b:it.b,seed:+it.seed>>>0,t:+it.t||0,cid:it.cid,iid:it._id});return}
     if(it.k==='d'&&it.day!==todayKey()){toast(tr('Dieses Tagesspiel ist schon vorbei'));return}
     if(it.k==='e'&&!boardOpen(it.b)){toast(bLabel(it.b)+': '+tr('Feld noch nicht freigeschaltet'));return}
     if(it.k==='l'&&it.no>unlocked()){toast(tr('Etappe')+' '+stg(it.no)+': '+tr('noch nicht freigeschaltet'));return}
     R.active=it;closeFr();
-    if(it.k==='d'){const d=loadDaily();if(d&&!d.prac){onResult({k:'d',v:+d.score||0});showMenu();return}start('daily')}   // schon gespielt → gilt das erste Ergebnis
+    if(it.k==='d'){const d=loadDaily();if(d&&!d.prac){onResult({k:'d',v:+d.score||0});showMenu();return}start('daily')}
     else if(it.k==='e'){settings.size=it.b;saveSettings();start('endless')}
     else levelIntro(it.no)}
-  async function decline(it){try{await send(it.from,'chres',{cid:it.cid,won:false,val:0})}catch(e){}
+  async function decline(it){try{await send(it.from,'chres',{cid:it.cid,won:false,val:0,k:it.k,b:it.b})}catch(e){}
     try{await del('/users/'+me()+'/inbox/'+it._id)}catch(e){}R.inbox=R.inbox.filter(x=>x!==it);badge();render()}
-  // Ergebnis einer Runde: angenommene Herausforderung auswerten (Endlos/Tagesspiel: eine Runde; Etappe: geschafft mit genug Sternen)
+  // alte Herausforderungen (v2.3): Ergebnis einer normalen Runde auswerten
   function onResult(r){pubSoon();const it=R.active;if(!it||it.k!==r.k)return;
     if(r.k==='e'&&String(r.b)!==String(it.b))return;if(r.k==='l'&&r.no!==it.no)return;
     const won=r.k==='l'?r.v>=it.t:r.v>it.t;
-    if(r.k==='l'&&!won)return;                                   // Etappe: weiter versuchen
+    if(r.k==='l'&&!won)return;
     R.active=null;send(it.from,'chres',{cid:it.cid,won,val:r.v}).catch(()=>{});del('/users/'+me()+'/inbox/'+it._id).catch(()=>{});
     R.inbox=R.inbox.filter(x=>x._id!==it._id);badge();
     if(won){S.wins++;save();setTimeout(()=>{toast('🏆 '+tr('Herausforderung gewonnen')+' – '+tr('gegen')+' '+(it.n||'?'));try{Badges.check()}catch(e){}},1400)}
@@ -4118,8 +6482,8 @@ const Friends=(()=>{
     if(R.tab==='list')h+=renderList();else if(R.tab==='rank')h+=renderRank();else h+=renderCh();
     b.innerHTML=h}
   function renderList(){const L=R.friends||S.frc;let h='';
-    h+=`<div class="stk-card fr-code"><small>${tr('Dein Freundescode')}</small><b>${fmtCode(S.fb.code)}</b>
-      <div class="fr-btns"><button class="btn sm" data-fa="share">↗ ${tr('Teilen')}</button></div></div>`;
+    h+=`<div class="stk-card fr-code"><small>${tr('Dein Freundescode')}</small><b>${fmtCode(S.fb.code)}</b>${qrSvg()}
+      <div class="fr-btns"><button class="btn sm" data-fa="share">↗ ${tr('Teilen')}</button><button class="btn sm" data-fa="scan">📷 ${tr('QR scannen')}</button></div></div>`;
     h+=`<div class="fr-add"><input id="frCodeIn" maxlength="12" autocomplete="off" placeholder="${tr('Code eines Freundes, z. B. KIPP-7K3D9Q')}"><button class="btn sm" data-fa="addc">+</button></div>`;
     const req=R.inbox.filter(i=>i.type==='add');
     if(req.length)h+=req.map(it=>`<div class="fr-row fr-in"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b><small>${tr('hat dich als Freund hinzugefügt')}</small></span><button class="btn sm" data-fa="addb" data-u="${it.from}">${tr('Auch hinzufügen')}</button></div>`).join('');
@@ -4148,12 +6512,12 @@ const Friends=(()=>{
     h+=inc.length?inc.map(it=>{const left=Math.max(0,Math.ceil((it.exp-Date.now())/864e5));
       return `<div class="stk-card fr-ch"><div class="fr-row"><span class="fr-ava" style="background:${ava(it.from)}"></span><span class="fr-n"><b>${esc(it.n||'?')}</b> ${tr('fordert dich heraus')}<small>${chLabel(it)} · ${tr('noch '+left+' '+(left===1?'Tag':'Tage'))}</small></span></div>
         <div class="fr-btns"><button class="btn sm" data-fa="acc" data-i="${it._id}">⚔️ ${tr('Annehmen')}</button><button class="btn sm alt" data-fa="dec" data-i="${it._id}">${tr('Ablehnen')}</button></div></div>`}).join('')
-      :`<p class="hint">${tr('Keine offenen Herausforderungen.')}</p>`;
+      :`<p class="hint">${tr('Keine offenen Duelle.')}</p>`;
     h+=`<div class="fr-h">${tr('Von dir gesendet')}</div>`;
     h+=S.sent.length?`<div class="stk-card">`+S.sent.slice(0,10).map(s=>{const st=s.st==='won'?`<span class="fr-ok">${tr('gewonnen')}</span>`:s.st==='lost'?`<span class="fr-bad">${tr('verloren')}</span>`:s.st==='exp'?`<small>${tr('abgelaufen')}</small>`:`<small>${tr('offen')}</small>`;
       return `<div class="fr-row"><span class="fr-ava" style="background:${ava(s.to)}"></span><span class="fr-n"><b>${esc(s.n)}</b><small>${chLabel(s)}</small></span>${st}</div>`}).join('')+`</div>`
-      :`<p class="hint">${tr('Fordere Freunde über ⚔️ in der Freundesliste heraus.')}</p>`;
-    h+=`<p class="hint">${tr('Herausforderungen gelten 3 Tage. Gewinne zählen für das Abzeichen „Herausforderer“.')}</p>`;
+      :`<p class="hint">${tr('Fordere Freunde über ⚔️ in der Freundesliste zum Duell.')}</p>`;
+    h+=`<p class="hint">${tr('Duelle gelten 3 Tage. Beide spielen dasselbe Feld mit denselben Steinen, ohne Rettung. Siege zählen für das Abzeichen „Herausforderer“.')}</p>`;
     return h}
   // Klicks
   document.addEventListener('click',e=>{const t=e.target.closest('#friendsOv [data-fa],#friendsOv [data-rk],#frTabs [data-t]');if(!t)return;
@@ -4161,6 +6525,7 @@ const Friends=(()=>{
     if(t.dataset.rk){R.rank=t.dataset.rk;render();return}
     const a=t.dataset.fa,u=t.dataset.u,it=t.dataset.i&&R.inbox.find(x=>x._id===t.dataset.i);
     if(a==='share')share();
+    else if(a==='scan')scanQR();
     else if(a==='addc')addCode($('frCodeIn').value);
     else if(a==='addb')addUid(u).then(()=>{const x=R.inbox.find(i=>i.type==='add'&&i.from===u);if(x){del('/users/'+me()+'/inbox/'+x._id).catch(()=>{});R.inbox=R.inbox.filter(i=>i!==x)}badge();render()}).catch(()=>toast(tr('Keine Verbindung')));
     else if(a==='ch')challenge(u,t);
@@ -4182,8 +6547,9 @@ const Friends=(()=>{
 
   $('menuFriends').onclick=()=>openFr();
   $('closeFriends').onclick=closeFr;
+  if(S.duel){const d=S.duel;S.duel=null;save();if(d.started&&!d.done&&d.role==='reply'&&on())setTimeout(()=>{R.duel=d;abandon()},3000)}   // App während Duell-Runde beendet
   if(on())setTimeout(()=>sync(),2500);
-  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
 })();
 // ---------- Spielstand in der Cloud (geräteübergreifend, gleiche Plattform) ----------
 // Lesen → zusammenführen (es zählt jeweils das Bessere) → lokal übernehmen → zurückschreiben.
@@ -4429,7 +6795,7 @@ const Fly=(()=>{
 try{if(localStorage.getItem('kippwerk_i18n_collect'))I18N.collect(true)}catch(e){}
 I18N.init(settings.lang,I18N_EN,I18N_PATS);applyLang(true);
 applyKippi();collBadge();setTimeout(()=>{Unlocks.check();applyKippi()},2500);setTimeout(newsAfterUpdate,1200);   // Feiertage, Welten, Serie … (Toast bei Neuem)
-window.__kw={friends:Friends,bestFor,curBoard,showMenu,get mode(){return mode},unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,filled:grid.filter(Boolean).length,
+window.__kw={friends:Friends,bestFor,curBoard,showMenu,get mode(){return mode},unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,BK,cells:grid.map(t=>t?t.color:-1).join(','),filled:grid.filter(Boolean).length,
   layout:grid.map(t=>t?t.color:'-').join(''),queue:nextQ.join('')}}};
 })();
 </script>

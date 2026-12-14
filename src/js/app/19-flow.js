@@ -67,7 +67,8 @@ function countdown(){
 function gameOver(reason){
   over=true;busy=false;sfx.over();haptic('heavy');musicSync();try{Fly.react('over')}catch(e){}
   let canVideo=false,canLife=false;try{canVideo=!rescued&&!!Ads.canRescue;canLife=lives>0}catch(e){ErrLog.add('gameOver',e&&e.message,e&&e.stack)}
-  if(mode!=='daily'&&(canVideo||canLife))try{
+  let duel=false;try{duel=Friends.inDuel()}catch(e){}   // im Duell keine Rettung (fair: eine Runde)
+  if(mode!=='daily'&&!duel&&(canVideo||canLife))try{
     rescueKind=reason;
     $('rescueTitle').textContent=reason==='moves'?'KEINE ZÜGE MEHR':'FELD VOLL';
     $('rescueScore').textContent=mode==='level'?'ETAPPE '+stg(lvNo):score.toLocaleString(LOC());

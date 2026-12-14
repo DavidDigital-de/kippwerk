@@ -109,7 +109,8 @@ const CollSeen=(()=>{const K='kippwerk_coll_seen';
   const cur=()=>[...REWARDS.filter(r=>r.id!=='std'&&r.id!=='none'&&Unlocks.has(r.t,r.id)).map(r=>r.t+':'+r.id),...BADGES.filter(b=>Badges.has(b.id)).map(b=>'badge:'+b.id)];
   let seen=null;try{seen=JSON.parse(localStorage.getItem(K)||'null')}catch(e){}
   if(!Array.isArray(seen)){seen=cur();try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}}   // erster Start: nichts als neu zählen
-  return{fresh:()=>cur().filter(k=>!seen.includes(k)),isNew:k=>!/:(std|none)$/.test(k)&&!seen.includes(k),markTab(t){const pre=t==='themes'?'theme:':t==='kippi'?'kippi:':t==='boards'?'board:':'badge:';
+  const PRE={themes:'theme:',kippi:'kippi:',badges:'badge:',boards:'board:'};
+  return{fresh:()=>cur().filter(k=>!seen.includes(k)),freshIn:t=>cur().filter(k=>k.startsWith(PRE[t])&&!seen.includes(k)).length,isNew:k=>!/:(std|none)$/.test(k)&&!seen.includes(k),markTab(t){const pre=t==='themes'?'theme:':t==='kippi'?'kippi:':t==='boards'?'board:':'badge:';
     let ch=false;for(const k of cur())if(k.startsWith(pre)&&!seen.includes(k)){seen.push(k);ch=true}if(ch)try{localStorage.setItem(K,JSON.stringify(seen))}catch(e){}}}})();
 function collBadge(){const n=CollSeen.fresh().length,d=$('collDot');if(!d)return;d.textContent=n>9?'9+':String(n);d.style.display=n?'':'none'}
 let collReturn=null,collTab='themes';
@@ -144,8 +145,12 @@ function renderCollection(){
       if(!un&&r&&r.prog){const[v,g]=r.prog();pr=`<div class="pb"><i style="width:${Math.min(100,Math.round(v/g*100))}%"></i></div><small>Level ${Math.min(v,g)} / ${g}</small>`}
       const n=bN(k),cells=Array.from({length:Math.min(n,5)*Math.min(n,5)},(_,i)=>`<i${bH(k)&&(i%7===3)?' class="rk"':''}></i>`).join('');
       return `<button class="tcard bcard${un?'':' lock'}${cur===k?' on':''}" data-bd="${k}" ${un?'':'disabled'}><div class="bm" style="--m:${Math.min(n,5)}">${cells}</div>${un?'':'🔒 '}${bLabel(k,true)}<small>${un?(cur===k?I18N.tr('aktiv'):I18N.tr('frei')):I18N.tr(r?r.how:'')}</small>${pr}${un&&r?nw('board:'+k):''}</button>`}).join('')}
-  CollSeen.markTab(collTab);collBadge()}
+  CollSeen.markTab(collTab);collBadge();
+  // rote Punkte an den Reitern, in denen noch Neues liegt (v2.4)
+  $('collTabs').querySelectorAll('button[data-t]').forEach(b=>{let d=b.querySelector('.tdot');const n=b.dataset.t===collTab?0:CollSeen.freshIn(b.dataset.t);
+    if(!d){d=document.createElement('span');d.className='tdot';b.appendChild(d)}d.textContent=n>9?'9+':String(n);d.style.display=n?'':'none'})}
 function openCollection(tab){Unlocks.check(true);Badges.check(true);if(tab)collTab=tab;
+  else if(!CollSeen.freshIn(collTab)){const t=['themes','kippi','badges','boards'].find(x=>CollSeen.freshIn(x));if(t)collTab=t}   // direkt zum Reiter mit Neuem
   collReturn=!$('settingsOv').classList.contains('hidden')?'settings':!$('streakOv').classList.contains('hidden')?'streak':'start';
   ['settingsOv','streakOv','startOv'].forEach(i=>$(i).classList.add('hidden'));renderCollection();$('collOv').classList.remove('hidden');$('collOv').scrollTop=0}
 function closeCollection(){$('collOv').classList.add('hidden');collBadge();
