@@ -1,5 +1,14 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.5.1 (Build 103) – Bestenliste
+
+<de-DE>
+• Endlos-Bestenliste startet jetzt bei „Heute“
+</de-DE>
+<en-US>
+• Endless leaderboard now opens on “Today”
+</en-US>
+
 ## v2.5.0 (Build 102) – Tagesspiel und Kippi
 
 <de-DE>

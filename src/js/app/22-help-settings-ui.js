@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.5.1','Bestenliste: Endlos startet jetzt immer bei „Heute“ statt „Gesamt“'],
  ['2.5.0','Tagesspiel: nach dem Spielen gesperrt (🔒) bis zum neuen Tag um 08:00 bzw. 09:00 Uhr – ein Tipp darauf: Kippi sagt, du kommst morgen wieder · Kippi vermisst dich nach 3 Tagen Pause · Kippi feiert deinen Aufstieg in Bestenliste und Freunde-Rangliste und macht Mut bei einem Abstieg · Neuer Rekord: Kippi feiert mit'],
  ['2.4.1','Einstellungen → Daten: klarere Namen mit Erklärung – „Eigene Bestenliste löschen“, „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1) und „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil); Löschen weiterhin mit zweitem Tippen'],
  ['2.4.0','Neu: Duelle! ⚔️ beim Freund – Feldgröße wählen und eine Endlos-Runde spielen; dein Freund spielt dasselbe Feld mit denselben Steinen, ohne Rettung. Wer verliert, bekommt eine Revanche. Freunde per QR-Code: dein Code erscheint jetzt auch als QR-Code, 📷 QR scannen fügt einen Freund sofort hinzu. Sammlung: rote Punkte zeigen, in welchem Reiter es Neues gibt – und die Sammlung öffnet direkt dort'],
@@ -192,7 +193,7 @@ $('saveName').onclick=()=>{
   for(const l of [scores.endless,scores.daily])for(const x of l)if(x.pid===playerId&&(x.name==='Spieler'||!x.name))x.name=n;saveScores();
   $('nameInput').blur();$('saveName').textContent='✓ GESPEICHERT';try{$('setName').value=n}catch(e){}};
 let scoresTab='endless',scoresReturn=null,scoresSize='6',scoresPeriod='day';
-let endlessSpan='all';   // Zeitraum der weltweiten Endlos-Listen (Tagesspiel nutzt scoresPeriod)
+let endlessSpan='day';   // Zeitraum der Endlos-Listen; startet immer bei „Heute“ (v2.5.1)
 $('periodTabs').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(scoresTab==='endless')endlessSpan=b.dataset.p;else scoresPeriod=b.dataset.p;renderScores()};
 const PERIOD_TXT={day:()=>'Tagesspiel '+dayLabel(dailyNo()),week:()=>{const w=weekOf(dailyNo(),dailyWeekMon());return 'Woche '+dayShort(w)+' – '+dayShort(w+6)},all:()=>'Beste Tagesspiele aller Zeiten'};
 // Mit Play Games: EINE Bestenliste = die weltweite. Ohne Anmeldung (oder offline/Web): die Liste dieses Geräts.
@@ -353,6 +354,7 @@ function renderLocal(note){
   $('periodInfo').textContent=note?note+' · '+I18N.tr(pt):pt;$('periodInfo').style.display='';
 }
 function openScores(tab){
+  if(tab==='endless')endlessSpan='day';   // Endlos-Bestenliste öffnet immer bei „Heute“
   scoresReturn=!$('overOv').classList.contains('hidden')?'over':!$('startOv').classList.contains('hidden')?'start':null;
   if(started&&!over){paused=true;started=false;scoresReturn='pause'}
   $('overOv').classList.add('hidden');$('startOv').classList.add('hidden');

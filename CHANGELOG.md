@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.5.1 (Build 103) – Bestenliste
+- Endlos-Bestenliste startet immer bei „Heute“ statt „Gesamt“ (beim Öffnen der Liste)
+
 ## v2.5.0 (Build 102) – Tagesspiel-Sperre und mehr Kippi
 - Tagesspiel: nach dem Spielen ist der Knopf gesperrt (🔒), bis der neue Tag beginnt (08:00 Uhr im Winter, 09:00 Uhr im Sommer – Google-Tageswechsel UTC-7). Übungsrunden gibt es am gleichen Tag nicht mehr.
 - Tipp auf den gesperrten Knopf: Kippi sagt „Du hast heute schon das Tagesspiel gespielt. Komm morgen wieder!“
