@@ -592,6 +592,10 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .pad{display:none;gap:8px}
 .pad button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;width:58px;height:46px;font-size:20px}
 @media (hover:none){.pad{display:flex}}
+
+/* v2.5: gesperrtes Tagesspiel und längere Kippi-Sprechblase */
+.hst.locked{filter:saturate(.3) brightness(.85)}
+.fly-bubble.long{white-space:normal;width:max-content;max-width:72vw;font-size:15px;text-align:center;line-height:1.2}
 /* ---------- Profil, Profil anpassen, Login-Bonus – Farben nur über Design-Variablen ---------- */
 .ava-ring{--ring:var(--line);display:inline-grid;place-items:center;border-radius:50%;background:var(--ring);padding:3px;box-sizing:border-box;flex:none}
 .ava-ring>span{width:100%;height:100%;border-radius:50%;background:var(--bg2,var(--panel));display:grid;place-items:center;overflow:hidden}
@@ -1114,7 +1118,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
         </section>
         <section id="hModi"><h3>Spielmodi</h3>
           <ul>
-            <li><b>📅 Tagesspiel</b> – jeden Tag neu, für alle Spieler dieselben Steine, 40 Züge. Der neue Tag beginnt weltweit gleichzeitig – wie bei Google um Mitternacht UTC-7, in Deutschland also um <b>08:00 Uhr</b> (Winter) bzw. <b>09:00 Uhr</b> (Sommer) – passend zur weltweiten Rangliste. Die erste Runde zählt, weitere sind Übung. Ergebnis als Raster teilen!</li>
+            <li><b>📅 Tagesspiel</b> – jeden Tag neu, für alle Spieler dieselben Steine, 40 Züge. Der neue Tag beginnt weltweit gleichzeitig – wie bei Google um Mitternacht UTC-7, in Deutschland also um <b>08:00 Uhr</b> (Winter) bzw. <b>09:00 Uhr</b> (Sommer) – passend zur weltweiten Rangliste. Die erste Runde zählt. Danach ist das Tagesspiel bis zum neuen Tag gesperrt (🔒). Ergebnis als Raster teilen!</li>
             <li><b>🗺 Etappen</b> – 100 Etappen in 10 Welten (neue Welten folgen per Update) mit Zielen (Punkte, Farben, Steine, Combos, Felsen). „Etappe 2-3“ heißt Welt 2, dritte Etappe. 1–3 Sterne je nach übrigen Zügen. Die 10. Etappe jeder Welt ist ein 👑 Boss. Die Karte ist ein durchgehender Pfad von 1-1 bis 10-10 – jede Welt in ihrer eigenen Farbe mit Landschaft. Kippi sitzt auf deinem aktuellen Level, Schilder markieren den Eingang jeder Welt (‹ › springt zur vorherigen bzw. nächsten Welt).</li>
             <li><b>∞ Endlos</b> – ohne Ende: so lange, bis das Feld voll ist. Alle paar Steine steigt das Level: mehr Farben, mehr neue Steine. Feldgröße 4×4 bis 10×10 (zu Beginn 5×5 bis 8×8) – größere Felder haben mehr Farben und werden schneller voll. <b>Freischaltbar</b> (🎨 Sammlung → Felder): <b>4×4</b> (Endlos 5×5 bis Level 15), <b>9×9</b> (Welt 7 oder Endlos 8×8 bis Level 40), <b>10×10</b> (Welt 10 oder Endlos 9×9 bis Level 40) und <b>6×6 / 7×7 / 8×8 mit Hindernissen 🪨</b> (Endlos auf dem jeweiligen Feld bis Level 30) – dort liegen von Anfang an Felsen. Auf 9×9 gibt es ein Extra-Leben erst ab Combo ×7, auf 10×10 ab ×8.</li>
           </ul>
@@ -1170,7 +1174,7 @@ footer{margin-top:auto;color:var(--muted);font-size:clamp(9px,2.7vw,11px);opacit
     <button data-d="L">⇦</button><button data-d="U">⇧</button><button data-d="D">⇩</button><button data-d="R">⇨</button>
   </div>
   <div class="popmenu" id="popMenu" role="menu" hidden></div>
-  <footer>KIPPWERK v2.4.1 · Build 101 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
+  <footer>KIPPWERK v2.5.0 · Build 102 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
 </div>
 <script>
 /* ===== Englische Übersetzung: deutscher Originaltext → Englisch ===== */
@@ -1435,7 +1439,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <div class="row"><span class="sw d" style="background:#fff"></span><span><b>White</b> (⬜) – combo ×6 or more: ULTRA (+1 ❤)</span></div>
 <p>The more colorful your grid, the better you played.</p></section>
 <section id="hModi"><h3>Game modes</h3>
-<ul><li><b>📅 Daily game</b> – new every day, the same stones for every player, 40 moves. The new day starts worldwide at the same moment: <b>midnight UTC-7</b> all year (Germany: 8:00 in winter, 9:00 in summer) – matching the worldwide leaderboard. Your first round counts, the rest are practice. Share your result as a grid!</li>
+<ul><li><b>📅 Daily game</b> – new every day, the same stones for every player, 40 moves. The new day starts worldwide at the same moment: <b>midnight UTC-7</b> all year (Germany: 8:00 in winter, 9:00 in summer) – matching the worldwide leaderboard. Your first round counts. Afterwards the daily game stays locked (🔒) until the new day. Share your result as a grid!</li>
 <li><b>🗺 Stages</b> – 100 stages in 10 worlds (more worlds coming in updates) with goals (points, colors, stones, combos, rocks). “Stage 2-3” means world 2, third stage. 1–3 stars depending on moves left. The 10th stage of each world is a 👑 boss. The map is one continuous path from 1-1 to 10-10 – each world in its own color with its own landscape. Kippi sits on your current level, and signs mark the entrance to each world (‹ › jumps to the previous or next world).</li>
 <li><b>∞ Endless</b> – no end: play until the board is full. Every few stones the level rises: more colors, more new stones. Board size 4×4 to 10×10 (5×5 to 8×8 from the start) – bigger boards have more colors and fill up faster. <b>Unlockable</b> (🎨 Collection → Boards): <b>4×4</b> (Endless 5×5 up to level 15), <b>9×9</b> (World 7 or Endless 8×8 up to level 40), <b>10×10</b> (World 10 or Endless 9×9 up to level 40) and <b>6×6 / 7×7 / 8×8 with obstacles 🪨</b> (Endless on that board up to level 30) – rocks lie on the board from the start. On 9×9 an extra life needs a ×7 combo, on 10×10 a ×8 combo.</li></ul>
 <p><b>🏆 Leaderboard:</b> Top 10 in Endless per board size – <b>Today</b>, <b>Yesterday</b> (worldwide), <b>Week</b> (best round Monday to Sunday) or <b>All time</b>. The <b>daily game</b> has three lists: <b>Today</b> (today's game), <b>Week (Mon–Sun)</b> (points from Monday to Sunday added up – every day played counts, with number of days and best day) and <b>All-time best</b> (the best daily games ever) – each with your <b>player name</b>. Your name and your unique <b>player ID</b> (e.g. KW-1A2B-3C4D) are in ⚙. The short code after the name (#1A2B) tells players with the same name apart.</p>
@@ -1457,7 +1461,7 @@ const HELP_EN=`<div class="toc"><button data-s="hGrund">How to play</button><but
 <li>🪰 <b>Kippi</b>, the KIPPWERK fly, is your companion: drops by now and then, cheers your combos, reminds you of the daily game – and never gets in the way. Turn off in ⚙.</li>
 <li>🎵 The music speeds up as the game gets harder – boss stages have their own track.</li></ul></section>
 <section id="hNeu"><h3>What's new</h3><div id="helpChangelog"></div></section>`;
-const CHANGES_EN={'2.4.1':'Settings → Data: clearer names with explanations – “Delete your leaderboard”, “Reset stages” (all stars gone, start again at 1-1) and “Delete friends data” (friends list, friend code and profile); deleting still needs a second tap','2.4.0':'New: duels! ⚔️ at a friend – choose a board size and play one endless round; your friend plays the same board with the same stones, without rescue. The loser gets a rematch. Add friends by QR code: your code is now also shown as a QR code, 📷 Scan QR adds a friend instantly. Collection: red dots now show which tab has something new, and the collection opens straight at it','2.3.2':'Endless board size picker: the list is no longer cut off by the ad banner – it opens upwards when there is not enough room below and scrolls otherwise','2.3.1':'Settings tidied up: new “Support” section with Rate KIPPWERK (straight to the Play Store) and Share KIPPWERK, “More apps by david.digital” (FLUMM, DREHWERK and Frieda räumt auf – coming soon) and a clearer Help & legal section','2.3.0':'New: friends! 👥 in the menu – add friends with your friend code, see their streak and whether they played today, compare in your own friends ranking (daily game, every endless board, stage stars) and challenge them (3 days). Notice in the menu when a friend overtakes you – with “Rematch”. New badge “Challenger”','2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
+const CHANGES_EN={'2.5.0':'Daily game: locked (🔒) after you play until the new day at 8:00 or 9:00 (German time) – tap it and Kippi says to come back tomorrow · Kippi misses you after 3 days away · Kippi cheers when you climb in the leaderboard and friends ranking and cheers you on after a drop · New record: Kippi celebrates with you','2.4.1':'Settings → Data: clearer names with explanations – “Delete your leaderboard”, “Reset stages” (all stars gone, start again at 1-1) and “Delete friends data” (friends list, friend code and profile); deleting still needs a second tap','2.4.0':'New: duels! ⚔️ at a friend – choose a board size and play one endless round; your friend plays the same board with the same stones, without rescue. The loser gets a rematch. Add friends by QR code: your code is now also shown as a QR code, 📷 Scan QR adds a friend instantly. Collection: red dots now show which tab has something new, and the collection opens straight at it','2.3.2':'Endless board size picker: the list is no longer cut off by the ad banner – it opens upwards when there is not enough room below and scrolls otherwise','2.3.1':'Settings tidied up: new “Support” section with Rate KIPPWERK (straight to the Play Store) and Share KIPPWERK, “More apps by david.digital” (FLUMM, DREHWERK and Frieda räumt auf – coming soon) and a clearer Help & legal section','2.3.0':'New: friends! 👥 in the menu – add friends with your friend code, see their streak and whether they played today, compare in your own friends ranking (daily game, every endless board, stage stars) and challenge them (3 days). Notice in the menu when a friend overtakes you – with “Rematch”. New badge “Challenger”','2.2.7':'Ad banner no longer covers buttons (e.g. “Back” in settings) · display next to the camera cutout updated for Android 15','2.2.6':'Launch version: ads active','2.2.5':'Ad banner now also at the very bottom while playing – the board adjusts, nothing is covered','2.2.4':'Cleaner main menu: privacy settings (ads) now only under ⚙ Settings','2.2.3':'Full-screen ads spread more fairly: at least 2 minutes apart, round counter kept after restart · Help: board sizes 4×4 to 10×10','2.2.2':'Small ad banner at the bottom – only in the menu, on the stage map, in the leaderboard and on the result screen, never while playing','2.2.1':'New web address: daviddigital-de.github.io/kippwerk (share link, legal notice, privacy policy)','2.2.0':'New stage map: one continuous path from 1-1 to 10-10, each world in its own color with its own landscape and soft transitions · signs at the entrance of each world · “Coming soon” above 10-10','2.1.9':'Daily game leaderboard “Week”: each row now shows the date and details of the best day (like endless)','2.1.8':'Fixed: the “Week” and “Yesterday” leaderboards were missing players whose app does not report to the weekday lists','2.1.7':'“Played today” counter now keeps cycling · After changing the endless board size in the menu it jumps straight to that board','2.1.6':'New “Played today” counter between leaderboard and tiles: shows how many have played today for the daily game and every endless board','2.1.5':'Menu bubble: new text “Daily games played today”','2.1.4':'New in the menu: a bubble shows how many have already played today’s daily game – from the first player','2.1.3':'Daily game leaderboard “Week”: your best result of the week now counts instead of the sum · Collection: all tabs have the same width','2.1.2':'Music now starts right away when you open the app · The menu shows how many players have already played today’s daily game','2.1.1':'New stage map: each world as a winding path with Kippi on your level and the gate to the next world · notice in the menu when a new version is available','2.1.0':'New: player profile with stats, showcase and best placements · customize your profile (Kippi outfit, frame, title) · daily bonus with weekly and monthly rewards','2.0.5':'Fixed: after a round ended the game could get stuck (no end screen, back and ⚙ not working). New in ⚙: “Report a problem” with error log','2.0.4':'Missing English texts in the collection added','2.0.3':'Leaderboards load much faster: shared cache, fewer requests, Top 5 shown instantly at start','2.0.2':'“Next”: stones left-aligned','2.0.1':'“Next” now shows all stones of the next move – in two rows when there are many','2.0.0':'KIPPWERK 2.0: notice when you are overtaken (rank 1, top 3, top 10) – daily game and all Endless boards. Tidier main menu – Top 5 with one picker (list and period), board choice as a drop-down under “Endless”. Boards with obstacles 7×7/8×8 harder (6th color from level 30). New in ⚙: “Send feedback”. “Next” preview now shows how many stones really come (e.g. “+5”)','1.40.3':'Board picker in the main menu now matches the selected theme – normal boards on top, boards with obstacles below','1.40.2':'Worldwide leaderboards now also for 4×4, 9×9 and 10×10 – with Mon–Sun week and “Yesterday”','1.40.1':'New badges now also as achievements in Google Play Games; worldwide leaderboards for the boards with obstacles','1.40.0':'New boards to unlock: 4×4, 9×9, 10×10 and 6×6/7×7/8×8 with obstacles 🪨 – see 🎨 Collection → Boards. 12 new badges. Extra life on 9×9 from combo ×7, on 10×10 from ×8','1.39.0':'Endless now also has a Monday–Sunday week (best round of the week) and “Yesterday” – for every board size','1.38.0':'Daily game week now runs Monday to Sunday: points of all daily games of the week added up (worldwide, with days played and best day). Endless keeps the Google week Sun–Sat. Achievements active in Google Play Games, “Yesterday” for the daily game','1.37.0':'Endless leaderboards now also by period: Today, Week (Sun–Sat) and All time – worldwide and on this device','1.36.1':'Day change now exactly like Google: 8:00 in winter, 9:00 in summer (German time). “Week” is now “Week (Sun–Sat)” – the Google week starts on Sunday','1.36.0':'New “Collection” menu (🎨 in the main menu) with themes, Kippi outfits and 12 badges with progress. In the game, “←” at the top left takes you back to the main menu','1.35.1':'“My days” now also shows your Endless rounds – grouped by day, with board size, level, combo, moves and stones','1.35.0':'Leaderboard: new tab “My days” with all your daily games, day by day. Prepared: worldwide “Yesterday” for the daily game','1.34.0':'New: “What’s new?” in the settings – and once after every update, showing everything new since your last version','1.33.1':'Theme “Retro 8-Bit”: selected buttons and switches now clearly visible','1.33.0':'New collection: 17 themes and 8 Kippi outfits – unlocked through worlds, streak, Endless, daily games, December, New Year’s Eve and Easter. 6×6 gets rocks from level 30, the music speeds up to suit each board size','1.32.0':'The KIPPWERK theme: a melody of its own to hum along in the menu and the game. The tempo rises with the level and never slows down again during a round','1.31.1':'Your own result now also shows in the Top 5 and the leaderboard when Google does not rank it publicly – with a note on how to become visible','1.31.0':'The daily game now changes worldwide at the same moment, midnight Pacific Time (matching the Google “Today” leaderboard) – the menu shows “open until …”','1.30.2':'Worldwide daily game list and Top 5 now show the date of each daily game','1.30.1':'Top 5 in the main menu now also for Endless (board size as in the menu) – plus a note when a new day starts at Google','1.30.0':'One leaderboard: with Google Play Games you see the worldwide ranking right away (today/week/all time) with your rank, combo, moves and stones – your name comes from your profile','1.29.3':'“Check leaderboards” now also shows why signing in to Google Play Games fails','1.29.2':'Settings → “Check leaderboards”: shows whether your results reached Google Play Games','1.29.1':'Also installable from Google Play on tablets, Chromebooks and PC','1.29.0':'Worldwide leaderboards via Google Play Games: Endless 5×5 to 8×8 and daily game, plus cloud save of your progress','1.28.1':'Kippi only lands where it covers nothing – board, displays and buttons always stay clear','1.28.0':'Source code reorganized into modules (no visible changes) – groundwork for future updates','1.27.1':'Vibration on Android fixed (own driver) + “Test vibration” button in settings','1.27.0':'The fly is called Kippi: hosts the tutorial, speaks in your reminders and has its own notification icon','1.26.0':'New mascot: the KIPPWERK fly · music speeds up with the level, boss stages have their own track · protection against cheated leaderboard entries','1.25.2':'English: menu date and streak weekdays translated; small display fixes','1.25.1':'Speed option removed – the game always runs at normal speed','1.25.0':'Volume sliders for effects and music, vibration off/soft/strong (much more noticeable), leaderboard shows best combo, moves and stones cleared, settings reorganized','1.24.1':'Symbols on the stones slightly larger','1.24.0':'Guided tutorial on first launch, music, particles and stronger combo effects, menu stones follow your phone’s tilt','1.23.0':'English language (follows system language, switchable in ⚙), more robust saves, tablet layout fixed, updated privacy policy',
  '1.22.0':'Endless on 7×7 and 8×8: rocks from level 30, a 6th color from level 40 (★ Orange)',
  '1.21.0':'Rewards for daily and weekly ranks (extra lives, badges) – leaderboard achievements on the streak page',
  '1.20.2':'History: MONSTER (×5, purple) and ULTRA (×6+, white) have their own colors; Endless shows “last 40 moves” again',
@@ -1517,6 +1521,9 @@ I18N_PATS.push(
 [['Tor offen','Gate open'],['Weiter zu Welt','On to world'],['Tor zu Welt','Gate to world'],['bestehen','to pass'],['Letzte Welt','Last world'],['Bald verfügbar','Coming soon'],['Neue Welten folgen per Update','New worlds will follow in an update'],['Vorherige Welt','Previous world'],['Nächste Welt','Next world'],['Level','Level']].forEach(([k,v])=>I18N_EN.set(k,v));
 I18N_PATS.push([/^Weiter zu Welt (\d+)$/,(m,w)=>`On to world ${w}`],[/^Tor zu Welt (\d+)$/,(m,w)=>`Gate to world ${w}`],[/^Level (\d+-\d+) bestehen$/,(m,l)=>`Pass level ${l}`]);
 I18N_EN.set('Heute schon gespielt','Played today');
+
+// v2.5: Kippi-Texte und Sperre
+[['Du hast heute schon das Tagesspiel gespielt. Komm morgen wieder!','You already played today’s daily game. Come back tomorrow!'],['Ich hab dich vermisst! Schön, dass du wieder da bist.','I missed you! Nice to have you back.'],['Stark – weiter so!','Great – keep it up!'],['kopf hoch, morgen holst du wieder auf!','chin up, you’ll catch up tomorrow!'],['Neuer Rekord auf','New record on']].forEach(([a,b])=>{if(!I18N_EN.has(a))I18N_EN.set(a,b)});
 </script>
 <script>
 (()=>{
@@ -2758,6 +2765,7 @@ function finishGame(reason){
       lastEntry={no:dailyNo(),score,chain:bestChain,moves:history.length,cleared,date:fmtDate(),name:playerName||'Spieler',pid:playerId};addScore('daily',lastEntry);if(Audit.ok(score,cleared,history.length,DAILY_MOVES)){const tg=ScoreTag.enc({chain:bestChain,moves:history.length,cleared,day:todayKey()});Games.submit('daily',score,tg);Games.submit('wd'+wdOf(todayKey()),score,tg)}else{console.warn('Ergebnis nicht gemeldet:',Audit.reason);Games.note('daily',score,'⛔ '+Audit.reason)}
       if(!playerName&&!(Games.signedIn&&Games.player&&Games.player.name)){$('nameRow').style.display='';$('nameInput').value='';$('saveName').textContent='EINTRAGEN'}}
     $('overText').textContent=practice?`Übungsrunde – gewertet bleibt dein erstes Ergebnis: ${official.score.toLocaleString(LOC())}`:`Tagesspiel ${dayLabel(dailyNo())} · ${cleared} Steine abgeräumt · ${comboSummary()}`;
+    $('againBtn').style.display=mode==='daily'?'none':'';   // Tagesspiel: nach dem Spielen gesperrt (v2.5)
     $('shareBox').textContent=shareText(official);
     const sn=$('streakNote');
     if(sev){
@@ -2773,7 +2781,7 @@ function finishGame(reason){
   }else{
     $('streakNote').style.display='none';
     $('overTitle').textContent='FELD VOLL';
-    const isBest=score>best;if(isBest)try{Fly.react('record')}catch(e){}
+    const isBest=score>best;if(isBest)try{Fly.react('record')}catch(e){}if(isBest&&best>0)try{KippiMood.event('rec',{size:BK})}catch(e){}
     setTimeout(()=>Unlocks.check(),1200);   // Abzeichen/Designs (z. B. Endlos-Profi)
     MaxLv.note(BK,level);
     if(score>0)History.add({d:todayKey(),t:'e',size:N,...(bH(BK)?{h:1}:{}),score,level,chain:bestChain,moves:history.length,cleared});
@@ -2855,7 +2863,7 @@ document.addEventListener('pointerup',e=>{
   move(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));
 });
 document.querySelectorAll('.pad button').forEach(b=>b.addEventListener('click',()=>move(b.dataset.d)));
-function start(m){mode=m;paused=false;['startOv','overOv','lvlOv','levelsOv'].forEach(i=>$(i).classList.add('hidden'));newGame();started=true;tone(660,.1,'triangle',.06);musicSync()}
+function start(m){if(m==='daily'&&loadDaily()){KippiMood.locked();return}mode=m;paused=false;['startOv','overOv','lvlOv','levelsOv'].forEach(i=>$(i).classList.add('hidden'));newGame();started=true;tone(660,.1,'triangle',.06);musicSync()}
 document.querySelectorAll('.hl[data-for]').forEach(l=>l.onclick=e=>{if(e.target.closest('.szchip'))return;$(l.dataset.for).click()});
 // Kleines Auswahlmenü (Feld, Top 5): items=[{v,t,on,sep}] – schließt bei Auswahl, Tippen daneben oder Zurück
 const PopMenu=(()=>{let cb=null;const el=()=>$('popMenu');
@@ -2910,9 +2918,11 @@ function showMenu(){
   const done=loadDaily(),cur=ST?ST.cur:0;
   // Tagesspiel
   $('dailyNoTxt').textContent=dayLabel(dailyNo());
-  $('dailyHint').textContent=done?`✓ ${done.score.toLocaleString(LOC())} Punkte`:'offen bis '+dayStartTime();
-  $('dailyBtn').classList.toggle('open',!done);
+  $('dailyHint').textContent=done?'🔒 '+I18N.tr('Neuer Tag ab')+' '+dayStartTime():'offen bis '+dayStartTime();
+  $('dailyBtn').classList.toggle('open',!done);$('dailyBtn').classList.toggle('locked',!!done);$('dailyBtn').textContent=done?'🔒':'●';
   setTimeout(()=>showDailyPlayers(0),1500);
+  try{setTimeout(()=>KippiMood.onMenu(),600)}catch(e){}
+  try{setTimeout(()=>{const r=Friends.dailyRank();if(r>0)RankWatch.note('fr','day',r)},7000)}catch(e){}
   // Level
   const un=unlocked(),all=!!LP[LEVELS.length],w=Math.ceil(Math.min(un,LEVELS.length)/10);
   $('levelTitle').textContent=all?'Etappen ✓':'Etappe '+stg(un);
@@ -3036,6 +3046,7 @@ $('setRemind').onchange=async e=>{if(e.target.checked){const ok=await Reminder.e
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.5.0','Tagesspiel: nach dem Spielen gesperrt (🔒) bis zum neuen Tag um 08:00 bzw. 09:00 Uhr – ein Tipp darauf: Kippi sagt, du kommst morgen wieder · Kippi vermisst dich nach 3 Tagen Pause · Kippi feiert deinen Aufstieg in Bestenliste und Freunde-Rangliste und macht Mut bei einem Abstieg · Neuer Rekord: Kippi feiert mit'],
  ['2.4.1','Einstellungen → Daten: klarere Namen mit Erklärung – „Eigene Bestenliste löschen“, „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1) und „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil); Löschen weiterhin mit zweitem Tippen'],
  ['2.4.0','Neu: Duelle! ⚔️ beim Freund – Feldgröße wählen und eine Endlos-Runde spielen; dein Freund spielt dasselbe Feld mit denselben Steinen, ohne Rettung. Wer verliert, bekommt eine Revanche. Freunde per QR-Code: dein Code erscheint jetzt auch als QR-Code, 📷 QR scannen fügt einen Freund sofort hinzu. Sammlung: rote Punkte zeigen, in welchem Reiter es Neues gibt – und die Sammlung öffnet direkt dort'],
  ['2.3.2','Feldgrößen-Auswahl bei Endlos: Die Liste wird nicht mehr vom Werbebanner abgeschnitten – sie öffnet sich nach oben, wenn unten zu wenig Platz ist, und lässt sich sonst scrollen'],
@@ -3481,7 +3492,7 @@ const RankWatch=(()=>{
         const me=d&&d.me,r=me&&(me.rank|0)>0?me.rank|0:0,id=k+'|'+sp,p=period(k,sp),o=st[id];
         if(!r){if(o&&o.p!==p)delete st[id];continue}               // nicht gewertet / nur für dich sichtbar
         if(o&&o.p===p&&o.r>0){const a=tierOf(o.r),b=tierOf(r);
-          if(a&&(!b||b>a))out.push({k,sp,from:o.r,to:r,tier:a})}
+          if(a&&(!b||b>a))out.push({k,sp,from:o.r,to:r,tier:a});if(r!==o.r)KippiMood.event(r<o.r?'up':'down',{to:r})}
         st[id]={p,r}}
       save()}finally{busy=false}
     if(out.length)show(out);return out}
@@ -3489,7 +3500,7 @@ const RankWatch=(()=>{
     const more=out.length>1?' '+I18N.tr('(+')+(out.length-1)+' '+I18N.tr('weitere)'):'';
     toast('🏁 '+I18N.tr('Überholt!')+' '+label(x.k,x.sp)+': '+msg(x.tier)+` (${I18N.tr('Platz')} ${x.from} → ${x.to})`+more);}
   // eigener Platz nach einem neuen Ergebnis: sofort merken, damit der eigene Rekord nicht als „überholt“ zählt
-  function note(k,sp,rank){if(!(rank>0))return;st[k+'|'+sp]={p:period(k,sp),r:rank};save()}
+  function note(k,sp,rank){if(!(rank>0))return;const id=k+'|'+sp,p=period(k,sp),o=st[id];if(o&&o.p===p&&o.r>0&&o.r!==rank)KippiMood.event(rank<o.r?'up':'down',{to:rank});st[id]={p,r:rank};save()}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>check(),2500)});
   return{check,note,get state(){return st},_reset(){st={};last=0;save()}}})();
 // ---------- Belohnungen für Tages- und Wochenplätze (Variante A: letzter bekannter Platz) ----------
@@ -6559,7 +6570,7 @@ const Friends=(()=>{
   $('closeFriends').onclick=closeFr;
   if(S.duel){const d=S.duel;S.duel=null;save();if(d.started&&!d.done&&d.role==='reply'&&on())setTimeout(()=>{R.duel=d;abandon()},3000)}   // App während Duell-Runde beendet
   if(on())setTimeout(()=>sync(),2500);
-  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+  return{dailyRank(){const L=R.friends||S.frc,t=todayKey(),me=myDay();if(!(me>0))return 0;return 1+L.filter(f=>{const p=R.prof[f.uid];return p&&p.dd===t&&(+p.day||0)>me}).length},open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
 })();
 // ---------- Spielstand in der Cloud (geräteübergreifend, gleiche Plattform) ----------
 // Lesen → zusammenführen (es zählt jeweils das Bessere) → lokal übernehmen → zurückschreiben.
@@ -6741,7 +6752,7 @@ const Fly=(()=>{
   const put=(r=0)=>{el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`};
   function look(tx,ty){const dx=tx-(x+W/2),dy=ty-(y+H/2),d=Math.hypot(dx,dy)||1;pup.style.transform=`translate(${(dx/d*1.8).toFixed(2)}px,${(dy/d*1.6).toFixed(2)}px)`}
   function face(m){mouth.setAttribute('d',MOUTH[m]||MOUTH.happy)}
-  function say(t,ms=1500){bub.textContent=t;bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)}
+  function say(t,ms=1500){bub.textContent=t;bub.classList.toggle('long',t.length>24);bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)}
   function flyTo(tx,ty,done,loop){
     el.classList.add('flying');el.classList.remove('hidden');state='fly';
     const x0=x,y0=y,dist=Math.hypot(tx-x0,ty-y0),dur=Math.min(2000,Math.max(650,dist/0.42)),cx=(x0+tx)/2+(frnd()-.5)*120,cy=Math.min(y0,ty)-60-frnd()*60;
@@ -6753,6 +6764,15 @@ const Fly=(()=>{
       const r=Math.max(-25,Math.min(25,(nx-x)*2.2));x=nx;y=ny;put(r);
       if(k<1)raf=requestAnimationFrame(stepf);else{raf=0;el.classList.remove('flying');put(0);done&&done()}};
     raf=requestAnimationFrame(stepf)}
+  // Kippi sagt einen Text (Sperre, Wiederkehr, Bestenliste). Sitzt er schon, spricht er sofort, sonst fliegt er erst an.
+  let faceT=0;
+  function speakNow(m){face(m.f||'happy');say(m.text,m.ms||3000);clearTimeout(faceT);faceT=setTimeout(()=>{if(state==='sit')face('happy')},(m.ms||3000)+400);lastReact=Date.now()}
+  function speak(text,f='happy',ms=3000){
+    if(!enabled()||!scene())return false;
+    if(state==='sit'){speakNow({text,f,ms});return true}
+    if(state==='fly'){pending={text,f,ms};return true}   // im Flug: beim Landen sprechen
+    if(state!=='away')return false;
+    pending={text,f,ms};enter();return true}
   function land(){
     const sc=scene();if(!sc||!enabled())return away(true);
     const ps=perches(sc);if(!ps.length)return away();
@@ -6760,7 +6780,7 @@ const Fly=(()=>{
     el.classList.toggle('top',sc==='menu');
     flyTo(p.x,p.y,()=>{state='sit';face('happy');
       const b=boardEl.getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);
-      if(pending){const m=pending;pending=null;react(m.kind,true)}
+      if(pending){const m=pending;pending=null;m.text?speakNow(m):react(m.kind,true)}
       clearTimeout(sitTimer);sitTimer=setTimeout(()=>frnd()<.35?land():away(),6000+frnd()*5000)})}
   function enter(){
     const fromLeft=frnd()<.5;x=fromLeft?-W-20:innerWidth+20;y=60+frnd()*innerHeight*.4;put();land()}
@@ -6796,8 +6816,43 @@ const Fly=(()=>{
     if(changed&&state==='sit'){clearTimeout(sitTimer);land();return}       // Bildschirm gewechselt → neuen Platz suchen
     if(state==='away'&&sc&&enabled()&&!document.hidden&&Date.now()>nextVisit)enter()},1000);
   addEventListener('resize',()=>{if(state==='sit')land()});
-  return{react,onMove,away,get state(){return state},visit:enter};
+  return{react,onMove,away,speak,get state(){return state},visit:enter};
 })();
+
+// ---------- Kippi-Stimmung (v2.5): Tagesspiel-Sperre, Wiederkehr, Bestenliste ----------
+// Höchstens eine Meldung pro Menü-Besuch und höchstens einmal pro Tag und Anlass (Wiederkehr, Aufstieg, Abstieg, Rekord).
+// Die Sperre antwortet dagegen bei jedem Tipp auf das gesperrte Tagesspiel.
+const KippiMood=(()=>{
+  const K='kippwerk_kippi_said',LV='kippwerk_lastvisit',AWAY_DAYS=3;
+  let said={},q=[];
+  try{const x=JSON.parse(localStorage.getItem(K)||'{}');if(x&&typeof x==='object')said=x}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(said))}catch(e){}};
+  const fresh=t=>said[t]!==todayKey();          // heute noch nicht gesagt?
+  const mark=t=>{said[t]=todayKey();save()};
+  const speak=(text,f,ms)=>{if(!Fly.speak(text,f,ms))toast(text)};
+  function line(kind,d){
+    if(kind==='back')return I18N.tr('Ich hab dich vermisst! Schön, dass du wieder da bist.');
+    if(kind==='up')return '🎉 '+I18N.tr('Platz')+' '+d.to+'! '+I18N.tr('Stark – weiter so!');
+    if(kind==='down')return '💪 '+I18N.tr('Platz')+' '+d.to+' – '+I18N.tr('kopf hoch, morgen holst du wieder auf!');
+    if(kind==='rec')return '🎉 '+I18N.tr('Neuer Rekord auf')+' '+bLabel(d.size)+'!';
+    return ''}
+  // Tipp auf das gesperrte Tagesspiel
+  function locked(){speak(I18N.tr('Du hast heute schon das Tagesspiel gespielt. Komm morgen wieder!'),'happy',3800)}
+  // Ereignis aus dem Spiel oder der Rangliste – wird beim nächsten Menü gezeigt
+  function event(kind,d={}){if(!['up','down','rec'].includes(kind))return;q=q.filter(x=>x.kind!==kind);q.push({kind,d})}
+  // Beim Öffnen des Menüs: Wiederkehr zuerst, sonst das wichtigste Ereignis
+  function onMenu(){
+    const t=todayKey();let prev=null;try{prev=localStorage.getItem(LV)}catch(e){}
+    try{localStorage.setItem(LV,t)}catch(e){}
+    let pick=null;
+    if(prev&&prev!==t&&dayDiff(prev,t)>=AWAY_DAYS&&fresh('back'))pick={kind:'back',d:{}};
+    else for(const k of ['rec','up','down']){const e=q.find(x=>x.kind===k&&fresh(k));if(e){pick=e;break}}
+    q=[];
+    if(!pick)return;
+    mark(pick.kind);
+    const f=pick.kind==='back'?'sad':'happy',msg=line(pick.kind,pick.d||{});
+    setTimeout(()=>speak(msg,f,3400),1800)}
+  return{locked,event,onMenu}})();
 // Musik während Werbung leise
 {const sr=Ads.showReward,si=Ads.showInter;
  Ads.showReward=async(...a)=>{Music.hold(true);try{return await sr(...a)}finally{Music.hold(false)}};
@@ -6805,7 +6860,7 @@ const Fly=(()=>{
 try{if(localStorage.getItem('kippwerk_i18n_collect'))I18N.collect(true)}catch(e){}
 I18N.init(settings.lang,I18N_EN,I18N_PATS);applyLang(true);
 applyKippi();collBadge();setTimeout(()=>{Unlocks.check();applyKippi()},2500);setTimeout(newsAfterUpdate,1200);   // Feiertage, Welten, Serie … (Toast bei Neuem)
-window.__kw={friends:Friends,bestFor,curBoard,showMenu,get mode(){return mode},unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,BK,cells:grid.map(t=>t?t.color:-1).join(','),filled:grid.filter(Boolean).length,
+window.__kw={kippiMood:KippiMood,friends:Friends,bestFor,curBoard,showMenu,get mode(){return mode},unlocks:Unlocks,badges:Badges,openCollection,holiday:Holiday,fly:Fly,games:Games,i18n:I18N,auditOk:()=>Audit.ok(score,cleared,history.length),music:Music,startTutorial,burst,setLevel:n=>{level=n;render()},handleBack,move,LEVELS,comboFx,openHelp,get ST(){return ST},checkStreak,initStreak,get N(){return N},rankwatch:RankWatch,get preview(){return{q:nextQ.slice(),sc:spawnCount()}},setSetting(k,v){settings[k]=v},get rules(){return{BK,lifeAt:lifeAt(),colors:numColors(),rock:+rockChance().toFixed(3),spawn:spawnCount()}},get filled(){return grid.filter(Boolean).length},get state(){return{combos,bestChain,score,level,over,busy,cleared,movesLeft,mode,lvNo,prog,LP,BK,cells:grid.map(t=>t?t.color:-1).join(','),filled:grid.filter(Boolean).length,
   layout:grid.map(t=>t?t.color:'-').join(''),queue:nextQ.join('')}}};
 })();
 </script>

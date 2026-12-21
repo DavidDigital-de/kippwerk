@@ -25,3 +25,7 @@
 .pad{display:none;gap:8px}
 .pad button{background:var(--panel);border:1px solid var(--line);color:var(--text);border-radius:12px;width:58px;height:46px;font-size:20px}
 @media (hover:none){.pad{display:flex}}
+
+/* v2.5: gesperrtes Tagesspiel und längere Kippi-Sprechblase */
+.hst.locked{filter:saturate(.3) brightness(.85)}
+.fly-bubble.long{white-space:normal;width:max-content;max-width:72vw;font-size:15px;text-align:center;line-height:1.2}

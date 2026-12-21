@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.5.0','Tagesspiel: nach dem Spielen gesperrt (🔒) bis zum neuen Tag um 08:00 bzw. 09:00 Uhr – ein Tipp darauf: Kippi sagt, du kommst morgen wieder · Kippi vermisst dich nach 3 Tagen Pause · Kippi feiert deinen Aufstieg in Bestenliste und Freunde-Rangliste und macht Mut bei einem Abstieg · Neuer Rekord: Kippi feiert mit'],
  ['2.4.1','Einstellungen → Daten: klarere Namen mit Erklärung – „Eigene Bestenliste löschen“, „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1) und „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil); Löschen weiterhin mit zweitem Tippen'],
  ['2.4.0','Neu: Duelle! ⚔️ beim Freund – Feldgröße wählen und eine Endlos-Runde spielen; dein Freund spielt dasselbe Feld mit denselben Steinen, ohne Rettung. Wer verliert, bekommt eine Revanche. Freunde per QR-Code: dein Code erscheint jetzt auch als QR-Code, 📷 QR scannen fügt einen Freund sofort hinzu. Sammlung: rote Punkte zeigen, in welchem Reiter es Neues gibt – und die Sammlung öffnet direkt dort'],
  ['2.3.2','Feldgrößen-Auswahl bei Endlos: Die Liste wird nicht mehr vom Werbebanner abgeschnitten – sie öffnet sich nach oben, wenn unten zu wenig Platz ist, und lässt sich sonst scrollen'],

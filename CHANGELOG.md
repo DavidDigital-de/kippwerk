@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.5.0 (Build 102) – Tagesspiel-Sperre und mehr Kippi
+- Tagesspiel: nach dem Spielen ist der Knopf gesperrt (🔒), bis der neue Tag beginnt (08:00 Uhr im Winter, 09:00 Uhr im Sommer – Google-Tageswechsel UTC-7). Übungsrunden gibt es am gleichen Tag nicht mehr.
+- Tipp auf den gesperrten Knopf: Kippi sagt „Du hast heute schon das Tagesspiel gespielt. Komm morgen wieder!“
+- Kippi vermisst dich nach mindestens 3 Tagen Pause (einmal pro Tag).
+- Kippi feiert Aufstiege (Bestenliste online, Freunde-Rangliste im Tagesspiel) und macht bei einem Abstieg Mut (einmal pro Tag und Anlass). Neuer Endlos-Rekord: Kippi feiert mit.
+- Kippi-Sprechblase für längere Texte umgebrochen.
+
 ## v2.4.1 (Build 101) – 14.12.2026 – Bereich „Daten“
 - Einstellungen → Daten im Kachel-Stil mit Erklärung: „Eigene Bestenliste löschen“ (Ergebnisse und Rekorde auf diesem Gerät), „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1), „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil)
 - Sicherheitsabfrage („⚠ Wirklich? Nochmal tippen“ / „✓ Gelöscht“) erscheint jetzt im Untertitel, die Kachel wird rot umrandet

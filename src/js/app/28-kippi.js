@@ -31,7 +31,7 @@ const Fly=(()=>{
   const put=(r=0)=>{el.style.transform=`translate(${x.toFixed(1)}px,${y.toFixed(1)}px) rotate(${r.toFixed(1)}deg)`};
   function look(tx,ty){const dx=tx-(x+W/2),dy=ty-(y+H/2),d=Math.hypot(dx,dy)||1;pup.style.transform=`translate(${(dx/d*1.8).toFixed(2)}px,${(dy/d*1.6).toFixed(2)}px)`}
   function face(m){mouth.setAttribute('d',MOUTH[m]||MOUTH.happy)}
-  function say(t,ms=1500){bub.textContent=t;bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)}
+  function say(t,ms=1500){bub.textContent=t;bub.classList.toggle('long',t.length>24);bub.classList.add('on');clearTimeout(bubT);bubT=setTimeout(()=>bub.classList.remove('on'),ms)}
   function flyTo(tx,ty,done,loop){
     el.classList.add('flying');el.classList.remove('hidden');state='fly';
     const x0=x,y0=y,dist=Math.hypot(tx-x0,ty-y0),dur=Math.min(2000,Math.max(650,dist/0.42)),cx=(x0+tx)/2+(frnd()-.5)*120,cy=Math.min(y0,ty)-60-frnd()*60;
@@ -43,6 +43,15 @@ const Fly=(()=>{
       const r=Math.max(-25,Math.min(25,(nx-x)*2.2));x=nx;y=ny;put(r);
       if(k<1)raf=requestAnimationFrame(stepf);else{raf=0;el.classList.remove('flying');put(0);done&&done()}};
     raf=requestAnimationFrame(stepf)}
+  // Kippi sagt einen Text (Sperre, Wiederkehr, Bestenliste). Sitzt er schon, spricht er sofort, sonst fliegt er erst an.
+  let faceT=0;
+  function speakNow(m){face(m.f||'happy');say(m.text,m.ms||3000);clearTimeout(faceT);faceT=setTimeout(()=>{if(state==='sit')face('happy')},(m.ms||3000)+400);lastReact=Date.now()}
+  function speak(text,f='happy',ms=3000){
+    if(!enabled()||!scene())return false;
+    if(state==='sit'){speakNow({text,f,ms});return true}
+    if(state==='fly'){pending={text,f,ms};return true}   // im Flug: beim Landen sprechen
+    if(state!=='away')return false;
+    pending={text,f,ms};enter();return true}
   function land(){
     const sc=scene();if(!sc||!enabled())return away(true);
     const ps=perches(sc);if(!ps.length)return away();
@@ -50,7 +59,7 @@ const Fly=(()=>{
     el.classList.toggle('top',sc==='menu');
     flyTo(p.x,p.y,()=>{state='sit';face('happy');
       const b=boardEl.getBoundingClientRect();look(b.left+b.width/2,b.top+b.height/2);
-      if(pending){const m=pending;pending=null;react(m.kind,true)}
+      if(pending){const m=pending;pending=null;m.text?speakNow(m):react(m.kind,true)}
       clearTimeout(sitTimer);sitTimer=setTimeout(()=>frnd()<.35?land():away(),6000+frnd()*5000)})}
   function enter(){
     const fromLeft=frnd()<.5;x=fromLeft?-W-20:innerWidth+20;y=60+frnd()*innerHeight*.4;put();land()}
@@ -86,5 +95,40 @@ const Fly=(()=>{
     if(changed&&state==='sit'){clearTimeout(sitTimer);land();return}       // Bildschirm gewechselt → neuen Platz suchen
     if(state==='away'&&sc&&enabled()&&!document.hidden&&Date.now()>nextVisit)enter()},1000);
   addEventListener('resize',()=>{if(state==='sit')land()});
-  return{react,onMove,away,get state(){return state},visit:enter};
+  return{react,onMove,away,speak,get state(){return state},visit:enter};
 })();
+
+// ---------- Kippi-Stimmung (v2.5): Tagesspiel-Sperre, Wiederkehr, Bestenliste ----------
+// Höchstens eine Meldung pro Menü-Besuch und höchstens einmal pro Tag und Anlass (Wiederkehr, Aufstieg, Abstieg, Rekord).
+// Die Sperre antwortet dagegen bei jedem Tipp auf das gesperrte Tagesspiel.
+const KippiMood=(()=>{
+  const K='kippwerk_kippi_said',LV='kippwerk_lastvisit',AWAY_DAYS=3;
+  let said={},q=[];
+  try{const x=JSON.parse(localStorage.getItem(K)||'{}');if(x&&typeof x==='object')said=x}catch(e){}
+  const save=()=>{try{localStorage.setItem(K,JSON.stringify(said))}catch(e){}};
+  const fresh=t=>said[t]!==todayKey();          // heute noch nicht gesagt?
+  const mark=t=>{said[t]=todayKey();save()};
+  const speak=(text,f,ms)=>{if(!Fly.speak(text,f,ms))toast(text)};
+  function line(kind,d){
+    if(kind==='back')return I18N.tr('Ich hab dich vermisst! Schön, dass du wieder da bist.');
+    if(kind==='up')return '🎉 '+I18N.tr('Platz')+' '+d.to+'! '+I18N.tr('Stark – weiter so!');
+    if(kind==='down')return '💪 '+I18N.tr('Platz')+' '+d.to+' – '+I18N.tr('kopf hoch, morgen holst du wieder auf!');
+    if(kind==='rec')return '🎉 '+I18N.tr('Neuer Rekord auf')+' '+bLabel(d.size)+'!';
+    return ''}
+  // Tipp auf das gesperrte Tagesspiel
+  function locked(){speak(I18N.tr('Du hast heute schon das Tagesspiel gespielt. Komm morgen wieder!'),'happy',3800)}
+  // Ereignis aus dem Spiel oder der Rangliste – wird beim nächsten Menü gezeigt
+  function event(kind,d={}){if(!['up','down','rec'].includes(kind))return;q=q.filter(x=>x.kind!==kind);q.push({kind,d})}
+  // Beim Öffnen des Menüs: Wiederkehr zuerst, sonst das wichtigste Ereignis
+  function onMenu(){
+    const t=todayKey();let prev=null;try{prev=localStorage.getItem(LV)}catch(e){}
+    try{localStorage.setItem(LV,t)}catch(e){}
+    let pick=null;
+    if(prev&&prev!==t&&dayDiff(prev,t)>=AWAY_DAYS&&fresh('back'))pick={kind:'back',d:{}};
+    else for(const k of ['rec','up','down']){const e=q.find(x=>x.kind===k&&fresh(k));if(e){pick=e;break}}
+    q=[];
+    if(!pick)return;
+    mark(pick.kind);
+    const f=pick.kind==='back'?'sad':'happy',msg=line(pick.kind,pick.d||{});
+    setTimeout(()=>speak(msg,f,3400),1800)}
+  return{locked,event,onMenu}})();

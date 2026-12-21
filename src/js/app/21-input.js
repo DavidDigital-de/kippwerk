@@ -24,7 +24,7 @@ document.addEventListener('pointerup',e=>{
   move(Math.abs(dx)>Math.abs(dy)?(dx>0?'R':'L'):(dy>0?'D':'U'));
 });
 document.querySelectorAll('.pad button').forEach(b=>b.addEventListener('click',()=>move(b.dataset.d)));
-function start(m){mode=m;paused=false;['startOv','overOv','lvlOv','levelsOv'].forEach(i=>$(i).classList.add('hidden'));newGame();started=true;tone(660,.1,'triangle',.06);musicSync()}
+function start(m){if(m==='daily'&&loadDaily()){KippiMood.locked();return}mode=m;paused=false;['startOv','overOv','lvlOv','levelsOv'].forEach(i=>$(i).classList.add('hidden'));newGame();started=true;tone(660,.1,'triangle',.06);musicSync()}
 document.querySelectorAll('.hl[data-for]').forEach(l=>l.onclick=e=>{if(e.target.closest('.szchip'))return;$(l.dataset.for).click()});
 // Kleines Auswahlmenü (Feld, Top 5): items=[{v,t,on,sep}] – schließt bei Auswahl, Tippen daneben oder Zurück
 const PopMenu=(()=>{let cb=null;const el=()=>$('popMenu');
@@ -79,9 +79,11 @@ function showMenu(){
   const done=loadDaily(),cur=ST?ST.cur:0;
   // Tagesspiel
   $('dailyNoTxt').textContent=dayLabel(dailyNo());
-  $('dailyHint').textContent=done?`✓ ${done.score.toLocaleString(LOC())} Punkte`:'offen bis '+dayStartTime();
-  $('dailyBtn').classList.toggle('open',!done);
+  $('dailyHint').textContent=done?'🔒 '+I18N.tr('Neuer Tag ab')+' '+dayStartTime():'offen bis '+dayStartTime();
+  $('dailyBtn').classList.toggle('open',!done);$('dailyBtn').classList.toggle('locked',!!done);$('dailyBtn').textContent=done?'🔒':'●';
   setTimeout(()=>showDailyPlayers(0),1500);
+  try{setTimeout(()=>KippiMood.onMenu(),600)}catch(e){}
+  try{setTimeout(()=>{const r=Friends.dailyRank();if(r>0)RankWatch.note('fr','day',r)},7000)}catch(e){}
   // Level
   const un=unlocked(),all=!!LP[LEVELS.length],w=Math.ceil(Math.min(un,LEVELS.length)/10);
   $('levelTitle').textContent=all?'Etappen ✓':'Etappe '+stg(un);

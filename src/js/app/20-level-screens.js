@@ -137,6 +137,7 @@ function finishGame(reason){
       lastEntry={no:dailyNo(),score,chain:bestChain,moves:history.length,cleared,date:fmtDate(),name:playerName||'Spieler',pid:playerId};addScore('daily',lastEntry);if(Audit.ok(score,cleared,history.length,DAILY_MOVES)){const tg=ScoreTag.enc({chain:bestChain,moves:history.length,cleared,day:todayKey()});Games.submit('daily',score,tg);Games.submit('wd'+wdOf(todayKey()),score,tg)}else{console.warn('Ergebnis nicht gemeldet:',Audit.reason);Games.note('daily',score,'⛔ '+Audit.reason)}
       if(!playerName&&!(Games.signedIn&&Games.player&&Games.player.name)){$('nameRow').style.display='';$('nameInput').value='';$('saveName').textContent='EINTRAGEN'}}
     $('overText').textContent=practice?`Übungsrunde – gewertet bleibt dein erstes Ergebnis: ${official.score.toLocaleString(LOC())}`:`Tagesspiel ${dayLabel(dailyNo())} · ${cleared} Steine abgeräumt · ${comboSummary()}`;
+    $('againBtn').style.display=mode==='daily'?'none':'';   // Tagesspiel: nach dem Spielen gesperrt (v2.5)
     $('shareBox').textContent=shareText(official);
     const sn=$('streakNote');
     if(sev){
@@ -152,7 +153,7 @@ function finishGame(reason){
   }else{
     $('streakNote').style.display='none';
     $('overTitle').textContent='FELD VOLL';
-    const isBest=score>best;if(isBest)try{Fly.react('record')}catch(e){}
+    const isBest=score>best;if(isBest)try{Fly.react('record')}catch(e){}if(isBest&&best>0)try{KippiMood.event('rec',{size:BK})}catch(e){}
     setTimeout(()=>Unlocks.check(),1200);   // Abzeichen/Designs (z. B. Endlos-Profi)
     MaxLv.note(BK,level);
     if(score>0)History.add({d:todayKey(),t:'e',size:N,...(bH(BK)?{h:1}:{}),score,level,chain:bestChain,moves:history.length,cleared});

@@ -20,7 +20,7 @@ const RankWatch=(()=>{
         const me=d&&d.me,r=me&&(me.rank|0)>0?me.rank|0:0,id=k+'|'+sp,p=period(k,sp),o=st[id];
         if(!r){if(o&&o.p!==p)delete st[id];continue}               // nicht gewertet / nur für dich sichtbar
         if(o&&o.p===p&&o.r>0){const a=tierOf(o.r),b=tierOf(r);
-          if(a&&(!b||b>a))out.push({k,sp,from:o.r,to:r,tier:a})}
+          if(a&&(!b||b>a))out.push({k,sp,from:o.r,to:r,tier:a});if(r!==o.r)KippiMood.event(r<o.r?'up':'down',{to:r})}
         st[id]={p,r}}
       save()}finally{busy=false}
     if(out.length)show(out);return out}
@@ -28,6 +28,6 @@ const RankWatch=(()=>{
     const more=out.length>1?' '+I18N.tr('(+')+(out.length-1)+' '+I18N.tr('weitere)'):'';
     toast('🏁 '+I18N.tr('Überholt!')+' '+label(x.k,x.sp)+': '+msg(x.tier)+` (${I18N.tr('Platz')} ${x.from} → ${x.to})`+more);}
   // eigener Platz nach einem neuen Ergebnis: sofort merken, damit der eigene Rekord nicht als „überholt“ zählt
-  function note(k,sp,rank){if(!(rank>0))return;st[k+'|'+sp]={p:period(k,sp),r:rank};save()}
+  function note(k,sp,rank){if(!(rank>0))return;const id=k+'|'+sp,p=period(k,sp),o=st[id];if(o&&o.p===p&&o.r>0&&o.r!==rank)KippiMood.event(rank<o.r?'up':'down',{to:rank});st[id]={p,r:rank};save()}
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>check(),2500)});
   return{check,note,get state(){return st},_reset(){st={};last=0;save()}}})();

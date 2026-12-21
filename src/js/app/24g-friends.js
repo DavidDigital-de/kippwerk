@@ -294,5 +294,5 @@ const Friends=(()=>{
   $('closeFriends').onclick=closeFr;
   if(S.duel){const d=S.duel;S.duel=null;save();if(d.started&&!d.done&&d.role==='reply'&&on())setTimeout(()=>{R.duel=d;abandon()},3000)}   // App während Duell-Runde beendet
   if(on())setTimeout(()=>sync(),2500);
-  return{open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+  return{dailyRank(){const L=R.friends||S.frc,t=todayKey(),me=myDay();if(!(me>0))return 0;return 1+L.filter(f=>{const p=R.prof[f.uid];return p&&p.dd===t&&(+p.day||0)>me}).length},open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
 })();

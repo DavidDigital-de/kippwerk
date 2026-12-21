@@ -1,5 +1,16 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.5.0 (Build 102) – Tagesspiel und Kippi
+
+<de-DE>
+• Tagesspiel: nach dem Spielen gesperrt bis zum neuen Tag
+• Kippi reagiert auf Pausen, Aufstiege, Abstiege und Rekorde
+</de-DE>
+<en-US>
+• Daily game: locked after you play until the new day
+• Kippi reacts to breaks, climbs, drops and records
+</en-US>
+
 ## v2.4.1 (Build 101) – Einstellungen
 
 <de-DE>
