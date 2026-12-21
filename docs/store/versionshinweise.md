@@ -3,12 +3,16 @@
 ## v2.5.0 (Build 102) – Tagesspiel und Kippi
 
 <de-DE>
-• Tagesspiel: nach dem Spielen gesperrt bis zum neuen Tag
-• Kippi reagiert auf Pausen, Aufstiege, Abstiege und Rekorde
+• Tagesspiel: nach dem Spielen gesperrt, bis der neue Tag beginnt
+• Kippi reagiert auf Pausen: Er vermisst dich nach ein paar Tagen und feiert, wenn du in der Bestenliste aufsteigst
+• Kippi macht Mut, wenn es mal bergab geht
+• Neuer Rekord? Kippi feiert mit dir
 </de-DE>
 <en-US>
-• Daily game: locked after you play until the new day
-• Kippi reacts to breaks, climbs, drops and records
+• Daily game: locked after you play until the new day starts
+• Kippi reacts to breaks: he misses you after a few days and cheers when you climb the leaderboard
+• Kippi cheers you on when your rank drops
+• New record? Kippi celebrates with you
 </en-US>
 
 ## v2.4.1 (Build 101) – Einstellungen
