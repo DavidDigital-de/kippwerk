@@ -92,7 +92,7 @@ function openStreak(){
   streakReturn=!$('startOv').classList.contains('hidden')?'start':!$('overOv').classList.contains('hidden')?'over':!$('settingsOv').classList.contains('hidden')?'settings':'play';
   if(streakReturn==='play'&&started&&!over){paused=true;started=false}
   ['startOv','overOv','settingsOv'].forEach(i=>$(i).classList.add('hidden'));
-  renderStreak();$('streakOv').classList.remove('hidden');$('streakOv').scrollTop=0;
+  renderStreak();try{renderBonusCard()}catch(e){}$('streakOv').classList.remove('hidden');$('streakOv').scrollTop=0;
 }
 function closeStreak(){$('streakOv').classList.add('hidden');
   if(streakReturn==='over')$('overOv').classList.remove('hidden');

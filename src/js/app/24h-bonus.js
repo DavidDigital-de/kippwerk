@@ -39,13 +39,12 @@ function bonusEnd(won,reason){
   setTimeout(()=>showLvl({kicker:won?'GESCHAFFT!':'LEIDER NICHT',title:'WOCHE '+(wk.w+1)+' · BONUS',stars:null,goalsProg:false,
     text:won?`40 Züge überlebt · ${rew}`:`Das Feld ist voll nach ${40-left} Zügen mit ${score} Punkten. Das Bonuslevel gibt es nächste Woche wieder.`,
     main:'ZUM MENÜ',mainFn:()=>showMenu(),retry:false,map:false}),400);
-  try{renderBonusBtn()}catch(e){}
 }
-function renderBonusBtn(){const b=$('bonusBtn');if(!b)return;const wk=bonusWeek();
-  if(!wk){b.hidden=true;return}
-  b.hidden=false;const sz=6+wk.w;
-  b.classList.toggle('locked',!!wk.done);
-  b.textContent=wk.done?'🔒 Wochen-Bonus · '+(wk.done==='won'?'geschafft':'vorbei')+' – nächste Woche wieder':'🧩 Wochen-Bonus · Woche '+(wk.w+1)+' · '+sz+'×'+sz+' · '+BONUS_MOVES+' Züge · überleben'}
-$('bonusBtn').onclick=()=>{const wk=bonusWeek();if(!wk)return;
-  if(wk.done){toast(I18N.tr('Das Wochen-Bonuslevel hast du diese Woche schon gespielt. Nächste Woche gibt es ein neues.'));return}
-  start('bonus')};
+// Wochen-Bonus steht nur in der Serienübersicht (🔥), nicht im Hauptmenü
+function renderBonusCard(){const card=$('stkBonusCard');if(!card)return;const wk=bonusWeek();
+  if(!wk){card.style.display='none';return}
+  card.style.display='';const sz=6+wk.w,b=$('stkBonus');
+  $('stkBonusTxt').textContent=`Woche ${wk.w+1} · ${sz}×${sz} mit Wänden · ${BONUS_MOVES} Züge überleben. Nachschub wie im Endlos-Modus.`;
+  if(wk.done){b.textContent='🔒 Diese Woche '+(wk.done==='won'?'geschafft':'vorbei')+' – nächste Woche wieder';b.disabled=true}
+  else{b.textContent='🧩 WOCHEN-BONUS SPIELEN';b.disabled=false}}
+$('stkBonus').onclick=()=>{const wk=bonusWeek();if(!wk||wk.done)return;closeStreak();start('bonus')};
