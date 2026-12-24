@@ -3,20 +3,20 @@
 ## v2.6.1 (Build 105) – Wochen-Bonus und Wände
 
 <de-DE>
-• Wochen-Bonuslevel ab dem zweiten Monat: Überlebe 40 Züge, jede Woche neu – jetzt in der Serienübersicht (🔥)
-• Zufällige Wandanzahl im Bonus: 6×6 zwischen 2 und 4, 7×7 zwischen 3 und 5, 8×8 zwischen 4 und 6
-• Etappen 101–250 mit festen Wänden: anspruchsvoll, oft erst beim zweiten oder dritten Versuch
-• Endlos-Hindernisbretter mit festen Wänden statt Felsen
-• Neue Titel, Kippi-Outfits und ein Abzeichen
-• Freunde: Dein Profil sehen nur Spieler, die dich in ihrer Freundesliste haben
+• Wochen-Bonus jetzt in der Serienübersicht (🔥): 40 Züge überleben
+• Bonus mit zufälliger Wandanzahl je Größe
+• Etappen 101–250 mit festen Wänden
+• Endlos-Hindernisbretter mit festen Wänden
+• Neue Titel, Outfits und ein Abzeichen
+• Freunde: Profile nur für Freunde sichtbar
 </de-DE>
 <en-US>
-• Weekly bonus level from the second month: survive 40 moves, new every week, now in the streak overview (🔥)
-• Random wall counts in the bonus: 6×6 between 2 and 4, 7×7 between 3 and 5, 8×8 between 4 and 6
-• Stages 101–250 with fixed walls: challenging, often needs a second or third try
-• Endless obstacle boards with fixed walls instead of rocks
-• New titles, Kippi outfits and a badge
-• Friends: only players who have you in their friends list can see your profile
+• Weekly bonus now in the streak overview (🔥): survive 40 moves
+• Bonus with random wall count per size
+• Stages 101–250 with fixed walls
+• Endless obstacle boards with fixed walls
+• New titles, outfits and a badge
+• Friends: profiles visible to friends only
 </en-US>
 
 ## v2.6.0 (Build 104) – Wochen-Bonus und mehr Etappen
