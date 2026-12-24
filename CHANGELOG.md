@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.1 (Build 105) – Bonus in der Serienübersicht, zufällige Wände
+- Der Wochen-Bonus steht nur noch in der Serienübersicht (🔥), nicht mehr im Hauptmenü.
+- Wandanzahl im Bonus zufällig: 6×6 2–4, 7×7 3–5, 8×8 4–6, 9×9 5–7.
+
 ## v2.6.0 (Build 104) – Wochen-Bonus, Etappen 101–250, Wände
 - Wochen-Bonuslevel (ab dem zweiten Monat, einmal pro Woche): 40 Züge überleben, Nachschub wie im Endlos-Modus. Größe wächst über den Monat (6×6 bis 9×9). Belohnungen: Titel, Abzeichen, Extraleben, Design.
 - Etappen 101–250: neue Felder mit festen Innenwänden, abwechselnd mit normalen Feldern. Schwerer und mit mehr Versuchen.
