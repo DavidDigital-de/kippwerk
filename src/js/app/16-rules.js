@@ -7,7 +7,7 @@ const obst=()=>mode==='endless'&&bH(BK);
 const rocksFrom=()=>N>=10?25:BIG_ROCKS, color6From=()=>N>=10||obst()?30:BIG_COLOR6;
 const numColors=()=>mode==='level'?LV.colors:N<=4?4:(N>=7&&level>=color6From())?6:(N>=7||level>=3)?5:4;
 // Hindernis-Felder: Felsen von Anfang an (6×6 ab 6 %, 7×7/8×8 ab 10 %, steigend)
-const rockChance=()=>mode!=='endless'?0:obst()?(N>=7?Math.min(.18,.10+level*.002):Math.min(.15,.06+level*.003))
+const rockChance=()=>mode!=='endless'?0:obst()?0   // Hindernis-Bretter: feste Wände statt neuer Felsen
   :N>=6&&level>=rocksFrom()?Math.min(.15,.06+(level-rocksFrom())*.005):0;
 // Extra-Leben ab Combo ×6, auf 9×9 ab ×7, auf 10×10 ab ×8
 const lifeAt=()=>mode==='endless'&&N>=10?8:mode==='endless'&&N>=9?7:6;
@@ -28,13 +28,17 @@ function slide(dir){
       else if(dir==='U')cells.push([k,line]);
       else cells.push([N-1-k,line]);
     }
-    const tiles=cells.map(([r,c])=>grid[idx(r,c)]).filter(Boolean);
-    cells.forEach(([r,c],i)=>{
-      const t=tiles[i]||null;
-      if(grid[idx(r,c)]!==t)moved=true;
-      grid[idx(r,c)]=t;
-      if(t){t.r=r;t.c=c}
-    });
+    // Feste Wände teilen die Zeile in Abschnitte: Steine rutschen nur innerhalb ihres Abschnitts
+    const flush=(from,to)=>{
+      const tiles=[];for(let i=from;i<to;i++){const t=grid[idx(cells[i][0],cells[i][1])];if(t)tiles.push(t)}
+      for(let i=from;i<to;i++){const [r,c]=cells[i];const t=tiles[i-from]||null;
+        if(grid[idx(r,c)]!==t)moved=true;
+        grid[idx(r,c)]=t;
+        if(t){t.r=r;t.c=c}}
+    };
+    let start=0;
+    for(let i=0;i<cells.length;i++){const [r,c]=cells[i];const t=grid[idx(r,c)];if(t&&t.color===WALL){flush(start,i);start=i+1}}
+    flush(start,cells.length);
   }
   return moved;
 }

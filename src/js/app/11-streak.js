@@ -6,7 +6,7 @@ const MILESTONES=[
   {d:30,badge:'🌋',name:'Ein Monat',theme:'lava'},
   {d:50,badge:'👑',name:'Fünfzig Tage',theme:'gold'},
   {d:100,badge:'🌌',name:'Hundert Tage',theme:'kosmos'}];
-const THEME_NAMES={std:'Standard',werkstatt:'Werkstatt',pastell:'Pastell',retro:'Retro 8-Bit',neon:'Neon',ozean:'Ozean',papier:'Papier',wald:'Wald',lava:'Lava',bonbon:'Bonbon',
+const THEME_NAMES={std:'Standard',ratsel:'Rätselnacht',werkstatt:'Werkstatt',pastell:'Pastell',retro:'Retro 8-Bit',neon:'Neon',ozean:'Ozean',papier:'Papier',wald:'Wald',lava:'Lava',bonbon:'Bonbon',
   gold:'Gold',kristall:'Kristall',kosmos:'Kosmos',prisma:'Prisma',winter:'Winter',feuerwerk:'Feuerwerk',fruehling:'Frühling'};
 // Belohnung eines Serien-Meilensteins als Text („Design „Neon““ / „Kippi: Kopfhörer“)
 const msReward=m=>m.theme?`Design „${THEME_NAMES[m.theme]}“`:`Kippi: ${KIPPI_NAMES[m.kippi]}`;

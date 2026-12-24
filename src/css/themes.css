@@ -127,3 +127,8 @@ body.th-fruehling .cells div{border-radius:45% 45% 40% 40% / 55% 55% 40% 40%}
 /* Retro: Auswahl klar erkennbar (Pixel-Look ohne weiße Flächen) */
 body.th-retro :is(.seg,.tabs) button.on{background:#e40058;color:#fff;box-shadow:3px 3px 0 #3cbcfc}
 body.th-retro .set input[type=checkbox]:checked{background:#00b800}
+
+/* --- Rätselnacht (Wochen-Bonuslevel, Woche 4) --- */
+body.th-ratsel{--bg:#0b0a1a;--bg2:#1b1838;--panel:#15122b;--line:#4b3f8a}
+body.th-ratsel .board{border:3px solid #9b8cff;box-shadow:0 0 30px #9b8cff55}
+body.th-ratsel .tile .in{box-shadow:inset 0 -5px 0 #0003,inset 0 0 0 3px #c9bfffaa,0 0 16px var(--glow)}

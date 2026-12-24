@@ -4,6 +4,7 @@ const bestEndlessScore=()=>{let m=0;try{for(const x of scores.endless)m=Math.max
 const BADGES=[
   {id:'funke',e:'✨',n:'Funke',d:'3 Tage Serie',pts:10,goal:3,val:()=>ST.best||0},
   {id:'woche',e:'⚡',n:'Eine Woche',d:'7 Tage Serie',pts:20,goal:7,val:()=>ST.best||0},
+  {id:'knacker',e:'🧩',n:'Bonus-Knacker',d:'Ein Wochen-Bonuslevel geschafft',pts:15,goal:1,val:()=>BonusStore.wins()},
   {id:'zwei',e:'🌊',n:'Zwei Wochen',d:'14 Tage Serie',pts:40,goal:14,val:()=>ST.best||0},
   {id:'monat',e:'🌋',n:'Ein Monat',d:'30 Tage Serie',pts:75,goal:30,val:()=>ST.best||0},
   {id:'fuenfzig',e:'👑',n:'Fünfzig Tage',d:'50 Tage Serie',pts:100,goal:50,val:()=>ST.best||0},

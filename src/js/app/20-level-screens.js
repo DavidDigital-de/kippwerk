@@ -14,6 +14,7 @@ function levelIntro(n){
   let tip='';
   if(LV.rocks&&LV.rocks.length&&!LEVELS.slice(0,n-1).some(l=>l.rocks))tip='<br>💡 Felsen zerbrechen, wenn direkt daneben eine Gruppe verschwindet.';
   if(LV.goals.some(g=>g.t==='chain')&&!LEVELS.slice(0,n-1).some(l=>l.goals.some(g=>g.t==='chain')))tip+='<br>💡 Eine Kette entsteht, wenn nachrutschende Steine eine neue Gruppe bilden.';
+  if(LV.walls&&!LEVELS.slice(0,n-1).some(l=>l.walls))tip+='<br>💡 Feste Wände bleiben immer stehen – Steine rutschen nur zwischen ihnen.';
   if(n%10===0)tip+='<br>👑 Boss-Etappe – die schwerste der Welt!';
   showLvl({kicker:(n%10===0?'👑 BOSS · ':'')+`WELT ${Math.ceil(n/10)} · `+(best?'BESTES ERGEBNIS':'NEUE ETAPPE'),title:'ETAPPE '+stg(n),stars:best,goalsProg:false,
     text:`<b>${LV.moves} Züge</b> · übrige Züge für ★★: ${LV.stars[0]} · ★★★: ${LV.stars[1]}${tip}`,
@@ -27,7 +28,7 @@ function levelWin(){
   sfx.level();haptic('win');banner('GESCHAFFT!');
   const last=lvNo>=LEVELS.length;
   setTimeout(()=>showLvl({kicker:'GESCHAFFT!',title:'ETAPPE '+stg(lvNo),stars:st,goalsProg:true,
-    text:`${movesLeft} ${movesLeft===1?'Zug':'Züge'} übrig · ${fmt(score)} Punkte · ${comboSummary()}${st>prev&&prev?' · neuer Bestwert!':''}${lvNo%10===0&&!last?`<br>🎉 Welt ${lvNo/10} geschafft – weiter nach „${WORLDS[lvNo/10]}“!`:''}${last?'<br>🎉 Du hast alle 100 Etappen geschafft! Neue Welten kommen mit den nächsten Updates – bis dahin: fehlende Sterne holen oder im ∞ Endlos-Modus weiterspielen.':''}`,
+    text:`${movesLeft} ${movesLeft===1?'Zug':'Züge'} übrig · ${fmt(score)} Punkte · ${comboSummary()}${st>prev&&prev?' · neuer Bestwert!':''}${lvNo%10===0&&!last?`<br>🎉 Welt ${lvNo/10} geschafft – weiter nach „${WORLDS[lvNo/10]}“!`:''}${last?'<br>🎉 Du hast alle ${LEVELS.length} Etappen geschafft! Neue Welten kommen mit den nächsten Updates – bis dahin: fehlende Sterne holen oder im ∞ Endlos-Modus weiterspielen.':''}`,
     main:last?'🗺 ZUR KARTE':'WEITER ▶',mainFn:()=>{maybeInter();last?openLevels():levelIntro(lvNo+1)}}),900);
 }
 function levelFail(reason){
@@ -177,13 +178,15 @@ function newGame(){
   let duel=null;try{duel=mode==='endless'&&!tut?Friends.duelCfg():null}catch(e){}   // Duell: gleiche Steine für beide (fester Seed)
   if(duel){rc=mulberry32(duel.seed);rp=mulberry32(duel.seed^0x9e3779b9)}
   if(mode==='endless'&&!tut)BK=duel?duel.b:curBoard();
-  setSize(mode==='endless'&&!tut?bN(BK):6);
+  setSize(mode==='bonus'?bonusN():mode==='endless'&&!tut?bN(BK):6);
   grid=Array(N*N).fill(null);nextQ=[];score=0;cleared=0;level=1;busy=false;over=false;tileId=0;Audit.reset();
   best=bestFor(mode==='endless'?BK:N);
   movesLeft=mode==='level'?LV.moves:DAILY_MOVES;history=[];bestChain=0;combos=[0,0,0,0,0,0,0];rescued=false;
   prog=mode==='level'?{color:[0,0,0,0,0],chain:0,rocks:0,clear:0}:null;
-  $('modeTag').textContent=mode==='daily'?(practice?'Übung ':'Tag ')+dayShort(dailyNo()):mode==='level'?'Etappe '+stg(lvNo):(BK!=='6'?bLabel(BK):'');
+  $('modeTag').textContent=mode==='daily'?(practice?'Übung ':'Tag ')+dayShort(dailyNo()):mode==='level'?'Etappe '+stg(lvNo):mode==='bonus'?'Wochen-Bonus':(BK!=='6'?bLabel(BK):'');
+  if(mode==='bonus'){placeBonus();render();return}
   if(mode==='level')for(const[r,c]of(LV.rocks||[]))grid[idx(r,c)]={id:++tileId,color:ROCK,r,c};
+  if(mode==='level')for(const[r,c]of(LV.walls||[]))grid[idx(r,c)]={id:++tileId,color:WALL,r,c};
   if(tut){   // feste Aufstellung für das Tutorial (6×6)
     nextQ=[1,3,0,2,1,3];
     TUT_GRID.forEach((row,r)=>row.forEach((col,c)=>{if(col>=0)grid[idx(r,c)]={id:++tileId,color:col,r,c}}));
@@ -197,8 +200,8 @@ function newGame(){
     if(findGroups().cells.length){grid[i]=null;continue}
     placed++;
   }
-  // Hindernis-Felder: Start mit Felsen (6×6: 2, 7×7/8×8: 3)
-  if(obst()){let k=N>=7?3:2;while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:ROCK,r:Math.floor(i/N),c:i%N};k--}}
+  // Hindernis-Bretter: feste Wände von Anfang an (6×6: 2, 7×7/8×8: 3)
+  if(obst()){let k=N>=7?3:2;while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
   render();
 }
 

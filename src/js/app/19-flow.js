@@ -47,6 +47,7 @@ async function move(dir){
   const total=await resolve(null,chain);
   history.push(total);Audit.move();bestChain=Math.max(bestChain,total);try{PStats.combo(total)}catch(e){}if(total===1)combos[1]++;if(total>=2){combos[TIER(total)]++;combos[0]++;bumpCombo(TIER(total))}if(total>=lifeAt())gainLife();if(total>=8)try{Badges.earn('ultra8')}catch(e){}if(mode==='endless')MaxLv.note(BK,level);renderInfo();
   if(mode==='level'&&goalsMet())return levelWin();
+  if(mode==='bonus'&&movesLeft<=0&&!over)return bonusEnd(true);   // 40 Züge überlebt
   if(grid.every(Boolean))return gameOver('full');
   if(mode!=='endless'&&movesLeft<=0)return gameOver('moves');
   busy=false;musicSync();try{Fly.onMove(dir)}catch(e){}
@@ -68,7 +69,7 @@ function gameOver(reason){
   over=true;busy=false;sfx.over();haptic('heavy');musicSync();try{Fly.react('over')}catch(e){}
   let canVideo=false,canLife=false;try{canVideo=!rescued&&!!Ads.canRescue;canLife=lives>0}catch(e){ErrLog.add('gameOver',e&&e.message,e&&e.stack)}
   let duel=false;try{duel=Friends.inDuel()}catch(e){}   // im Duell keine Rettung (fair: eine Runde)
-  if(mode!=='daily'&&!duel&&(canVideo||canLife))try{
+  if(mode!=='daily'&&mode!=='bonus'&&!duel&&(canVideo||canLife))try{
     rescueKind=reason;
     $('rescueTitle').textContent=reason==='moves'?'KEINE ZÜGE MEHR':'FELD VOLL';
     $('rescueScore').textContent=mode==='level'?'ETAPPE '+stg(lvNo):score.toLocaleString(LOC());
@@ -83,7 +84,7 @@ function gameOver(reason){
   endRound(reason);
 }
 function endRound(reason){
-  try{mode==='level'?levelFail(reason):finishGame(reason)}
+  try{mode==='level'?levelFail(reason):mode==='bonus'?bonusEnd(false,reason):finishGame(reason)}
   catch(e){ErrLog.add('endRound',e&&e.message,e&&e.stack);console.error(e);
     // Notfall: Endbildschirm ohne Details zeigen, damit man nie im Spiel festhängt
     try{$('overTitle').textContent=mode==='level'?'ETAPPE VORBEI':'RUNDE VORBEI';$('overText').textContent=I18N.tr('Ein Fehler ist aufgetreten – dein Spiel wurde beendet.');}catch(x){}
@@ -106,7 +107,7 @@ async function rescue(){
 function useLife(){if(lives<=0)return;lives--;saveLives();$('rescueOv').classList.add('hidden');applyRescue('❤ WEITER!')}
 function applyRescue(msg){
   if(rescueKind==='moves'){movesLeft+=ADS_CONFIG.rescueMoves;over=false;busy=false;started=true;render();banner('+'+ADS_CONFIG.rescueMoves+' ZÜGE');sfx.level();musicSync();return}
-  const filled=[];for(let i=0;i<N*N;i++)if(grid[i]&&grid[i].color!==ROCK)filled.push(i);
+  const filled=[];for(let i=0;i<N*N;i++)if(grid[i]&&grid[i].color!==ROCK&&grid[i].color!==WALL)filled.push(i);
   for(let i=filled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[filled[i],filled[j]]=[filled[j],filled[i]]}
   for(const i of filled.slice(0,ADS_CONFIG.rescueTiles)){const t=grid[i];const el=els.get(t.id);if(el){el.classList.add('pop');setTimeout(()=>el.remove(),230)}els.delete(t.id);grid[i]=null}
   over=false;busy=false;started=true;render();banner(msg||'WEITER!');sfx.level();musicSync();

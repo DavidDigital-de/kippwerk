@@ -29,3 +29,9 @@
 /* v2.5: gesperrtes Tagesspiel und längere Kippi-Sprechblase */
 .hst.locked{filter:saturate(.3) brightness(.85)}
 .fly-bubble.long{white-space:normal;width:max-content;max-width:72vw;font-size:15px;text-align:center;line-height:1.2}
+
+/* Wochen-Bonuslevel: Button im Menü und feste Wände */
+.bonusbtn{display:block;margin:10px auto 0;max-width:min(92vw,420px)}
+.bonusbtn[hidden]{display:none}
+.bonusbtn.locked{opacity:.6}
+.tile.wall .in{background:repeating-linear-gradient(45deg,#3a3f57 0 6px,#2a2e42 6px 12px);box-shadow:inset 0 0 0 2px #1b1d2e;border-radius:6px}

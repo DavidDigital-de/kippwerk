@@ -84,6 +84,7 @@ function showMenu(){
   setTimeout(()=>showDailyPlayers(0),1500);
   try{setTimeout(()=>KippiMood.onMenu(),600)}catch(e){}
   try{setTimeout(()=>{const r=Friends.dailyRank();if(r>0)RankWatch.note('fr','day',r)},7000)}catch(e){}
+  try{renderBonusBtn()}catch(e){}   // Login/Bonus können beim Start noch nicht geladen sein
   // Level
   const un=unlocked(),all=!!LP[LEVELS.length],w=Math.ceil(Math.min(un,LEVELS.length)/10);
   $('levelTitle').textContent=all?'Etappen ✓':'Etappe '+stg(un);

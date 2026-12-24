@@ -1,5 +1,20 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.6.0 (Build 104) – Wochen-Bonus und mehr Etappen
+
+<de-DE>
+• Wochen-Bonuslevel: 40 Züge überleben, jede Woche neu
+• Etappen 101–250 mit festen Wänden
+• Endlos-Hindernisbretter mit festen Wänden
+• Neue Titel, Kippi-Outfits und ein Abzeichen
+</de-DE>
+<en-US>
+• Weekly bonus level: survive 40 moves, new every week
+• Stages 101–250 with fixed walls
+• Endless obstacle boards with fixed walls
+• New titles, Kippi outfits and a badge
+</en-US>
+
 ## v2.5.1 (Build 103) – Bestenliste
 
 <de-DE>

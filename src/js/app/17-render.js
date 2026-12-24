@@ -1,10 +1,10 @@
 // ---------- Render ----------
 function place(el,t){el.style.transform=`translate(calc(${t.c} * (100% + var(--gap))), calc(${t.r} * (100% + var(--gap))))`}
 function makeEl(t){
-  const el=document.createElement('div');el.className='tile spawn'+(t.color===WILD?' wild':'')+(t.color===ROCK?' rock':'');
+  const el=document.createElement('div');el.className='tile spawn'+(t.color===WILD?' wild':'')+(t.color===ROCK?' rock':'')+(t.color===WALL?' wall':'');
   const inner=document.createElement('div');inner.className='in';
   if(t.color===WILD){inner.textContent='✦';el.style.setProperty('--glow','#ffffff55')}
-  else if(t.color===ROCK){el.style.setProperty('--glow','transparent')}
+  else if(t.color===ROCK||t.color===WALL){el.style.setProperty('--glow','transparent')}
   else{inner.style.background=`linear-gradient(160deg, ${COLORS[t.color]}, color-mix(in srgb, ${COLORS[t.color]} 70%, #000))`;
     el.style.setProperty('--glow',`color-mix(in srgb, ${COLORS[t.color]} 40%, transparent)`);inner.textContent=SYMBOLS[t.color]}
   el.appendChild(inner);

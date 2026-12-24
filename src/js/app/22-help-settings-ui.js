@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.6.0','Wochen-Bonus (ab Monat 2, einmal pro Woche): 40 Züge überleben, Nachschub wie im Endlos-Modus · Etappen 101–250 mit festen Wänden · Endlos-Hindernisbretter mit festen Wänden statt Felsen · neue Titel, Outfits und Abzeichen · Freunde: Profile nur noch für Freunde lesbar'],
  ['2.5.1','Bestenliste: Endlos startet jetzt immer bei „Heute“ statt „Gesamt“'],
  ['2.5.0','Tagesspiel: nach dem Spielen gesperrt (🔒) bis zum neuen Tag um 08:00 bzw. 09:00 Uhr – ein Tipp darauf: Kippi sagt, du kommst morgen wieder · Kippi vermisst dich nach 3 Tagen Pause · Kippi feiert deinen Aufstieg in Bestenliste und Freunde-Rangliste und macht Mut bei einem Abstieg · Neuer Rekord: Kippi feiert mit'],
  ['2.4.1','Einstellungen → Daten: klarere Namen mit Erklärung – „Eigene Bestenliste löschen“, „Etappen zurücksetzen“ (alle Sterne weg, wieder ab 1-1) und „Freunde-Daten löschen“ (Freundesliste, Freundescode und Profil); Löschen weiterhin mit zweitem Tippen'],

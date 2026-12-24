@@ -1,5 +1,5 @@
 rules_version = '2';
-// KIPPWERK – Firestore-Regeln für „Freunde“ (v2.3.0)
+// KIPPWERK – Firestore-Regeln für „Freunde“ (v2.6.0)
 // In der Firebase-Konsole einfügen: Firestore Database → Regeln → alles ersetzen → Veröffentlichen.
 service cloud.firestore {
   match /databases/{db}/documents {
@@ -16,8 +16,10 @@ service cloud.firestore {
     }
 
     // Öffentliches Profil: Name, Code, Serie, Tagesspiel heute, Endlos-Rekorde, Etappen-Sterne
+    // Profil lesen: nur der Eigentümer oder Personen, die der Eigentümer in seiner Freundesliste hat
     match /users/{uid} {
-      allow get: if signedIn();
+      allow get: if isMe(uid)
+                 || (signedIn() && exists(/databases/$(db)/documents/users/$(request.auth.uid)/friends/$(uid)));
       allow create, update: if isMe(uid)
                     && request.resource.data.keys().hasOnly(['n','code','sk','sl','dd','day','e','stars','lv','ts','v'])
                     && request.resource.data.n is string && request.resource.data.n.size() <= 24;

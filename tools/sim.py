@@ -1,5 +1,5 @@
 import json, random, sys
-N=6; WILD=9; ROCK=8
+N=6; WILD=9; ROCK=8; WALL=10   # WALL: feste Wand (Wand-Etappen)
 def slide(g,d):
     moved=False; ng=g[:]
     for line in range(N):
@@ -9,11 +9,18 @@ def slide(g,d):
             elif d=='R': cells.append(line*N+N-1-k)
             elif d=='U': cells.append(k*N+line)
             else: cells.append((N-1-k)*N+line)
-        ts=[g[i] for i in cells if g[i] is not None]
-        for j,i in enumerate(cells):
-            v=ts[j] if j<len(ts) else None
-            if ng[i]!=v: moved=True
-            ng[i]=v
+        # feste Wände teilen die Zeile in Abschnitte; Steine rutschen nur innerhalb ihres Abschnitts
+        def flush(a,b):
+            nonlocal moved
+            ts=[g[cells[p]] for p in range(a,b) if g[cells[p]] is not None]
+            for j,p in enumerate(range(a,b)):
+                i=cells[p]; v=ts[j] if j<len(ts) else None
+                if ng[i]!=v: moved=True
+                ng[i]=v
+        st=0
+        for p,i in enumerate(cells):
+            if g[i]==WALL: flush(st,p); st=p+1
+        flush(st,len(cells))
     return ng,moved
 def nb(i):
     r,c=divmod(i,N)
@@ -81,6 +88,7 @@ def spawn(g,d,L,rng):
 def init(L,rng):
     g=[None]*(N*N)
     for r,c in L.get('rocks',[]): g[r*N+c]=ROCK
+    for r,c in L.get('walls',[]): g[r*N+c]=WALL
     placed=0
     while placed<L.get('start',8):
         i=rng.randrange(N*N)

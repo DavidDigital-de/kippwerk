@@ -24,6 +24,11 @@ const TITLES=[
   {id:'stamm',n:'Stammspieler',how:'Login-Bonus Woche 2 · Tag 6',login:2},
   {id:'jaeger',n:'Bonusjäger',how:'Login-Bonus Woche 3 · Tag 6',login:3},
   {id:'treu',n:'Treue Seele',how:'Login-Bonus Woche 4 · Tag 6',login:4},
+  {id:'meister',n:'Meisterspieler',how:'Login-Bonus Monat 2 · Woche 1 · Tag 6',login:1,m2:1},
+  {id:'sternenjaeger',n:'Sternenjäger',how:'Login-Bonus Monat 2 · Woche 2 · Tag 6',login:2,m2:1},
+  {id:'ausdauer',n:'Ausdauernd',how:'Login-Bonus Monat 2 · Woche 3 · Tag 6',login:3,m2:1},
+  {id:'kippivertrauter',n:'Kippi-Vertrauter',how:'Login-Bonus Monat 2 · Woche 4 · Tag 6',login:4,m2:1},
+  {id:'raetselfuchs',n:'Rätselfuchs',how:'Wochen-Bonuslevel · Woche 1',test:()=>BonusStore.has('raetselfuchs')},
   {id:'feuer',n:'Feuerteufel',how:'Paket „Feuer“ – bald',paket:true}];
 
 // Persönliche Bestwerte fürs Profil (beste Kombo, beste Platzierungen) – auch in der Cloud-Sicherung
@@ -42,15 +47,18 @@ const PStats=(()=>{const K='kippwerk_pstats';
 // Ein Schritt pro Spieltag (todayKey). Verpasste Tage pausieren nur – es geht beim nächsten Besuch weiter.
 const LOGIN_PLAN=['life','life','frame','life','shield','title','kippi'];
 const LOGIN_KIPPI=['zylinder','muetze','fliege','sternreif'];
+// Ab Monat 2 (jeder weitere Monat wiederholt diese Reihe): eigene Outfits
+const LOGIN_KIPPI_M2=['taucher','schwein','kapitaen','taucherbrille'];
 const Login=(()=>{const K='kippwerk_login';
   const load=()=>{try{const o=JSON.parse(localStorage.getItem(K)||'null');if(o&&typeof o==='object')return{n:Math.max(0,+o.n||0),last:typeof o.last==='string'?o.last:'',got:Array.isArray(o.got)?o.got.filter(x=>typeof x==='string'):[]}}catch(e){}return{n:0,last:'',got:[]}};
   let L=load();const save=()=>{try{localStorage.setItem(K,JSON.stringify(L))}catch(e){}};
   const can=()=>L.last!==todayKey();
   // Belohnung eines Schritts (0 … 27)
-  function reward(step){const w=Math.floor(step/7)%4,t=LOGIN_PLAN[step%7];
+  // m = Monat-Index (0 = erster Monat, 1 = zweiter Monat, …)
+  function reward(step,m=0){const w=Math.floor(step/7)%4,t=LOGIN_PLAN[step%7];
     if(t==='frame'){const f=FRAMES.find(x=>x.login===w+1);return{t,id:f.id,key:'frame:'+f.id}}
-    if(t==='title'){const x=TITLES.find(y=>y.login===w+1);return{t,id:x.id,key:'title:'+x.id}}
-    if(t==='kippi'){const id=LOGIN_KIPPI[w];return{t,id,key:'kippi:'+id}}
+    if(t==='title'){const x=m>=1?TITLES.find(y=>y.m2&&y.login===w+1):TITLES.find(y=>y.login===w+1&&!y.m2);return{t,id:x.id,key:'title:'+x.id}}
+    if(t==='kippi'){const id=(m>=1?LOGIN_KIPPI_M2:LOGIN_KIPPI)[w];return{t,id,key:'kippi:'+id}}
     return{t}}
   const EN=()=>I18N.tr('abholen')!=='abholen',q=x=>EN()?'“'+x+'”':'„'+x+'“';
   function label(r){
@@ -60,7 +68,7 @@ const Login=(()=>{const K='kippwerk_login';
     if(r.t==='title')return I18N.tr('Titel')+' '+q(I18N.tr(TITLES.find(f=>f.id===r.id).n));
     return'Kippi: '+I18N.tr(KIPPI_NAMES[r.id]||r.id)}
   // Abholen: einmal pro Spieltag. Doppelte Gegenstände (zweiter Monat) werden zu 2 Extraleben.
-  function claim(){if(!can())return null;const step=L.n%28,r=reward(step);let msg=label(r);
+  function claim(){if(!can())return null;const step=L.n%28,r=reward(step,Math.floor(L.n/28));let msg=label(r);
     const addLife=k=>{const a=Math.min(k,Math.max(0,9-lives));if(a>0){lives+=a;saveLives()}return a};
     if(r.t==='life'){if(!addLife(1))msg+=' – '+I18N.tr('Leben schon voll')}
     else if(r.t==='shield'){if(ST&&ST.shields<MAX_SHIELDS){ST.shields++;saveStreak()}else{addLife(1);msg='❤ '+I18N.tr('Extraleben')+' ('+I18N.tr('Schutz schon voll')+')'}}
@@ -69,7 +77,9 @@ const Login=(()=>{const K='kippwerk_login';
     L.n++;L.last=todayKey();save();
     try{Unlocks.check(true)}catch(e){}try{Cloud.later()}catch(e){}
     return{r,msg}}
-  return{can,claim,reward,label,collect:r=>EN()?'Collect '+label(r).replace(/^Frame/,'frame').replace(/^Title/,'title'):label(r)+' abholen',state:()=>({...L,got:[...L.got]}),has:k=>L.got.includes(k),
+  return{can,claim,reward,label,
+    // Woche im Zyklus: m = Monat-Index (0 = erster Monat), w = Woche 0–3; null, solange nichts abgeholt wurde
+    week:()=>{const s=can()?L.n:L.n-1;return s<0?null:{m:Math.floor(s/28),w:Math.floor((s%28)/7)}},collect:r=>EN()?'Collect '+label(r).replace(/^Frame/,'frame').replace(/^Title/,'title'):label(r)+' abholen',state:()=>({...L,got:[...L.got]}),has:k=>L.got.includes(k),
     merge(o){if(!o||typeof o!=='object')return;const n=+o.n||0,last=typeof o.last==='string'?o.last:'';
       if(n>L.n||(n===L.n&&last>L.last)){L.n=n;L.last=last}
       for(const k of Array.isArray(o.got)?o.got:[])if(typeof k==='string'&&!L.got.includes(k))L.got.push(k);save()}};
@@ -88,20 +98,20 @@ function loginIcon(r,big){
   if(r.t==='title')return'<span class="lg-ic">🏷</span>';
   return`<span class="kv${big?' big':''}">${kippiSvg(r.id)}</span>`}
 function renderLogin(){const S=Login.state(),can=Login.can();
-  const step=can?S.n%28:(S.n-1+28)%28,w=Math.floor(step/7),d=step%7,base=w*7;
+  const step=can?S.n%28:(S.n-1+28)%28,w=Math.floor(step/7),d=step%7,base=w*7,mo=Math.floor((can?S.n:S.n-1)/28);
   $('lgWeek').textContent=I18N.tr('Woche '+(w+1)+' · Tag '+(d+1));
-  let h='';for(let i=0;i<6;i++){const r=Login.reward(base+i),cls=i<d||(!can&&i===d)?'done':i===d?'today':'';
+  let h='';for(let i=0;i<6;i++){const r=Login.reward(base+i,mo),cls=i<d||(!can&&i===d)?'done':i===d?'today':'';
     const tag=cls==='today'?`<b class="lg-tag">${I18N.tr('HEUTE')}</b>`:(!can&&i===d+1)?`<b class="lg-tag next">${I18N.tr('MORGEN')}</b>`:'';
     h+=`<div class="lg-day ${cls}">${tag}${cls==='done'?'<span class="lg-ok">✓</span>':''}<small>${I18N.tr('Tag '+(i+1))}</small>${loginIcon(r)}<span class="lg-lbl">${Login.label(r)}</span></div>`}
   $('lgGrid').innerHTML=h;
-  const r7=Login.reward(base+6),c7=6<d||(!can&&d===6)?'done':d===6&&can?'today':'';
+  const r7=Login.reward(base+6,mo),c7=6<d||(!can&&d===6)?'done':d===6&&can?'today':'';
   $('lgBig').className='lg-big '+c7;
   $('lgBig').innerHTML=`${loginIcon(r7,true)}<div><small>${I18N.tr('Tag 7 · Wochenbelohnung')}</small><b>${Login.label(r7)}</b><small>${I18N.tr('Nur über den Login-Bonus erhältlich')}</small></div>${c7==='done'?'<span class="lg-ok">✓</span>':''}`;
   // Monatsleiste: 4 Wochen
   const doneSteps=can?step:step+1;
   $('lgMonth').innerHTML=[0,1,2,3].map(i=>`<i style="--p:${Math.max(0,Math.min(7,doneSteps-i*7))/7*100}%"></i>`).join('');
   $('lgClaim').style.display=can?'':'none';
-  if(can)$('lgClaim').textContent=Login.collect(Login.reward(step));
+  if(can)$('lgClaim').textContent=Login.collect(Login.reward(step,mo));
   $('lgClose').textContent=I18N.tr(can?'SPÄTER':'SCHLIESSEN')}
 function openLogin(from){loginReturn=from||(!$('profOv').classList.contains('hidden')?'profile':'start');
   ['startOv','profOv'].forEach(i=>$(i).classList.add('hidden'));renderLogin();$('loginOv').classList.remove('hidden');$('loginOv').scrollTop=0}

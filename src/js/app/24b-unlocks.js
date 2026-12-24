@@ -1,7 +1,7 @@
 // ---------- Freischaltungen: Designs & Kippi-Outfits ----------
 // Quellen: Welten (Etappen), Serie, Endlos-Level, Anzahl Tagesspiele und Feiertage (Dezember, Silvester, Ostern).
 // Einmal freigeschaltet bleibt freigeschaltet (kippwerk_unlocks, auch in der Cloud-Sicherung).
-const KIPPI_NAMES={none:'Ohne',brille:'Sonnenbrille',kopfhoerer:'Kopfhörer',helm:'Bauhelm',zauberhut:'Zauberhut',schal:'Schal',krone:'Krone',partyhut:'Partyhut',hasen:'Hasenohren',zylinder:'Zylinder',muetze:'Wollmütze',fliege:'Fliege',sternreif:'Sternenreif',pirat:'Piratenhut'};
+const KIPPI_NAMES={none:'Ohne',brille:'Sonnenbrille',kopfhoerer:'Kopfhörer',helm:'Bauhelm',zauberhut:'Zauberhut',schal:'Schal',krone:'Krone',partyhut:'Partyhut',hasen:'Hasenohren',zylinder:'Zylinder',muetze:'Wollmütze',fliege:'Fliege',sternreif:'Sternenreif',pirat:'Piratenhut',taucher:'Taucherausrüstung',schwein:'Schweinkostüm',kapitaen:'Kapitänsmütze',taucherbrille:'Taucherbrille'};
 const KIPPI_SVG={none:'',
   brille:'<rect x="17" y="18.5" width="13" height="8" rx="3" fill="#111"/><rect x="34" y="18.5" width="13" height="8" rx="3" fill="#111"/><path d="M30 21h4" stroke="#111" stroke-width="2"/><path d="M19 20h4" stroke="#fff6" stroke-width="1.4"/>',
   kopfhoerer:'<path d="M19 25q0-17 13-17t13 17" fill="none" stroke="#4cc9f0" stroke-width="3"/><rect x="15" y="21" width="7" height="10" rx="3" fill="#4cc9f0"/><rect x="42" y="21" width="7" height="10" rx="3" fill="#4cc9f0"/>',
@@ -14,6 +14,10 @@ const KIPPI_SVG={none:'',
   muetze:'<path d="M19 16q0-14 13-14t13 14z" fill="#3ddc97"/><path d="M25 4l1 10M32 2v12M39 4l-1 10" stroke="#2bb07a" stroke-width="1.4"/><rect x="17.5" y="13" width="29" height="5.5" rx="2.7" fill="#2bb07a"/><circle cx="32" cy="1" r="3.8" fill="#f4f0ff"/>',
   fliege:'<path d="M32 36.5l-9-4.5v9z" fill="#ff5d73"/><path d="M32 36.5l9-4.5v9z" fill="#ff5d73"/><circle cx="32" cy="36.5" r="2.4" fill="#d8405a"/><path d="M25 34.5l3 1.5M39 34.5l-3 1.5" stroke="#fff6" stroke-width="1.2"/>',
   sternreif:'<path d="M19 15q13-7 26 0" stroke="#b57bff" stroke-width="2.6" fill="none"/><polygon points="23.0,5.4 24.0,7.7 26.4,7.9 24.5,9.5 25.1,11.9 23.0,10.6 20.9,11.9 21.5,9.5 19.6,7.9 22.0,7.7" fill="#ffc145"/><polygon points="32.0,0.4 33.2,3.3 36.4,3.6 34.0,5.6 34.7,8.7 32.0,7.1 29.3,8.7 30.0,5.6 27.6,3.6 30.8,3.3" fill="#ffc145"/><polygon points="41.0,5.4 42.0,7.7 44.4,7.9 42.5,9.5 43.1,11.9 41.0,10.6 38.9,11.9 39.5,9.5 37.6,7.9 40.0,7.7" fill="#ffc145"/>',
+  taucher:'<path d="M45 14q7-2 8 5v14" stroke="#ff5d73" stroke-width="2.8" fill="none" stroke-linecap="round"/><rect x="16" y="18" width="32" height="10" rx="5" fill="#1b1d2e"/><rect x="19" y="20" width="26" height="6" rx="3" fill="#6fd3ff" opacity=".55"/><rect x="28" y="24" width="8" height="3" fill="#ff5d73"/>',
+  taucherbrille:'<rect x="16" y="18" width="14" height="9" rx="4.5" fill="#6fd3ff" stroke="#1b1d2e" stroke-width="2.2"/><rect x="34" y="18" width="14" height="9" rx="4.5" fill="#6fd3ff" stroke="#1b1d2e" stroke-width="2.2"/><path d="M30 22h4" stroke="#1b1d2e" stroke-width="2.2"/><path d="M16 22H9M48 22h7" stroke="#1b1d2e" stroke-width="2"/>',
+  kapitaen:'<path d="M18 14q0-11 14-11t14 11z" fill="#1b1d2e"/><rect x="14" y="13" width="36" height="5" rx="2.5" fill="#1b1d2e"/><path d="M27 6h10M32 2v10" stroke="#ffc145" stroke-width="1.8" stroke-linecap="round"/>',
+  schwein:'<ellipse cx="32" cy="32" rx="7" ry="5" fill="#ffb3c8"/><circle cx="29.5" cy="32" r="1.2" fill="#d8405a"/><circle cx="34.5" cy="32" r="1.2" fill="#d8405a"/><path d="M19 12l-5-6 9 2z" fill="#ffb3c8"/><path d="M45 12l5-6-9 2z" fill="#ffb3c8"/>',
   pirat:'<path d="M16 15q16-18 32 0z" fill="#1b1d2e"/><path d="M16 15h32" stroke="#ffc145" stroke-width="2"/><circle cx="32" cy="8" r="2.6" fill="#f4f0ff"/><path d="M29 11.5l6-2M29 9.5l6 2" stroke="#f4f0ff" stroke-width="1.2"/>',
   hasen:'<ellipse cx="24" cy="2" rx="4.5" ry="12" fill="#f4f0ff" transform="rotate(-14 24 2)"/><ellipse cx="24" cy="3" rx="2.2" ry="8.5" fill="#ffb3c8" transform="rotate(-14 24 3)"/><ellipse cx="40" cy="2" rx="4.5" ry="12" fill="#f4f0ff" transform="rotate(14 40 2)"/><ellipse cx="40" cy="3" rx="2.2" ry="8.5" fill="#ffb3c8" transform="rotate(14 40 3)"/>'};
 
@@ -53,6 +57,7 @@ const REWARDS=[
   {t:'theme',id:'winter',how:'im Dezember spielen',test:()=>Holiday.december()},
   {t:'theme',id:'feuerwerk',how:'an Silvester spielen',test:()=>Holiday.silvester()},
   {t:'theme',id:'fruehling',how:'an Ostern spielen',test:()=>Holiday.easter()},
+  {t:'theme',id:'ratsel',how:'Wochen-Bonuslevel · Woche 4',test:()=>BonusStore.has('design:ratsel')},
   {t:'kippi',id:'none',how:'immer',test:()=>true},
   {t:'kippi',id:'brille',how:'Welt 2 geschafft',test:()=>worldDone(2)},
   {t:'kippi',id:'kopfhoerer',how:'14 Tage Serie',test:()=>msHas(14)},
@@ -66,6 +71,10 @@ const REWARDS=[
   {t:'kippi',id:'muetze',how:'Login-Bonus Woche 2 · Tag 7',test:()=>Login.has('kippi:muetze')},
   {t:'kippi',id:'fliege',how:'Login-Bonus Woche 3 · Tag 7',test:()=>Login.has('kippi:fliege')},
   {t:'kippi',id:'sternreif',how:'Login-Bonus Woche 4 · Tag 7',test:()=>Login.has('kippi:sternreif')},
+  {t:'kippi',id:'taucher',how:'Login-Bonus Monat 2 · Woche 1 · Tag 7',test:()=>Login.has('kippi:taucher')},
+  {t:'kippi',id:'schwein',how:'Login-Bonus Monat 2 · Woche 2 · Tag 7',test:()=>Login.has('kippi:schwein')},
+  {t:'kippi',id:'kapitaen',how:'Login-Bonus Monat 2 · Woche 3 · Tag 7',test:()=>Login.has('kippi:kapitaen')},
+  {t:'kippi',id:'taucherbrille',how:'Login-Bonus Monat 2 · Woche 4 · Tag 7',test:()=>Login.has('kippi:taucherbrille')},
   {t:'kippi',id:'pirat',how:'Paket „Abenteuer“ – bald',paket:true,test:()=>false},
   // Spielfelder (Endlos) – prog: [aktuell, Ziel] für den Fortschrittsbalken
   {t:'board',id:'4',how:'Endlos 5×5 bis Level 15',test:()=>MaxLv.get('5')>=15,prog:()=>[MaxLv.get('5'),15]},
