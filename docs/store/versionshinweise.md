@@ -1,5 +1,12 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.6.3 (Build 107) – Welten mit Sternen
+
+<de-DE>
+• Neue Welten erst mit 18 Sternen in der Vorgängerwelt
+• Gesperrte Welten sind im Etappen-Plan verborgen
+</de-DE>
+
 ## v2.6.2 (Build 106) – Feldformen
 
 <de-DE>

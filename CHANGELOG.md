@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.3 (Build 107) – Welten werden mit Sternen freigeschaltet
+- Die nächste Welt öffnet sich erst, wenn du in der aktuellen Welt mindestens 18 Sterne gesammelt hast.
+- Gesperrte Welten sind im Etappen-Plan mit Nebel verdeckt und nicht sichtbar.
+
 ## v2.6.2 (Build 106) – Feldformen und Endlos-Wände
 - Neue Feldformen im Endlos-Modus: Herz (Etappe 100), Dreieck (150), Kreis (200), Apfel (250). Die Formen sind 7×7, die Ecken sind nicht spielbar. Pro Form eine eigene Bestenliste.
 - Endlos-Hindernisbretter: Wandanzahl zufällig je Brett (6×6 2–4, 7×7 3–5, 8×8 4–6, 9×9 5–7).

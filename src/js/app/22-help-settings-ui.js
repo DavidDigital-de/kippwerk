@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.6.3','Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt · gesperrte Welten sind im Etappen-Plan im Nebel verborgen'],
  ['2.6.2','Feldformen im Endlos-Modus: Herz (Etappe 100), Dreieck (150), Kreis (200), Apfel (250) · Endlos-Hindernisbretter mit zufälliger Wandanzahl'],
  ['2.6.1','Wochen-Bonus nur in der Serienübersicht (🔥) · Wände im Bonus zufällig: 6×6 2–4, 7×7 3–5, 8×8 4–6 Wände'],
  ['2.6.0','Wochen-Bonus (ab Monat 2, einmal pro Woche): 40 Züge überleben, Nachschub wie im Endlos-Modus · Etappen 101–250 mit festen Wänden · Endlos-Hindernisbretter mit festen Wänden statt Felsen · neue Titel, Outfits und Abzeichen · Freunde: Profile nur noch für Freunde lesbar'],
