@@ -1,36 +1,23 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
-## v2.6.3 (Build 107) – Feldformen und Welten mit Sternen
+## v2.6.1 bis v2.6.3 (Builds 105–107)
 
 <de-DE>
+• Wochen-Bonus in der Serienübersicht (🔥): 40 Züge überleben
+• Etappen 101–250 mit festen Wänden
+• Endlos-Hindernisbretter mit zufälligen Wänden
 • Neue Feldformen im Endlos-Modus: Herz, Dreieck, Kreis, Apfel – freischaltbar mit Etappen
-• Endlos-Hindernisbretter mit zufälliger Wandanzahl
 • Neue Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt
 • Gesperrte Welten sind im Etappen-Plan verborgen
-</de-DE>
-<en-US>
-• New shape boards in Endless: heart, triangle, circle, apple – unlocked with stages
-• Endless obstacle boards with random wall counts
-• New worlds open after 18 stars in the previous world
-• Locked worlds are hidden on the stage map
-</en-US>
-
-## v2.6.1 (Build 105) – Wochen-Bonus und Wände
-
-<de-DE>
-• Wochen-Bonus jetzt in der Serienübersicht (🔥): 40 Züge überleben
-• Bonus mit zufälliger Wandanzahl je Größe
-• Etappen 101–250 mit festen Wänden
-• Endlos-Hindernisbretter mit festen Wänden
-• Neue Titel, Outfits und ein Abzeichen
 • Freunde: Profile nur für Freunde sichtbar
 </de-DE>
 <en-US>
-• Weekly bonus now in the streak overview (🔥): survive 40 moves
-• Bonus with random wall count per size
+• Weekly bonus in the streak overview (🔥): survive 40 moves
 • Stages 101–250 with fixed walls
-• Endless obstacle boards with fixed walls
-• New titles, outfits and a badge
+• Endless obstacle boards with random walls
+• New shape boards in Endless: heart, triangle, circle, apple – unlocked with stages
+• New worlds open after 18 stars in the previous world
+• Locked worlds are hidden on the stage map
 • Friends: profiles visible to friends only
 </en-US>
 
