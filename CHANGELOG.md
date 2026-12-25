@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.4 (Build 108) – Feldauswahl und Nebel
+- Endlos öffnet eine Feldauswahl mit Kacheln wie im Drehwerk. Gesperrte Felder zeigen Bedingung und Fortschritt.
+- Gesperrte Welten auf der Etappen-Karte sind mit hellem Nebel verdeckt.
+
 ## v2.6.3 (Build 107) – Welten werden mit Sternen freigeschaltet
 - Die nächste Welt öffnet sich erst, wenn du in der aktuellen Welt mindestens 18 Sterne gesammelt hast.
 - Gesperrte Welten sind im Etappen-Plan mit Nebel verdeckt und nicht sichtbar.

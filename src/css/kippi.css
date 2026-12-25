@@ -39,3 +39,14 @@
 /* Formen-Modus: Felder außerhalb der Form unsichtbar */
 .tile.void{visibility:hidden}
 .vd{visibility:hidden}
+
+.bpanel{max-width:380px;margin:auto;padding:16px;display:flex;flex-direction:column;gap:12px}
+.bptitle{margin:0;text-align:center;font-size:18px;font-weight:500}
+.bgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.bcard{display:flex;flex-direction:column;gap:4px;align-items:center;padding:12px 8px;border-radius:12px;border:2px solid rgba(255,255,255,.18);background:rgba(255,255,255,.06);color:inherit;font:inherit;cursor:pointer}
+.bcard.on{border-color:#4cc9f0}
+.bcard.lock{opacity:.55;cursor:default}
+.bname{font-size:15px;font-weight:500}
+.bsub{font-size:12px;opacity:.8;text-align:center}
+.bstart{align-self:center;padding:12px 36px;border-radius:12px;border:0;background:#4cc9f0;color:#0b1020;font:inherit;font-weight:500;cursor:pointer}
+.bback{align-self:center;padding:10px 28px;border-radius:12px;border:2px solid rgba(255,255,255,.3);background:transparent;color:inherit;font:inherit;cursor:pointer}

@@ -44,10 +44,27 @@ const PopMenu=(()=>{let cb=null;const el=()=>$('popMenu');
     if(b){const f=cb;close();if(f)f(b.dataset.v);e.stopPropagation();return}if(!e.target.closest('#popMenu'))close()},true);
   return{open,close,get isOpen(){const m=el();return !!m&&!m.hidden}}})();
 // Feldauswahl im Menü: Aufklappliste unter „Endlos“
-$('sizePick').onclick=e=>{e.stopPropagation();if(PopMenu.isOpen){PopMenu.close();return}const cur=curBoard(),open=BOARDS.filter(boardOpen);
-  const it=open.filter(k=>!bH(k)).map(k=>({v:k,t:bLabel(k),on:k===cur}));
-  if(open.some(bH))it.push({sep:1,t:'🪨 '+I18N.tr('Mit Hindernissen')},...open.filter(bH).map(k=>({v:k,t:bLabel(k),on:k===cur})));
-  PopMenu.open(e.currentTarget,it,v=>{settings.size=v;saveSettings();DPC.want='e'+v;showMenu();dpcJump('e'+v);try{Top5.refresh()}catch(x){}})};
+// Feldauswahl (wie Drehwerk): Kacheln, gesperrte Felder mit Bedingung und Fortschritt
+let boardPick=null;
+function openBoardPick(){
+  boardPick=curBoard();const grid=$('boardGrid');grid.innerHTML='';
+  BOARDS.forEach(k=>{
+    const open=boardOpen(k),r=REWARDS.find(x=>x.t==='board'&&x.id===k),bs=open?bestFor(k):null;
+    const b=document.createElement('button');
+    b.className='bcard'+(open?'':' lock')+(k===boardPick?' on':'');
+    let sub;
+    if(!open){const p=r&&r.prog?r.prog():null;sub='🔒 '+I18N.tr(r?r.how:'gesperrt')+(p?' · '+Math.min(p[0],p[1])+' / '+p[1]:'')}
+    else sub=bs?'Rekord '+bs.toLocaleString(LOC()):'frei';
+    b.innerHTML='<span class="bname"></span><span class="bsub"></span>';
+    b.querySelector('.bname').textContent=bLabel(k);b.querySelector('.bsub').textContent=sub;
+    b.onclick=()=>{if(!open)return;boardPick=k;grid.querySelectorAll('.bcard').forEach(x=>x.classList.toggle('on',x===b))};
+    grid.appendChild(b);
+  });
+  $('boardOv').classList.remove('hidden');
+}
+$('boardGo').onclick=()=>{if(!boardPick)return;settings.size=boardPick;saveSettings();$('boardOv').classList.add('hidden');start('endless')};
+$('boardBack').onclick=()=>$('boardOv').classList.add('hidden');
+$('sizePick').onclick=e=>{e.stopPropagation();openBoardPick()};
 // „Heute schon gespielt“-Zähler: blättert alle 3 s durch Tagesspiel und alle Endlos-Felder und zeigt,
 // wie viele Spieler heute in der jeweiligen Google-Tagesliste stehen (nur mit Play Games). Zahlen werden erst geladen, wenn die Seite drankommt.
 const DPC={i:0,pages:[],n:{},t:null,want:null};
@@ -110,7 +127,7 @@ function showMenu(){
   try{Awards.check()}catch(e){}
 }
 $('dailyBtn').onclick=()=>start('daily');
-$('endlessBtn').onclick=()=>start('endless');
+$('endlessBtn').onclick=()=>openBoardPick();
 $('resumeBtn').onclick=()=>{paused=false;started=true;$('startOv').classList.add('hidden');musicSync()};
 $('againBtn').onclick=()=>{maybeInter();start(mode)};
 $('menuBtn').onclick=()=>{maybeInter();started=false;showMenu()};
