@@ -111,4 +111,4 @@
 #levelsOv .wsw b{color:var(--wc,var(--text));transition:color .4s}
 .colltabs button{position:relative}.colltabs .tdot{position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#ff5d73;color:#fff;font:700 10.5px/17px "Space Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg,#0f1424);pointer-events:none}
 
-.lvmap .mfog{position:absolute;left:0;right:0;background:rgba(240,243,252,.94);backdrop-filter:blur(3px);-webkit-backdrop-filter:blur(3px);pointer-events:none;z-index:1}
+.lvmap .mfog{position:absolute;left:0;right:0;background:linear-gradient(180deg,rgba(236,240,250,0) 0,rgba(236,240,250,.6) 48px,rgba(236,240,250,.6) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:none;z-index:1}

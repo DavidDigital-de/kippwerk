@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.6.5 (Build 109) – Nebel auf der Etappen-Karte
+- Gesperrte Welten liegen unter einem durchgehenden, durchscheinenden Nebel. Die Wege darunter bleiben sichtbar, dunkle Streifen zwischen den Welten sind weg.
+
 ## v2.6.4 (Build 108) – Feldauswahl und Nebel
 - Endlos öffnet eine Feldauswahl mit Kacheln wie im Drehwerk. Gesperrte Felder zeigen Bedingung und Fortschritt.
 - Gesperrte Welten auf der Etappen-Karte sind mit hellem Nebel verdeckt.

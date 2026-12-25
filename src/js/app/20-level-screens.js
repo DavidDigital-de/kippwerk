@@ -100,7 +100,7 @@ function renderMap(){
     const y=w===0?Y(0)+95:(Y(w*10-1)+Y(w*10))/2,x=w===0?X(0):Math.max(32,Math.min(68,(X(w*10-1)+X(w*10))/2));
     signs+=`<div class="mgate${open?' open':''}" style="top:${y}px;left:${x}%;--wc:${wTone(w)}"><b>${open?'':'🔒 '}${I18N.tr('Welt '+(w+1))} · ${I18N.tr(WORLDS[w]||'')}</b><small>${open?'⭐ '+wStars(w)+' / 30':(I18N.lang==='en'?'Collect at least '+WORLD_STARS+' ⭐ in world '+w:'Mindestens '+WORLD_STARS+' ⭐ in Welt '+w+' sammeln')}</small></div>`}
   signs+=`<div class="mgate soon" style="top:${Y(N-1)-120}px;left:50%"><b>🔜 ${I18N.tr('Bald verfügbar')}</b><small>${I18N.tr('Neue Welten folgen per Update')}</small></div>`;
-  let fogs='';for(let w=0;w<nw;w++)if(w*10+1>un){const yt=Y(Math.min(N-1,w*10+9)),yb=Y(w*10);fogs+=`<div class="mfog" style="top:${yt-STEP}px;height:${yb-yt+2*STEP}px"></div>`}
+  let fogs='';const wl=fw+1;if(wl<nw){const yt=Y(Math.min(N-1,wl*10+9))-STEP;fogs=`<div class="mfog" style="top:${Math.max(0,yt)}px;bottom:0"></div>`}
   const g=$('lvGrid');g.className='lvmap';g.style.height=H+'px';
   g.innerHTML=`${bg}<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="pbase"/><path d="${d}" class="pdots"/>${done}</svg>${fogs}${signs}${nodes}`;
   const cn=g.querySelector('.mnode.cur')||[...g.querySelectorAll('.mnode:not(.locked)')].pop();

@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.6.5','Gesperrte Welten liegen unter einem durchgehenden, hellen Nebel'],
  ['2.6.4','Feldauswahl bei Endlos mit Kacheln · gesperrte Welten im hellen Nebel'],
  ['2.6.3','Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt · gesperrte Welten sind im Etappen-Plan im Nebel verborgen'],
  ['2.6.2','Feldformen im Endlos-Modus: Herz (Etappe 100), Dreieck (150), Kreis (200), Apfel (250) · Endlos-Hindernisbretter mit zufälliger Wandanzahl'],
