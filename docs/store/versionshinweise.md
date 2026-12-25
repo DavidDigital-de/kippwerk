@@ -1,14 +1,15 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
-## v2.6.1 bis v2.6.3 (Builds 105–107)
+## v2.6.1 bis v2.6.4 (Builds 105–108)
 
 <de-DE>
 • Wochen-Bonus in der Serienübersicht (🔥): 40 Züge überleben
 • Etappen 101–250 mit festen Wänden
 • Endlos-Hindernisbretter mit zufälligen Wänden
 • Neue Feldformen im Endlos-Modus: Herz, Dreieck, Kreis, Apfel – freischaltbar mit Etappen
+• Feldauswahl bei Endlos mit Kacheln
 • Neue Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt
-• Gesperrte Welten sind im Etappen-Plan verborgen
+• Gesperrte Welten sind im Etappen-Plan im Nebel verborgen
 • Freunde: Profile nur für Freunde sichtbar
 </de-DE>
 <en-US>
@@ -16,8 +17,9 @@
 • Stages 101–250 with fixed walls
 • Endless obstacle boards with random walls
 • New shape boards in Endless: heart, triangle, circle, apple – unlocked with stages
+• Board picker for Endless with tiles
 • New worlds open after 18 stars in the previous world
-• Locked worlds are hidden on the stage map
+• Locked worlds are hidden in fog on the stage map
 • Friends: profiles visible to friends only
 </en-US>
 
