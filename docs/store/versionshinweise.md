@@ -1,5 +1,13 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.6.2 (Build 106) – Feldformen
+
+<de-DE>
+• Neue Feldformen im Endlos-Modus: Herz, Dreieck, Kreis, Apfel
+• Formen werden mit Etappen freigeschaltet
+• Endlos-Hindernisbretter mit zufälliger Wandanzahl
+</de-DE>
+
 ## v2.6.1 (Build 105) – Wochen-Bonus und Wände
 
 <de-DE>

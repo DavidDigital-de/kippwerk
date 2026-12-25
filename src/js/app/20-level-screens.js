@@ -180,6 +180,9 @@ function newGame(){
   if(mode==='endless'&&!tut)BK=duel?duel.b:curBoard();
   setSize(mode==='bonus'?bonusN():mode==='endless'&&!tut?bN(BK):6);
   grid=Array(N*N).fill(null);nextQ=[];score=0;cleared=0;level=1;busy=false;over=false;tileId=0;Audit.reset();
+  const SH=mode==='endless'&&!tut&&SHAPES[BK]?SHAPES[BK]:null;   // Form: Felder außerhalb sind VOID
+  if(SH)for(let i=0;i<N*N;i++)if(!SH.mask[i])grid[i]={id:++tileId,color:VOID,r:Math.floor(i/N),c:i%N};
+  [...$('cells').children].forEach((c,i)=>c.classList.toggle('vd',!!SH&&!SH.mask[i]));
   best=bestFor(mode==='endless'?BK:N);
   movesLeft=mode==='level'?LV.moves:DAILY_MOVES;history=[];bestChain=0;combos=[0,0,0,0,0,0,0];rescued=false;
   prog=mode==='level'?{color:[0,0,0,0,0],chain:0,rocks:0,clear:0}:null;
@@ -200,8 +203,9 @@ function newGame(){
     if(findGroups().cells.length){grid[i]=null;continue}
     placed++;
   }
-  // Hindernis-Bretter: feste Wände von Anfang an (6×6: 2, 7×7/8×8: 3)
-  if(obst()){let k=N>=7?3:2;while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
+  // Hindernis-Bretter: feste Wände von Anfang an, zufällig je Größe: 6×6 2–4 · 7×7 3–5 · 8×8 4–6 · 9×9 5–7
+  if(SH){let k=SH.walls[0]+Math.floor(rp()*(SH.walls[1]-SH.walls[0]+1));while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
+  if(obst()){const WR={6:[2,4],7:[3,5],8:[4,6],9:[5,7]}[N]||[2,4];let k=WR[0]+Math.floor(rp()*(WR[1]-WR[0]+1));while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
   render();
 }
 

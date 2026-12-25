@@ -37,7 +37,7 @@ function slide(dir){
         if(t){t.r=r;t.c=c}}
     };
     let start=0;
-    for(let i=0;i<cells.length;i++){const [r,c]=cells[i];const t=grid[idx(r,c)];if(t&&t.color===WALL){flush(start,i);start=i+1}}
+    for(let i=0;i<cells.length;i++){const [r,c]=cells[i];const t=grid[idx(r,c)];if(t&&t.color>=WALL){flush(start,i);start=i+1}}
     flush(start,cells.length);
   }
   return moved;

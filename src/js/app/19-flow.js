@@ -107,7 +107,7 @@ async function rescue(){
 function useLife(){if(lives<=0)return;lives--;saveLives();$('rescueOv').classList.add('hidden');applyRescue('❤ WEITER!')}
 function applyRescue(msg){
   if(rescueKind==='moves'){movesLeft+=ADS_CONFIG.rescueMoves;over=false;busy=false;started=true;render();banner('+'+ADS_CONFIG.rescueMoves+' ZÜGE');sfx.level();musicSync();return}
-  const filled=[];for(let i=0;i<N*N;i++)if(grid[i]&&grid[i].color!==ROCK&&grid[i].color!==WALL)filled.push(i);
+  const filled=[];for(let i=0;i<N*N;i++)if(grid[i]&&grid[i].color!==ROCK&&grid[i].color<WALL)filled.push(i);
   for(let i=filled.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[filled[i],filled[j]]=[filled[j],filled[i]]}
   for(const i of filled.slice(0,ADS_CONFIG.rescueTiles)){const t=grid[i];const el=els.get(t.id);if(el){el.classList.add('pop');setTimeout(()=>el.remove(),230)}els.delete(t.id);grid[i]=null}
   over=false;busy=false;started=true;render();banner(msg||'WEITER!');sfx.level();musicSync();

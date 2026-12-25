@@ -42,9 +42,16 @@ function setSize(n){
 setSize(6);
 const START_TILES={4:4,5:6,6:8,7:10,8:14,9:18,10:22}, BASE_SPAWN={4:1,5:1,6:2,7:3,8:4,9:5,10:6};
 // ---------- Spielfelder (Endlos): Kürzel '4' … '10', dazu '6h' '7h' '8h' = mit Hindernissen ----------
-const BOARDS=['4','5','6','7','8','9','10','6h','7h','8h'],BOARDS_FREE=['5','6','7','8'];
-const bN=k=>parseInt(k,10)||6, bH=k=>/h$/.test(String(k));
-const bLabel=(k,long)=>{const n=bN(k);return n+'×'+n+(bH(k)?(long?' '+I18N.tr('mit Hindernissen'):' 🪨'):'')};
+// Formen (7×7-Rahmen, Felder außerhalb der Form sind VOID): freigeschaltet über Etappen 100/150/200/250
+const SHAPES={
+  herz:{name:'Herz',icon:'❤️',rows:['.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],walls:[1,3]},
+  dreieck:{name:'Dreieck',icon:'🔺',rows:Array.from({length:7},(_,r)=>{const w=r+1,s=Math.floor((7-w)/2);return Array.from({length:7},(_,c)=>c>=s&&c<s+w?'X':'.').join('')}),walls:[0,1]},
+  kreis:{name:'Kreis',icon:'⭕',rows:['..XXX..','.XXXXX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..'],walls:[0,1]},
+  apfel:{name:'Apfel',icon:'🍎',rows:['...X...','.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..'],walls:[2,3]}};
+for(const k in SHAPES)SHAPES[k].mask=Array.from({length:49},(_,i)=>SHAPES[k].rows[Math.floor(i/7)][i%7]==='X');
+const BOARDS=['4','5','6','7','8','9','10','6h','7h','8h','herz','dreieck','kreis','apfel'],BOARDS_FREE=['5','6','7','8'];
+const bN=k=>SHAPES[k]?7:(parseInt(k,10)||6), bH=k=>/h$/.test(String(k));
+const bLabel=(k,long)=>{if(SHAPES[k])return I18N.tr(SHAPES[k].name)+' 7×7';const n=bN(k);return n+'×'+n+(bH(k)?(long?' '+I18N.tr('mit Hindernissen'):' 🪨'):'')};
 let BK='6';   // aktuelles Endlos-Feld
 const boardOpen=k=>{if(BOARDS_FREE.includes(String(k)))return true;try{return Unlocks.has('board',String(k))}catch(e){return false}};   // Unlocks wird später geladen
 function curBoard(){const k=String(settings.size||'6');return BOARDS.includes(k)&&boardOpen(k)?k:'6'}

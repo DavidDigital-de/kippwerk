@@ -79,7 +79,11 @@ const REWARDS=[
   // Spielfelder (Endlos) – prog: [aktuell, Ziel] für den Fortschrittsbalken
   {t:'board',id:'4',how:'Endlos 5×5 bis Level 15',test:()=>MaxLv.get('5')>=15,prog:()=>[MaxLv.get('5'),15]},
   {t:'board',id:'6h',how:'Endlos 6×6 bis Level 30',test:()=>MaxLv.get('6')>=30,prog:()=>[MaxLv.get('6'),30]},
-  {t:'board',id:'7h',how:'Endlos 7×7 bis Level 30',test:()=>MaxLv.get('7')>=30,prog:()=>[MaxLv.get('7'),30]},
+  {t:'board',id:'herz',how:'Etappe 100 geschafft',test:()=>(LP[100]||0)>0,prog:()=>[(LP[100]||0)>0?1:0,1]},
+  {t:'board',id:'dreieck',how:'Etappe 150 geschafft',test:()=>(LP[150]||0)>0,prog:()=>[(LP[150]||0)>0?1:0,1]},
+  {t:'board',id:'kreis',how:'Etappe 200 geschafft',test:()=>(LP[200]||0)>0,prog:()=>[(LP[200]||0)>0?1:0,1]},
+  {t:'board',id:'apfel',how:'Etappe 250 geschafft',test:()=>(LP[250]||0)>0,prog:()=>[(LP[250]||0)>0?1:0,1]},
+   {t:'board',id:'7h',how:'Endlos 7×7 bis Level 30',test:()=>MaxLv.get('7')>=30,prog:()=>[MaxLv.get('7'),30]},
   {t:'board',id:'8h',how:'Endlos 8×8 bis Level 30',test:()=>MaxLv.get('8')>=30,prog:()=>[MaxLv.get('8'),30]},
   {t:'board',id:'9',how:'Welt 7 geschafft oder Endlos 8×8 bis Level 40',test:()=>worldDone(7)||MaxLv.get('8')>=40,prog:()=>[worldDone(7)?40:MaxLv.get('8'),40]},
   {t:'board',id:'10',how:'Welt 10 geschafft oder Endlos 9×9 bis Level 40',test:()=>worldDone(10)||MaxLv.get('9')>=40,prog:()=>[worldDone(10)?40:MaxLv.get('9'),40]}];
