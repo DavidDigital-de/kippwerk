@@ -1,19 +1,19 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
-## v2.6.3 (Build 107) – Welten mit Sternen
+## v2.6.3 (Build 107) – Feldformen und Welten mit Sternen
 
 <de-DE>
-• Neue Welten erst mit 18 Sternen in der Vorgängerwelt
+• Neue Feldformen im Endlos-Modus: Herz, Dreieck, Kreis, Apfel – freischaltbar mit Etappen
+• Endlos-Hindernisbretter mit zufälliger Wandanzahl
+• Neue Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt
 • Gesperrte Welten sind im Etappen-Plan verborgen
 </de-DE>
-
-## v2.6.2 (Build 106) – Feldformen
-
-<de-DE>
-• Neue Feldformen im Endlos-Modus: Herz, Dreieck, Kreis, Apfel
-• Formen werden mit Etappen freigeschaltet
-• Endlos-Hindernisbretter mit zufälliger Wandanzahl
-</de-DE>
+<en-US>
+• New shape boards in Endless: heart, triangle, circle, apple – unlocked with stages
+• Endless obstacle boards with random wall counts
+• New worlds open after 18 stars in the previous world
+• Locked worlds are hidden on the stage map
+</en-US>
 
 ## v2.6.1 (Build 105) – Wochen-Bonus und Wände
 
