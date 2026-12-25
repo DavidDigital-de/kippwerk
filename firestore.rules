@@ -1,5 +1,5 @@
 rules_version = '2';
-// KIPPWERK – Firestore-Regeln für „Freunde“ (v2.6.5)
+// KIPPWERK – Firestore-Regeln für „Freunde“ (v2.6.6)
 // In der Firebase-Konsole einfügen: Firestore Database → Regeln → alles ersetzen → Veröffentlichen.
 service cloud.firestore {
   match /databases/{db}/documents {

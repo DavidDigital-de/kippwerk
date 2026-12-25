@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.6.6','Nebel über den gesperrten Welten: nur dort, mit weichen Wolken und sichtbaren Wegen'],
  ['2.6.5','Gesperrte Welten liegen unter einem durchgehenden, hellen Nebel'],
  ['2.6.4','Feldauswahl bei Endlos mit Kacheln · gesperrte Welten im hellen Nebel'],
  ['2.6.3','Welten öffnen sich erst mit 18 Sternen in der Vorgängerwelt · gesperrte Welten sind im Etappen-Plan im Nebel verborgen'],

@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.6.6 (Build 110) – Nebel nur über gesperrten Welten
+- Der Nebel auf der Etappen-Karte liegt nur noch über den gesperrten Welten und endet an der Grenze zur letzten offenen Welt.
+- Weiche, hell blau-violette Wolkenflecken; die Wege bleiben stellenweise sichtbar.
+
 ## v2.6.5 (Build 109) – Nebel auf der Etappen-Karte
 - Gesperrte Welten liegen unter einem durchgehenden, durchscheinenden Nebel. Die Wege darunter bleiben sichtbar, dunkle Streifen zwischen den Welten sind weg.
 

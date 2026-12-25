@@ -111,4 +111,14 @@
 #levelsOv .wsw b{color:var(--wc,var(--text));transition:color .4s}
 .colltabs button{position:relative}.colltabs .tdot{position:absolute;top:-5px;right:-3px;min-width:17px;height:17px;padding:0 4px;box-sizing:border-box;border-radius:9px;background:#ff5d73;color:#fff;font:700 10.5px/17px "Space Grotesk",sans-serif;text-align:center;box-shadow:0 0 0 2px var(--bg,#0f1424);pointer-events:none}
 
-.lvmap .mfog{position:absolute;left:0;right:0;background:linear-gradient(180deg,rgba(236,240,250,0) 0,rgba(236,240,250,.6) 48px,rgba(236,240,250,.6) 100%);backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px);pointer-events:none;z-index:1}
+.lvmap .mfog{position:absolute;left:0;right:0;pointer-events:none;z-index:1;
+background:
+radial-gradient(ellipse 30% 20% at 18% 22%,rgba(226,229,255,.92),rgba(226,229,255,0)),
+radial-gradient(ellipse 34% 18% at 72% 16%,rgba(226,229,255,.9),rgba(226,229,255,0)),
+radial-gradient(ellipse 28% 22% at 44% 48%,rgba(226,229,255,.88),rgba(226,229,255,0)),
+radial-gradient(ellipse 32% 20% at 86% 62%,rgba(226,229,255,.9),rgba(226,229,255,0)),
+radial-gradient(ellipse 30% 22% at 16% 80%,rgba(226,229,255,.9),rgba(226,229,255,0)),
+radial-gradient(ellipse 36% 18% at 60% 92%,rgba(226,229,255,.92),rgba(226,229,255,0)),
+linear-gradient(rgba(226,229,255,.45),rgba(226,229,255,.45));
+-webkit-mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 90px,#000 calc(100% - 60px),transparent 100%);
+backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
