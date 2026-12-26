@@ -38,7 +38,21 @@ def job(n):
 T=int(sys.argv[1]) if len(sys.argv)>1 else 60
 if __name__=='__main__':
     ns=list(range(101,251)) if len(sys.argv)<3 else list(range(int(sys.argv[2]),int(sys.argv[3])+1))
-    with Pool(2) as p: res=p.map(job,ns)
+    pname=(sys.argv[4] if len(sys.argv)>4 else 'levels_ext.json')+'.partial.jsonl'
+    import os
+    res=[]                                 # bereits fertige Etappen aus der Teildatei übernehmen (Fortsetzen nach Abbruch)
+    if os.path.exists(pname):
+        for line in open(pname,encoding='utf-8'):
+            if line.strip():
+                d=json.loads(line); res.append((d['n'],d['L'],d['tgt']))
+    done={r[0] for r in res}
+    ns=[n for n in ns if n not in done]
+    print('fertig:',len(done),'offen:',len(ns),flush=True)
+    jl=open(pname,'a',encoding='utf-8')
+    with Pool(2) as p:
+        for r in p.imap(job,ns):          # nach jeder Etappe speichern, damit ein Abbruch nichts verliert
+            res.append(r); n,L,tgt=r
+            jl.write(json.dumps({'n':n,'L':L,'tgt':tgt},separators=(',',':'))+'\n'); jl.flush()
     out=[]
     for n,L,tgt in sorted(res,key=lambda x:x[0]):
         out.append(L); print(n,f"Ziel {tgt*100:3.0f}%",L['moves'],L['stars'],L['colors'],L['spawn'],'W' if 'walls' in L else '-',L['goals'],flush=True)

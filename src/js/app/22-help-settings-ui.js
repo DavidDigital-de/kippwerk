@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.7.0','Etappen bis 1000 erweitert (ab 251 schwerer, jede vierte leichter) · auf der Etappen-Karte ist nur die nächste gesperrte Welt sichtbar'],
  ['2.6.6','Nebel über den gesperrten Welten: nur dort, mit weichen Wolken und sichtbaren Wegen'],
  ['2.6.5','Gesperrte Welten liegen unter einem durchgehenden, hellen Nebel'],
  ['2.6.4','Feldauswahl bei Endlos mit Kacheln · gesperrte Welten im hellen Nebel'],

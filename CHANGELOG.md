@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.7.0 (Build 111) – Etappen bis 1000
+- Die Etappen gehen jetzt bis 1000. Ab Etappe 251 werden sie schwerer, jede vierte Etappe ist leichter.
+- Auf der Etappen-Karte ist immer nur die nächste gesperrte Welt sichtbar, alle weiteren bleiben verborgen.
+
 ## v2.6.6 (Build 110) – Nebel nur über gesperrten Welten
 - Der Nebel auf der Etappen-Karte liegt nur noch über den gesperrten Welten und endet an der Grenze zur letzten offenen Welt.
 - Weiche, hell blau-violette Wolkenflecken; die Wege bleiben stellenweise sichtbar.

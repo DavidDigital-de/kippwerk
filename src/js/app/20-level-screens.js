@@ -61,7 +61,9 @@ function mapMotif(w,x,y,s,f){            // kleines Weltmotiv (Busch, Fels, Farb
     case 8:return `<g transform="${t}" style="fill:${f}"><path d="M0 -11 L3 -3 L11 -3 L5 2 L7 10 L0 5 L-7 10 L-5 2 L-11 -3 L-3 -3 Z"/></g>`;
     default:return `<g transform="${t}" style="fill:${f}"><rect x="-6" y="-6" width="12" height="12" rx="2" transform="rotate(45)"/><rect x="10" y="4" width="6" height="6" rx="1" transform="rotate(45 13 7)"/></g>`}}
 function renderMap(){
-  const un=unlocked(),nw=NWORLDS(),N=LEVELS.length,{STEP,GAP,BOT,TOP}=MAP;
+  const un=unlocked(),{STEP,GAP,BOT,TOP}=MAP;
+  // Nur die Welten bis zur ersten gesperrten Welt zeigen; alle weiteren bleiben verborgen
+  const nwAll=NWORLDS(),fwV=Math.floor((un-1)/10),trunc=fwV+1<nwAll,nw=trunc?fwV+2:nwAll,N=trunc?Math.min(LEVELS.length,nw*10):LEVELS.length;
   const H=MAP.H=BOT+(N-1)*STEP+(nw-1)*GAP+TOP;
   const X=i=>50+Math.sin(i*1.05+0.4)*30,Y=i=>H-BOT-i*STEP-Math.floor(i/10)*GAP;   // x in %, y in px (i=0 = 1-1 unten)
   const W=Math.max(280,Math.min(390,$('lvScroll').clientWidth||360)),px=x=>x*W/100;
@@ -89,7 +91,6 @@ function renderMap(){
   let nodes='';
   const fw=Math.floor((un-1)/10);   // erste noch nicht offene Welt (Index)
   for(let i=0;i<N;i++){const n=i+1,s=LP[n]||0,lock=n>un,boss=n%10===0,cur=n===un&&!LP[n],w=Math.floor(i/10);
-    if(w>fw)continue;   // gesperrte Welten: unsichtbar (Nebel)
     const st=lock?'':`<small>${'★'.repeat(s)}<span class="off">${'★'.repeat(3-s)}</span></small>`;
     nodes+=`<button class="lvbtn mnode${lock?' locked':''}${boss?' boss':''}${cur?' cur':''}${s?' done':''}${s===3?' s3':''}" data-n="${n}" ${lock?'disabled':''} style="left:${X(i)}%;top:${Y(i)}px;--wc:${wTone(w)}" aria-label="Level ${stg(n)}">${lock?'🔒':(boss?'<i class="crown">👑</i>':'')+((n-1)%10+1)}${st}</button>`;
     if(cur)nodes+=`<span class="mkippi" style="left:${X(i)}%;top:${Y(i)}px">${kippiSvg(Unlocks.has('kippi',settings.kippi)?settings.kippi:'none')}</span>`}
@@ -99,7 +100,7 @@ function renderMap(){
   for(let w=0;w<nw;w++){const first=w*10+1,open=first<=un;
     const y=w===0?Y(0)+95:(Y(w*10-1)+Y(w*10))/2,x=w===0?X(0):Math.max(32,Math.min(68,(X(w*10-1)+X(w*10))/2));
     signs+=`<div class="mgate${open?' open':''}" style="top:${y}px;left:${x}%;--wc:${wTone(w)}"><b>${open?'':'🔒 '}${I18N.tr('Welt '+(w+1))} · ${I18N.tr(WORLDS[w]||'')}</b><small>${open?'⭐ '+wStars(w)+' / 30':(I18N.lang==='en'?'Collect at least '+WORLD_STARS+' ⭐ in world '+w:'Mindestens '+WORLD_STARS+' ⭐ in Welt '+w+' sammeln')}</small></div>`}
-  signs+=`<div class="mgate soon" style="top:${Y(N-1)-120}px;left:50%"><b>🔜 ${I18N.tr('Bald verfügbar')}</b><small>${I18N.tr('Neue Welten folgen per Update')}</small></div>`;
+  if(nw===nwAll)signs+=`<div class="mgate soon" style="top:${Y(N-1)-120}px;left:50%"><b>🔜 ${I18N.tr('Bald verfügbar')}</b><small>${I18N.tr('Neue Welten folgen per Update')}</small></div>`;
   let fogs='';const wl=fw+1;if(wl<nw){const fb=(Y(wl*10-1)+Y(wl*10))/2;fogs=`<div class="mfog" style="top:0;height:${Math.max(0,fb)}px"></div>`}
   const g=$('lvGrid');g.className='lvmap';g.style.height=H+'px';
   g.innerHTML=`${bg}<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="pbase"/><path d="${d}" class="pdots"/>${done}</svg>${fogs}${signs}${nodes}`;
