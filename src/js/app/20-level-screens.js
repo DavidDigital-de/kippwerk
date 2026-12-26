@@ -92,7 +92,7 @@ function renderMap(){
   const fw=Math.floor((un-1)/10);   // erste noch nicht offene Welt (Index)
   for(let i=0;i<N;i++){const n=i+1,s=LP[n]||0,lock=n>un,boss=n%10===0,cur=n===un&&!LP[n],w=Math.floor(i/10);
     const st=lock?'':`<small>${'★'.repeat(s)}<span class="off">${'★'.repeat(3-s)}</span></small>`;
-    nodes+=`<button class="lvbtn mnode${lock?' locked':''}${boss?' boss':''}${cur?' cur':''}${s?' done':''}${s===3?' s3':''}" data-n="${n}" ${lock?'disabled':''} style="left:${X(i)}%;top:${Y(i)}px;--wc:${wTone(w)}" aria-label="Level ${stg(n)}">${lock?'🔒':(boss?'<i class="crown">👑</i>':'')+((n-1)%10+1)}${st}</button>`;
+    nodes+=`<button class="lvbtn mnode${lock?' locked':''}${boss?' boss':''}${cur?' cur':''}${s?' done':''}${s===3?' s3':''}" data-n="${n}" ${lock?'disabled':''} style="left:${X(i)}%;top:${Y(i)}px;--wc:${wTone(w)}" aria-label="Level ${stg(n)}">${lock?'🔒':(boss?'<i class="crown">👑</i>':'')+n}${st}</button>`;
     if(cur)nodes+=`<span class="mkippi" style="left:${X(i)}%;top:${Y(i)}px">${kippiSvg(Unlocks.has('kippi',settings.kippi)?settings.kippi:'none')}</span>`}
   // Weltschilder: unten Welt 1, zwischen den Welten der Eingang zur nächsten, oben „Bald verfügbar“
   const wStars=w=>{let a=0;for(let n=w*10+1;n<=Math.min(N,w*10+10);n++)a+=LP[n]||0;return a};

@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.7.1 (Build 112) – Etappen-Nummern
+- Die Etappen-Nummern laufen fortlaufend von 1 bis 1000, statt in jeder Welt bei 1 neu zu beginnen.
+
 ## v2.7.0 (Build 111) – Etappen bis 1000
 - Die Etappen gehen jetzt bis 1000. Ab Etappe 251 werden sie schwerer, jede vierte Etappe ist leichter.
 - Auf der Etappen-Karte ist immer nur die nächste gesperrte Welt sichtbar, alle weiteren bleiben verborgen.
