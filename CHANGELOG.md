@@ -1,5 +1,14 @@
 # Changelog
 
+## v2.8.0 (Build 113) – Etappenkarte und Tab-Leiste
+- Die App startet auf der Etappenkarte. Unten: Tagesspiel, Endlos, Freunde, Sammlung und Menü.
+- Auf der Karte: Welt-Banner über die volle Breite, Pin auf der aktuellen Etappe, Rangliste und Einstellungen oben.
+- Freunde erscheinen auf der Karte, nur bestätigte Freunde, an ihrer aktuellen Etappe.
+- Neue Formen: Herz, Dreieck, Kreis und Apfel (7×7) auf den Etappen 100 bis 900; Haus, Raute, Kreis, Pilz und Sanduhr (10×10) mit Endlos und Etappen.
+- Belohnungsleiste mit Meilensteinen (300 bis 3000 Sterne) und sieben neue Designs, die mit den Sternen freigeschaltet werden.
+- Der Zähler „heute gespielt“ zeigt die Gesamtzahl der Spieler des Tages.
+- Bestenlisten für die neuen Formen.
+
 ## v2.7.1 (Build 112) – Etappen-Nummern
 - Die Etappen-Nummern laufen fortlaufend von 1 bis 1000, statt in jeder Welt bei 1 neu zu beginnen.
 

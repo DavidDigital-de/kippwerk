@@ -89,3 +89,54 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .dpc-dots i{width:7px;height:7px;border-radius:50%;background:var(--dc);opacity:.4;transition:background .2s,opacity .2s,transform .2s}
 .dpc-dots i.on{background:var(--c1);opacity:1;transform:scale(1.25)}
 @media (prefers-reduced-motion:reduce){.dpc-plate{transition:none}.dpc-plate.in{animation:none}}
+
+/* v2.8.0 – Etappen im Vordergrund, Belohnungsleiste */
+.rbar{width:min(100%,330px);margin-top:clamp(12px,2.2vh,22px);font-size:13px;color:var(--ink,#fff)}
+.rb-head{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:6px;opacity:.9}
+.rb-track{position:relative;height:14px;border-radius:99px;background:color-mix(in srgb,var(--panel) 70%,transparent);border:1px solid var(--line);margin-bottom:18px}
+.rb-track>i{position:absolute;left:0;top:0;bottom:0;border-radius:99px;background:linear-gradient(90deg,#ffd25a,#ff9f1a);transition:width .6s ease}
+.rb-m{position:absolute;top:16px;transform:translateX(-50%);font-size:11px;opacity:.6}
+.rb-m.on{opacity:1;font-weight:700;color:#ffd25a}
+
+/* Untere Tab-Leiste im Hauptmenü (Candy-Stil, KIPPWERK-Farben) */
+#levelsOv #closeLevels{display:none}   /* Die Tab-Leiste ersetzt den Zurück-Knopf (Esc/Zurück-Taste funktionieren weiter) */
+.tabbar{position:absolute;left:0;right:0;bottom:0;z-index:5;display:flex;background:var(--panel);border-top:2px solid var(--line);padding:6px 4px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 16px #0005}
+.tabbar button{flex:1;background:none;border:0;color:var(--text);font:700 11px/1.1 inherit;display:flex;flex-direction:column;align-items:center;gap:3px;padding:4px 0;cursor:pointer}
+.tabbar button i{font-style:normal;font-size:20px;width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:color-mix(in srgb,var(--line) 70%,transparent);box-shadow:inset 0 -3px 0 #0004}
+.tabbar button:active i{transform:translateY(1px)}
+
+/* Kopfzeile der Etappenkarte */
+#levelsOv .mapbar{position:relative;z-index:3;padding:10px 6px 18px;background:linear-gradient(var(--bg,#0b0f1e) 60%,transparent);display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,360px)}
+#levelsOv .mapbar h2{margin:0}
+/* Lebendige Etappenkarte: schwebender aktueller Knoten, glänzende Banner, sanfte Pulse */
+@keyframes kwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@keyframes kwPulse{0%,100%{box-shadow:0 0 0 0 color-mix(in srgb,var(--wc,#ffd25a) 55%,transparent)}70%{box-shadow:0 0 0 14px transparent}}
+@keyframes kwShine{from{background-position:0% 0}to{background-position:200% 0}}
+@keyframes kwFloat{0%,100%{transform:translate(0,0)}50%{transform:translate(6px,-8px)}}
+#levelsOv .lvmap .mnode.cur{animation:kwBob 2.4s ease-in-out infinite}
+#levelsOv .lvmap .mnode.cur::before{content:'';position:absolute;inset:-6px;border-radius:50%;animation:kwPulse 2s ease-out infinite}
+#levelsOv .lvmap .mnode:not(.locked):not(.cur){transition:transform .15s}
+#levelsOv .lvmap .mnode:not(.locked):active{transform:scale(.94)}
+#levelsOv .lvmap .mgate.mban{background-size:200% 100%;animation:kwShine 9s linear infinite}
+#levelsOv .lvmap .mfog{animation:kwFloat 14s ease-in-out infinite}
+#levelsOv .lvmap .mnode.done{filter:saturate(1.15)}
+@media (prefers-reduced-motion:reduce){#levelsOv .lvmap *{animation:none!important}}
+
+/* Freunde auf der Etappenkarte (Candy-Stil: Figur mit Initiale) */
+#levelsOv .lvmap .mfriend{position:absolute;z-index:4;width:30px;height:30px;margin:calc(-45px - var(--k,0) * 10px) 0 0 calc(-15px + var(--k,0) * 18px);border-radius:50%;display:grid;place-items:center;
+  background:linear-gradient(#fff,#ffe0ef);color:#3a1f4a;font:800 13px/1 system-ui;border:3px solid #ff6fb1;box-shadow:0 4px 0 #0005;
+  animation:kwBob 2.6s ease-in-out infinite}
+
+/* Bunte Etappenkarte (Candy-Stil): kräftigere Farben, Pastell-Verlauf im Hintergrund */
+#levelsOv{background:radial-gradient(120% 50% at 50% 0%,#ff9ad5 0%,transparent 62%),radial-gradient(90% 45% at 0% 100%,#5fd8ff 0%,transparent 60%),radial-gradient(90% 45% at 100% 70%,#ffd25a55 0%,transparent 60%),#1b1640 !important}
+#levelsOv .lvmap{filter:saturate(1.35) brightness(1.06)}
+#levelsOv .lvmap .mnode{box-shadow:0 6px 0 #0006,inset 0 -6px 0 #0002}
+#levelsOv .lvmap .mgate.mban{text-shadow:0 2px 0 #0006}
+#levelsOv .mbg{filter:saturate(1.7) brightness(1.7)}
+#levelsOv .mfog{opacity:.5}
+
+/* Pin auf der aktuellen Etappe (Candy-Stil) */
+#levelsOv .lvmap .mpin{position:absolute;z-index:5;width:40px;height:40px;margin:-98px 0 0 -20px;pointer-events:none;
+  background:linear-gradient(#ff7ab8,#e0307f);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 0 #0005,inset 0 2px 0 #fff6;
+  animation:kwBob 2s ease-in-out infinite;border:3px solid #fff}
+#levelsOv .lvmap .mpin b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(45deg);color:#fff;font:900 15px/1 system-ui;text-shadow:0 1px 0 #0006}

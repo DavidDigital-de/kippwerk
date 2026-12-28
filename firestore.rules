@@ -1,10 +1,24 @@
 rules_version = '2';
-// KIPPWERK – Firestore-Regeln für „Freunde“ (v2.7.1)
+// KIPPWERK – Firestore-Regeln für „Freunde“ und Tageszähler (v2.8.0)
 // In der Firebase-Konsole einfügen: Firestore Database → Regeln → alles ersetzen → Veröffentlichen.
 service cloud.firestore {
   match /databases/{db}/documents {
     function signedIn() { return request.auth != null; }
     function isMe(uid) { return signedIn() && request.auth.uid == uid; }
+
+    // Tageszähler „heute gespielt“: stats/{Tag}.n = Gesamtzahl; je Spieler genau ein Marker unter players/{uid}
+    match /stats/{day} {
+      allow get: if signedIn();
+      allow create, update: if signedIn() && request.resource.data.keys().hasOnly(['n'])
+                            && request.resource.data.n is int && request.resource.data.n >= 0;
+      allow delete: if false;
+
+      match /players/{uid} {
+        allow get: if isMe(uid);
+        allow create: if isMe(uid) && request.resource.data.keys().size() == 0;
+        allow update, delete: if false;
+      }
+    }
 
     // Freundescode → Spieler-ID (6 Zeichen). Lesen nur einzeln (kein Auflisten).
     match /codes/{code} {

@@ -25,6 +25,9 @@ def target2(n):
     return max(floor,min(0.99,base))
 gen.target=target2
 def make(n):
+    import shapes
+    if n in shapes.PLAN:                     # Form-Etappe (10×10)
+        return gen.gen_shape(n,random.Random(n*31337),shapes.PLAN[n])
     L=gen.gen(100,random.Random(n*31337))   # Obergrenze der Schwierigkeit wie bei Etappe 100
     L['goals']=[g for g in L['goals']]
     if n%2==0:                               # Wand-Etappe

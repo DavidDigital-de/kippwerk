@@ -47,11 +47,18 @@ const SHAPES={
   herz:{name:'Herz',icon:'❤️',rows:['.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..','...X...'],walls:[1,3]},
   dreieck:{name:'Dreieck',icon:'🔺',rows:Array.from({length:7},(_,r)=>{const w=r+1,s=Math.floor((7-w)/2);return Array.from({length:7},(_,c)=>c>=s&&c<s+w?'X':'.').join('')}),walls:[0,1]},
   kreis:{name:'Kreis',icon:'⭕',rows:['..XXX..','.XXXXX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..'],walls:[0,1]},
-  apfel:{name:'Apfel',icon:'🍎',rows:['...X...','.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..'],walls:[2,3]}};
-for(const k in SHAPES)SHAPES[k].mask=Array.from({length:49},(_,i)=>SHAPES[k].rows[Math.floor(i/7)][i%7]==='X');
-const BOARDS=['4','5','6','7','8','9','10','6h','7h','8h','herz','dreieck','kreis','apfel'],BOARDS_FREE=['5','6','7','8'];
-const bN=k=>SHAPES[k]?7:(parseInt(k,10)||6), bH=k=>/h$/.test(String(k));
-const bLabel=(k,long)=>{if(SHAPES[k])return I18N.tr(SHAPES[k].name)+' 7×7';const n=bN(k);return n+'×'+n+(bH(k)?(long?' '+I18N.tr('mit Hindernissen'):' 🪨'):'')};
+  apfel:{name:'Apfel',icon:'🍎',rows:['...X...','.XX.XX.','XXXXXXX','XXXXXXX','XXXXXXX','.XXXXX.','..XXX..'],walls:[2,3]},
+  // 10×10-Formen (Endlos)
+  haus:{name:'Haus',icon:'🏠',rows:['....XX....','...XXXX...','..XXXXXX..','.XXXXXXXX.','XXXXXXXXXX','XXXXXXXXXX','XXXX..XXXX','XXXX..XXXX','XXXX..XXXX','XXXX..XXXX'],walls:[4,6]},
+  raute:{name:'Raute',icon:'🔷',rows:['....XX....','...XXXX...','..XXXXXX..','.XXXXXXXX.','XXXXXXXXXX','XXXXXXXXXX','.XXXXXXXX.','..XXXXXX..','...XXXX...','....XX....'],walls:[4,6]},
+  kreis10:{name:'Kreis',icon:'⭕',rows:['...XXXX...','..XXXXXX..','.XXXXXXXX.','.XXXXXXXX.','XXXXXXXXXX','XXXXXXXXXX','.XXXXXXXX.','.XXXXXXXX.','..XXXXXX..','...XXXX...'],walls:[4,6]},
+  pilz:{name:'Pilz',icon:'🍄',rows:['..XXXXXX..','.XXXXXXXX.','XXXXXXXXXX','XXXXXXXXXX','XXXXXXXXXX','....XX....','...XXXX...','...XXXX...','...XXXX...','..XXXXXX..'],walls:[4,6]},
+  sanduhr:{name:'Sanduhr',icon:'⏳',rows:['XXXXXXXXXX','.XXXXXXXX.','..XXXXXX..','...XXXX...','....XX....','....XX....','...XXXX...','..XXXXXX..','.XXXXXXXX.','XXXXXXXXXX'],walls:[4,6]}};
+// Maske aus den Zeilen ableiten (7×7 oder 10×10)
+for(const k in SHAPES){const n=SHAPES[k].rows.length;SHAPES[k].n=n;SHAPES[k].mask=Array.from({length:n*n},(_,i)=>SHAPES[k].rows[Math.floor(i/n)][i%n]==='X')}
+const BOARDS=['4','5','6','7','8','9','10','6h','7h','8h','herz','dreieck','kreis','apfel','haus','raute','kreis10','pilz','sanduhr'],BOARDS_FREE=['5','6','7','8'];
+const bN=k=>SHAPES[k]?SHAPES[k].n:(parseInt(k,10)||6), bH=k=>/h$/.test(String(k));
+const bLabel=(k,long)=>{if(SHAPES[k])return I18N.tr(SHAPES[k].name)+' '+SHAPES[k].n+'×'+SHAPES[k].n;const n=bN(k);return n+'×'+n+(bH(k)?(long?' '+I18N.tr('mit Hindernissen'):' 🪨'):'')};
 let BK='6';   // aktuelles Endlos-Feld
 const boardOpen=k=>{if(BOARDS_FREE.includes(String(k)))return true;try{return Unlocks.has('board',String(k))}catch(e){return false}};   // Unlocks wird später geladen
 function curBoard(){const k=String(settings.size||'6');return BOARDS.includes(k)&&boardOpen(k)?k:'6'}

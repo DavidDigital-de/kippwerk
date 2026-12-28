@@ -6,11 +6,11 @@ const MILESTONES=[
   {d:30,badge:'🌋',name:'Ein Monat',theme:'lava'},
   {d:50,badge:'👑',name:'Fünfzig Tage',theme:'gold'},
   {d:100,badge:'🌌',name:'Hundert Tage',theme:'kosmos'}];
-const THEME_NAMES={std:'Standard',ratsel:'Rätselnacht',werkstatt:'Werkstatt',pastell:'Pastell',retro:'Retro 8-Bit',neon:'Neon',ozean:'Ozean',papier:'Papier',wald:'Wald',lava:'Lava',bonbon:'Bonbon',
+const THEME_NAMES={mond:'Mondlicht',sand:'Wüstensand',eis:'Eiskristall',dschungel:'Dschungel',mitternacht:'Mitternacht',rubin:'Rubin',sonnengold:'Sonnengold',std:'Standard',ratsel:'Rätselnacht',werkstatt:'Werkstatt',pastell:'Pastell',retro:'Retro 8-Bit',neon:'Neon',ozean:'Ozean',papier:'Papier',wald:'Wald',lava:'Lava',bonbon:'Bonbon',
   gold:'Gold',kristall:'Kristall',kosmos:'Kosmos',prisma:'Prisma',winter:'Winter',feuerwerk:'Feuerwerk',fruehling:'Frühling'};
 // Belohnung eines Serien-Meilensteins als Text („Design „Neon““ / „Kippi: Kopfhörer“)
 const msReward=m=>m.theme?`Design „${THEME_NAMES[m.theme]}“`:`Kippi: ${KIPPI_NAMES[m.kippi]}`;
-const THEME_SW={std:['#ff5d73','#ffc145','#3ddc97','#4cc9f0','#b57bff'],neon:['#ff2e63','#ffe600','#00ff9d','#00d4ff','#c84bff'],pastell:['#ff8fa3','#ffd6a5','#a8e6cf','#9bd0f5','#cdb4ff'],
+const THEME_SW={mond:['#ff7fa8','#ffe27a','#7ef0d6','#8ec5ff','#c3b1ff'],sand:['#e8572a','#f7c04a','#7bbf5a','#4aa6c9','#b47fd6'],eis:['#ff5f7a','#ffd36a','#5be3c2','#5bb8ff','#a8a8ff'],dschungel:['#ff6f61','#ffd166','#6fe07a','#3fc1c9','#c792ea'],mitternacht:['#ff4d8d','#ffd166','#4ee3b4','#6ea8ff','#b388ff'],rubin:['#ff3b5c','#ffc857','#5fd49a','#4fb3ff','#c08bff'],sonnengold:['#ff6b4a','#ffd23f','#55d68a','#44b8f5','#c58cff'],std:['#ff5d73','#ffc145','#3ddc97','#4cc9f0','#b57bff'],neon:['#ff2e63','#ffe600','#00ff9d','#00d4ff','#c84bff'],pastell:['#ff8fa3','#ffd6a5','#a8e6cf','#9bd0f5','#cdb4ff'],
   ozean:['#ef476f','#ffd166','#06d6a0','#2bb3e0','#8c9eff'],lava:['#ff4d2e','#ffb703','#a7f432','#5ad1f5','#ff5fa2'],gold:['#ff5d73','#ffc145','#3ddc97','#4cc9f0','#b57bff'],kosmos:['#ff5d8f','#ffd23f','#3ee8b5','#5ec8ff','#b98cff'],
   werkstatt:['#d64541','#e9a23b','#5aa457','#3f8fc4','#8f68c0'],retro:['#e40058','#f8b800','#00b800','#0078f8','#9878f8'],papier:['#e76f6f','#f2b35b','#7bbf7b','#6aa7d8','#a98bd6'],
   wald:['#e5533d','#e9c46a','#7cc46a','#58b4ae','#b083d6'],bonbon:['#ff4f81','#ffcf3f','#4ee08f','#43c6f5','#b77bff'],kristall:['#e0115f','#ffc04d','#22c97a','#2f7dff','#a066e0'],

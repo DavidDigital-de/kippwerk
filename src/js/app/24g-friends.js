@@ -294,5 +294,21 @@ const Friends=(()=>{
   $('closeFriends').onclick=closeFr;
   if(S.duel){const d=S.duel;S.duel=null;save();if(d.started&&!d.done&&d.role==='reply'&&on())setTimeout(()=>{R.duel=d;abandon()},3000)}   // App während Duell-Runde beendet
   if(on())setTimeout(()=>sync(),2500);
-  return{dailyRank(){const L=R.friends||S.frc,t=todayKey(),me=myDay();if(!(me>0))return 0;return 1+L.filter(f=>{const p=R.prof[f.uid];return p&&p.dd===t&&(+p.day||0)>me}).length},open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
+  // Tageszähler „heute gespielt“ (Gesamtzahl): je Spieler und Tag genau einmal.
+  // Marker-Dokument stats/{Tag}/players/{uid} und Zähler stats/{Tag}.n werden in einem Commit geschrieben;
+  // existiert der Marker schon, schlägt der Commit fehl (400) und es wird nicht doppelt gezählt.
+  async function countPlay(){const d=myDay();if(!(d>0))return;const day=todayKey(),flag='kippwerk_cnt_'+day;
+    try{if(localStorage.getItem(flag))return}catch(e){}
+    await token();const uid=S.fb.uid;if(!uid)return;
+    const base='projects/'+FB.pid+'/databases/(default)/documents/stats/'+day;
+    try{await req('POST',':commit',{writes:[
+      {update:{name:base+'/players/'+uid,fields:{}},currentDocument:{exists:false}},
+      {transform:{document:base,fieldTransforms:[{fieldPath:'n',increment:{integerValue:'1'}}]}}]});
+      try{localStorage.setItem(flag,'1')}catch(e){}}
+    catch(e){if(e.code===400){try{localStorage.setItem(flag,'1')}catch(x){}}}}
+  async function dayCount(){const d=await get('/stats/'+todayKey());return d?Math.max(0,+d.n||0):0}
+  // Freunde auf der Etappenkarte: nur bestätigte Freunde; Stand = Anzahl abgeschlossener Etappen (lv)
+  async function mapFriends(){try{await sync(false)}catch(e){}
+    return R.friends.map(f=>{const p=R.prof[f.uid];return p?{n:String(p.n||f.n||'?').slice(0,12),lv:+p.lv||0}:null}).filter(x=>x&&x.lv>0)}
+  return{mapFriends,countPlay,dayCount,dailyRank(){const L=R.friends||S.frc,t=todayKey(),me=myDay();if(!(me>0))return 0;return 1+L.filter(f=>{const p=R.prof[f.uid];return p&&p.dd===t&&(+p.day||0)>me}).length},open:openFr,close:closeFr,isOpen,sync,showNote,onResult,pubSoon,wipe,duelCfg,duelEnd,inDuel,revanche,wins:()=>S.wins||0,get active(){return R.active},clearActive(){R.active=null}};
 })();

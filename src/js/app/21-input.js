@@ -68,8 +68,8 @@ $('sizePick').onclick=e=>{e.stopPropagation();openBoardPick()};
 // „Heute schon gespielt“-Zähler: blättert alle 3 s durch Tagesspiel und alle Endlos-Felder und zeigt,
 // wie viele Spieler heute in der jeweiligen Google-Tagesliste stehen (nur mit Play Games). Zahlen werden erst geladen, wenn die Seite drankommt.
 const DPC={i:0,pages:[],n:{},t:null,want:null};
-function dpcPages(){return [{k:'daily',l:I18N.tr('Tagesspiel')}].concat(BOARDS.map(b=>({k:'e'+b,l:I18N.tr('Endlos')+' '+bLabel(b)}))).filter(p=>Games.hasId(p.k))}
-async function dpcCount(k){if(DPC.n[k]!=null)return DPC.n[k];try{const d=await Games.top(k,'day',1);DPC.n[k]=Math.max(0,+d.total||0)}catch(e){DPC.n[k]=null}return DPC.n[k]}
+function dpcPages(){return [{k:'daily',l:I18N.tr('Spieler heute')}]}   // Gesamtzahl des Tages (Firestore-Zähler)
+async function dpcCount(k){if(DPC.n[k]!=null)return DPC.n[k];try{DPC.n[k]=await Friends.dayCount()}catch(e){DPC.n[k]=null}return DPC.n[k]}
 async function dpcShow(i,anim){const P=DPC.pages;if(!P.length)return;DPC.i=(i+P.length)%P.length;const p=P[DPC.i];
   const n=await dpcCount(p.k);const pl=$('dpcPlate');
   const put=()=>{$('dpcLbl').textContent=p.l+':';$('dpcNum').textContent=n==null?'–':n.toLocaleString(I18N.lang==='en'?'en-US':'de-DE');
@@ -77,20 +77,17 @@ async function dpcShow(i,anim){const P=DPC.pages;if(!P.length)return;DPC.i=(i+P.
   if(anim){pl.classList.add('out');setTimeout(()=>{put();pl.classList.remove('out');pl.classList.add('in');setTimeout(()=>pl.classList.remove('in'),260)},220)}else put();
   dpcCount(P[(DPC.i+1)%P.length].k)}   // nächste Seite schon vorladen
 function dpcStop(){clearInterval(DPC.t);DPC.t=null}
-async function showDailyPlayers(tries){const el=$('dailyPlayers');if(!el)return;
-  if(Games.available&&!Games.signedIn&&(tries|0)<4){setTimeout(()=>showDailyPlayers((tries|0)+1),3000);return}   // Anmeldung läuft noch
-  if(!Games.signedIn){el.hidden=true;dpcStop();return}
-  DPC.pages=dpcPages();DPC.n={};if(!DPC.pages.length){el.hidden=true;return}
-  $('dpcDots').innerHTML=DPC.pages.map(()=>'<i></i>').join('');
-  const w=DPC.want?DPC.pages.findIndex(p=>p.k===DPC.want):-1;DPC.want=null;   // nach Feldwechsel im Menü: gleich dieses Feld zeigen
-  await dpcShow(w>0?w:0,false);el.hidden=false;dpcRun()}
+async function showDailyPlayers(){const el=$('dailyPlayers');if(!el)return;
+  DPC.pages=dpcPages();DPC.n={};
+  $('dpcDots').innerHTML='';   // eine Zahl, keine Punkte zum Blättern
+  try{await Friends.countPlay()}catch(e){}   // eigenes Tagesspiel einmal je Tag mitzählen
+  await dpcShow(0,false);el.hidden=false}
 // Sofort zum gewählten Feld springen (wenn der Zähler schon läuft) und von dort weiterblättern
 function dpcJump(k){const w=DPC.pages.findIndex(p=>p.k===k);if(w<0||$('dailyPlayers').hidden)return;dpcShow(w,true);dpcRun()}
 // Standardansicht ist das Tagesspiel; danach blättert der Zähler fortlaufend alle 3 s weiter. Antippen blättert sofort (Takt beginnt neu).
-function dpcRun(){dpcStop();
-  DPC.t=setInterval(()=>{if(document.hidden||$('startOv').classList.contains('hidden'))return;dpcShow(DPC.i+1,true)},3000)}
-$('dailyPlayers').onclick=()=>{dpcShow(DPC.i+1,true);dpcRun()};
-function showMenu(){
+function dpcRun(){dpcStop()}   // kein Blättern mehr
+
+function showMenu(){renderRewardBar();
   if(tut)endTut();
   setTimeout(musicSync,0);
   const done=loadDaily(),cur=ST?ST.cur:0;
@@ -98,7 +95,7 @@ function showMenu(){
   $('dailyNoTxt').textContent=dayLabel(dailyNo());
   $('dailyHint').textContent=done?'🔒 '+I18N.tr('Neuer Tag ab')+' '+dayStartTime():'offen bis '+dayStartTime();
   $('dailyBtn').classList.toggle('open',!done);$('dailyBtn').classList.toggle('locked',!!done);$('dailyBtn').textContent=done?'🔒':'●';
-  setTimeout(()=>showDailyPlayers(0),1500);
+  setTimeout(()=>showDailyPlayers(),1500);
   try{setTimeout(()=>KippiMood.onMenu(),600)}catch(e){}
   try{setTimeout(()=>{const r=Friends.dailyRank();if(r>0)RankWatch.note('fr','day',r)},7000)}catch(e){}
   // Level
@@ -221,3 +218,8 @@ $('overOv').addEventListener('click',e=>{const b=e.target.closest('#applyMsTheme
 $('setTheme').onclick=()=>openCollection('themes');
 $('setRemind').onchange=async e=>{if(e.target.checked){const ok=await Reminder.enable();settings.remind=ok;e.target.checked=ok;if(!ok)toast('Benachrichtigungen sind für KIPPWERK nicht erlaubt (Handy-Einstellungen).')}else settings.remind=false;
   saveSettings();Reminder.schedule()};
+
+// Untere Leiste im Hauptmenü: löst die bestehenden Menü-Schaltflächen aus
+document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='menuMain'){showMenu();return}const t=document.getElementById(b.dataset.tab);if(t)t.click()}));
+$('mapScores').onclick=()=>$('menuScores').click();
+$('mapSettings').onclick=()=>$('menuSettings').click();

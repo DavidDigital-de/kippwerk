@@ -62,6 +62,7 @@
         <div id="top5List"></div>
         <button class="t5-more" id="top5More">Ganze Rangliste ›</button>
       </div>
+      <div class="rbar" id="rewardBar" hidden><div class="rb-head"><span>⭐ <b id="rbStars">0</b> Sterne</span><span id="rbNext"></span></div><div class="rb-track"><i id="rbFill"></i><div id="rbMarks"></div></div></div>
       <div class="dpctr" id="dailyPlayers" hidden><div class="dpc-head"><i>✓</i><span>Heute schon gespielt</span></div><div class="dpc-plate" id="dpcPlate"><span id="dpcLbl">Tagesspiel:</span><b id="dpcNum">0</b></div><div class="dpc-dots" id="dpcDots"></div></div>
       </div>
       <div class="hmenu" id="homeTiles">
@@ -123,10 +124,17 @@
       <p class="hint" id="rescueHint">Eine Rettung pro Runde · freiwillig</p>
     </div>
     <div class="overlay hidden" id="levelsOv">
-      <h2>🗺 ETAPPEN</h2>
+      <div class="mapbar"><button class="icon-btn" id="mapScores" aria-label="Bestenliste">🏆</button><h2>🗺 ETAPPEN</h2><button class="icon-btn" id="mapSettings" aria-label="Einstellungen">⚙</button></div>
       <p id="levelsTotal"></p>
       <div class="wsw"><button class="icon-btn" id="lvPrev" aria-label="Vorherige Welt">‹</button><div><b id="lvWorld">Welt 1</b><small id="lvWorldStars"></small></div><button class="icon-btn" id="lvNext" aria-label="Nächste Welt">›</button></div>
       <div class="lvscroll" id="lvScroll"><div class="lvmap" id="lvGrid"></div></div>
+      <nav class="tabbar" id="tabbar" aria-label="Hauptmenü">
+        <button data-tab="dailyBtn"><i>📅</i><span>Tagesspiel</span></button>
+        <button data-tab="endlessBtn"><i>♾</i><span>Endlos</span></button>
+        <button data-tab="menuFriends"><i>👥</i><span>Freunde</span></button>
+        <button data-tab="menuColl"><i>🎨</i><span>Sammlung</span></button>
+        <button data-tab="menuMain"><i>☰</i><span>Menü</span></button>
+      </nav>
       <button class="btn alt" id="closeLevels">ZURÜCK</button>
     </div>
     <div class="overlay hidden" id="lvlOv">
@@ -381,7 +389,7 @@
     <button data-d="L">⇦</button><button data-d="U">⇧</button><button data-d="D">⇩</button><button data-d="R">⇨</button>
   </div>
   <div class="popmenu" id="popMenu" role="menu" hidden></div>
-  <footer>KIPPWERK v2.7.1 · Build 112 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
+  <footer>KIPPWERK v2.8.0 · Build 113 · david.digital · <a href="datenschutz.html" style="color:inherit">Datenschutz</a> · <a href="impressum.html" style="color:inherit">Impressum</a></footer>
 </div>
 <script>
 <!-- @include i18n -->

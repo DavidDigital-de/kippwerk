@@ -1,5 +1,39 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.8.0 (Build 113)
+
+<de-DE>
+• Etappenkarte beim Start, mit Pin auf deiner aktuellen Etappe
+• Untere Leiste: Tagesspiel, Endlos, Freunde, Sammlung, Menü
+• Freunde sehen auf der Etappenkarte, wo sie stehen
+• Neue Formen: Herz, Dreieck, Kreis, Apfel, Haus, Raute, Pilz, Sanduhr
+• Sterne-Belohnungen: sieben neue Designs
+• Neue Bestenlisten für die neuen Formen
+</de-DE>
+<en-US>
+• Stage map at start, with a pin on your current stage
+• Bottom bar: Daily game, Endless, Friends, Collection, Menu
+• Friends appear on the stage map, showing where they are
+• New shapes: heart, triangle, circle, apple, house, diamond, mushroom, hourglass
+• Star rewards: seven new designs
+• New leaderboards for the new shapes
+</en-US>
+
+## v2.6.5 bis v2.7.1 (Builds 109–112)
+
+<de-DE>
+• Etappen bis 1000, fortlaufend nummeriert
+• Auf der Karte ist immer nur die nächste gesperrte Welt sichtbar
+• Nebel nur über gesperrten Welten
+• Tageszähler „heute gespielt“
+</de-DE>
+<en-US>
+• Stages up to 1000, numbered continuously
+• The map shows only the next locked world
+• Fog only over locked worlds
+• Daily counter "played today"
+</en-US>
+
 ## v2.6.1 bis v2.6.4 (Builds 105–108)
 
 <de-DE>

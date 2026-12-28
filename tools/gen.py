@@ -49,8 +49,20 @@ def gen(n,rng):
     if wild: L['wild']=wild
     if rocks: L['rocks']=rocks
     return L
+def gen_shape(n,rng,key):
+    # Form-Etappe: Standard-Ziele, ohne Felsen, mit festen Wänden innerhalb der Form
+    import shapes
+    nn,mask=shapes.mask(key)
+    L=gen(n,rng); L.pop('rocks',None)
+    L['goals']=[g for g in L['goals'] if g['t']!='rocks'] or [{'t':'score','n':900}]
+    L['shape']=key
+    lo,hi=shapes.walls_for(nn); k=rng.randint(lo,hi)
+    cells=[i for i in range(nn*nn) if mask[i]]; rng.shuffle(cells)
+    L['walls']=[[i//nn,i%nn] for i in cells[:k]]
+    return L
 def calibrate(a):
-    n,L,T=a; tgt=target(n)
+    import shapes
+    n,L,T=a; tgt=target(n); shapes.use(L)
     for attempt in range(8):
         rng=random.Random(n*104729+attempt)
         f=sorted(first_done(L,rng) for _ in range(T))
@@ -60,6 +72,7 @@ def calibrate(a):
             if 'n' in g and g['t']!='chain': g['n']=max(3,int(g['n']*0.85))
             if g['t']=='chain' and g['n']>2: g['n']-=1
         if 'rocks' in L and attempt>=2 and L['spawn']==3: L['spawn']=2
+    if M==math.inf: L['unsolved']=True; print('WARNUNG unlösbar bei',n,flush=True); M=60
     M=max(6,M); L['moves']=M
     ok=sorted((M-x for x in f if x<=M),reverse=True)
     s2=ok[int(len(ok)*0.55)] if ok else 1; s3=ok[int(len(ok)*0.2)] if ok else 2

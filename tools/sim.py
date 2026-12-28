@@ -1,5 +1,9 @@
 import json, random, sys
-N=6; WILD=9; ROCK=8; WALL=10   # WALL: feste Wand (Wand-Etappen)
+N=6; WILD=9; ROCK=8; WALL=10; VOID=11   # WALL: feste Wand (Wand-Etappen); VOID: außerhalb der Form
+MASK=None   # None = volles Brett; sonst Liste von Bools (N*N)
+def set_board(n,mask=None):
+    global N,MASK
+    N=n; MASK=mask
 def slide(g,d):
     moved=False; ng=g[:]
     for line in range(N):
@@ -19,7 +23,7 @@ def slide(g,d):
                 ng[i]=v
         st=0
         for p,i in enumerate(cells):
-            if g[i]==WALL: flush(st,p); st=p+1
+            if g[i] is not None and g[i]>=WALL: flush(st,p); st=p+1   # Wand und VOID trennen Abschnitte
         flush(st,len(cells))
     return ng,moved
 def nb(i):
@@ -87,6 +91,9 @@ def spawn(g,d,L,rng):
         i=e.pop() if e else rest.pop(); g[i]=rcolor(L,rng)
 def init(L,rng):
     g=[None]*(N*N)
+    if MASK:
+        for i in range(N*N):
+            if not MASK[i]: g[i]=VOID
     for r,c in L.get('rocks',[]): g[r*N+c]=ROCK
     for r,c in L.get('walls',[]): g[r*N+c]=WALL
     placed=0

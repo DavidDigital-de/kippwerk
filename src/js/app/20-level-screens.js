@@ -47,6 +47,7 @@ const tint=(w,p)=>`color-mix(in srgb,${wTone(w)} ${p}%,var(--bg))`;
 const NWORLDS=()=>Math.ceil(LEVELS.length/10);
 const MAP={STEP:78,GAP:150,BOT:150,TOP:190,H:0,wy:[]};
 let mapWorld=0;
+let mapFriendsList=[];   // bestätigte Freunde mit Etappenstand (siehe Friends.mapFriends)
 function mapMotif(w,x,y,s,f){            // kleines Weltmotiv (Busch, Fels, Farbpunkte, Zahnrad, Blöcke, Prisma, Wolke, Blasen, Stern, Raute)
   const t=`translate(${x} ${y}) scale(${s})`;
   switch(w%10){
@@ -66,7 +67,7 @@ function renderMap(){
   const nwAll=NWORLDS(),fwV=Math.floor((un-1)/10),trunc=fwV+1<nwAll,nw=trunc?fwV+2:nwAll,N=trunc?Math.min(LEVELS.length,nw*10):LEVELS.length;
   const H=MAP.H=BOT+(N-1)*STEP+(nw-1)*GAP+TOP;
   const X=i=>50+Math.sin(i*1.05+0.4)*30,Y=i=>H-BOT-i*STEP-Math.floor(i/10)*GAP;   // x in %, y in px (i=0 = 1-1 unten)
-  const W=Math.max(280,Math.min(390,$('lvScroll').clientWidth||360)),px=x=>x*W/100;
+  const W=Math.max(280,Math.min(640,$('lvScroll').clientWidth||360)),px=x=>x*W/100;
   const seg=(i)=>{const my=(Y(i-1)+Y(i))/2;return ` C${X(i-1)} ${my} ${X(i)} ${my} ${X(i)} ${Y(i)}`};
   let d=`M${X(0)} ${Y(0)+70}L${X(0)} ${Y(0)}`;for(let i=1;i<N;i++)d+=seg(i);
   d+=` C${X(N-1)} ${Y(N-1)-50} 50 ${Y(N-1)-60} 50 ${Y(N-1)-110}`;
@@ -93,17 +94,22 @@ function renderMap(){
   for(let i=0;i<N;i++){const n=i+1,s=LP[n]||0,lock=n>un,boss=n%10===0,cur=n===un&&!LP[n],w=Math.floor(i/10);
     const st=lock?'':`<small>${'★'.repeat(s)}<span class="off">${'★'.repeat(3-s)}</span></small>`;
     nodes+=`<button class="lvbtn mnode${lock?' locked':''}${boss?' boss':''}${cur?' cur':''}${s?' done':''}${s===3?' s3':''}" data-n="${n}" ${lock?'disabled':''} style="left:${X(i)}%;top:${Y(i)}px;--wc:${wTone(w)}" aria-label="Level ${stg(n)}">${lock?'🔒':(boss?'<i class="crown">👑</i>':'')+n}${st}</button>`;
-    if(cur)nodes+=`<span class="mkippi" style="left:${X(i)}%;top:${Y(i)}px">${kippiSvg(Unlocks.has('kippi',settings.kippi)?settings.kippi:'none')}</span>`}
+    if(cur)nodes+=`<span class="mkippi" style="left:${X(i)}%;top:${Y(i)}px">${kippiSvg(Unlocks.has('kippi',settings.kippi)?settings.kippi:'none')}</span>`
+    if(cur)nodes+=`<span class="mpin" style="left:${X(i)}%;top:${Y(i)}px" aria-hidden="true"><b>${escH(stg(n))}</b></span>`}
+  // Freunde: Figur auf der nächsten Etappe nach ihrem Stand (lv)
+  let frs='';const perNode={};
+  for(const f of mapFriendsList){const i=f.lv;if(i<0||i>=N)continue;const k=perNode[i]=(perNode[i]||0)+1;
+    frs+=`<span class="mfriend" title="${escH(f.n)}" style="left:${X(i)}%;top:${Y(i)}px;--k:${k-1}">${escH(f.n.slice(0,1).toUpperCase())}</span>`}
   // Weltschilder: unten Welt 1, zwischen den Welten der Eingang zur nächsten, oben „Bald verfügbar“
   const wStars=w=>{let a=0;for(let n=w*10+1;n<=Math.min(N,w*10+10);n++)a+=LP[n]||0;return a};
   let signs='';
   for(let w=0;w<nw;w++){const first=w*10+1,open=first<=un;
     const y=w===0?Y(0)+95:(Y(w*10-1)+Y(w*10))/2,x=w===0?X(0):Math.max(32,Math.min(68,(X(w*10-1)+X(w*10))/2));
-    signs+=`<div class="mgate${open?' open':''}" style="top:${y}px;left:${x}%;--wc:${wTone(w)}"><b>${open?'':'🔒 '}${I18N.tr('Welt '+(w+1))} · ${I18N.tr(WORLDS[w]||'')}</b><small>${open?'⭐ '+wStars(w)+' / 30':(I18N.lang==='en'?'Collect at least '+WORLD_STARS+' ⭐ in world '+w:'Mindestens '+WORLD_STARS+' ⭐ in Welt '+w+' sammeln')}</small></div>`}
+    signs+=`<div class="mgate mban${open?' open':''}" style="top:${y}px;--wc:${wTone(w)}"><b>${open?'':'🔒 '}${I18N.tr('Welt '+(w+1))} · ${I18N.tr(WORLDS[w]||'')}</b><small>${open?'⭐ '+wStars(w)+' / 30':(I18N.lang==='en'?'Collect at least '+WORLD_STARS+' ⭐ in world '+w:'Mindestens '+WORLD_STARS+' ⭐ in Welt '+w+' sammeln')}</small></div>`}
   if(nw===nwAll)signs+=`<div class="mgate soon" style="top:${Y(N-1)-120}px;left:50%"><b>🔜 ${I18N.tr('Bald verfügbar')}</b><small>${I18N.tr('Neue Welten folgen per Update')}</small></div>`;
   let fogs='';const wl=fw+1;if(wl<nw){const fb=(Y(wl*10-1)+Y(wl*10))/2;fogs=`<div class="mfog" style="top:0;height:${Math.max(0,fb)}px"></div>`}
   const g=$('lvGrid');g.className='lvmap';g.style.height=H+'px';
-  g.innerHTML=`${bg}<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="pbase"/><path d="${d}" class="pdots"/>${done}</svg>${fogs}${signs}${nodes}`;
+  g.innerHTML=`${bg}<svg class="mpath" viewBox="0 0 100 ${H}" preserveAspectRatio="none" aria-hidden="true"><path d="${d}" class="pbase"/><path d="${d}" class="pdots"/>${done}</svg>${fogs}${signs}${nodes}${frs}`;
   const cn=g.querySelector('.mnode.cur')||[...g.querySelectorAll('.mnode:not(.locked)')].pop();
   requestAnimationFrame(()=>{const sc=$('lvScroll');sc.scrollTop=cn?Math.max(0,cn.offsetTop-sc.clientHeight/2):H;mapSync()})}
 function mapSync(){                      // Kopfzeile = Welt in der Bildmitte
@@ -116,6 +122,7 @@ function mapSync(){                      // Kopfzeile = Welt in der Bildmitte
   $('lvPrev').disabled=w<=0;$('lvNext').disabled=w>=nw-1||unlocked()<(w+1)*10+1}
 function mapGo(w){const sc=$('lvScroll'),[yt,yb]=MAP.wy[w]||[0,0];sc.scrollTo({top:Math.max(0,(yt+yb)/2-sc.clientHeight/2),behavior:'smooth'})}
 function openLevels(){
+  Friends.mapFriends().then(l=>{mapFriendsList=l;if(!$('levelsOv').classList.contains('hidden'))renderMap()}).catch(()=>{});
   $('levelsTotal').innerHTML=`⭐ ${totalStars()} / ${LEVELS.length*3} ${I18N.tr('Sterne')}`;
   ['startOv','overOv','lvlOv'].forEach(i=>$(i).classList.add('hidden'));$('levelsOv').classList.remove('hidden');renderMap();
 }
@@ -182,9 +189,9 @@ function newGame(){
   let duel=null;try{duel=mode==='endless'&&!tut?Friends.duelCfg():null}catch(e){}   // Duell: gleiche Steine für beide (fester Seed)
   if(duel){rc=mulberry32(duel.seed);rp=mulberry32(duel.seed^0x9e3779b9)}
   if(mode==='endless'&&!tut)BK=duel?duel.b:curBoard();
-  setSize(mode==='bonus'?bonusN():mode==='endless'&&!tut?bN(BK):6);
+  setSize(mode==='bonus'?bonusN():mode==='endless'&&!tut?bN(BK):mode==='level'&&LV.shape?bN(LV.shape):6);
   grid=Array(N*N).fill(null);nextQ=[];score=0;cleared=0;level=1;busy=false;over=false;tileId=0;Audit.reset();
-  const SH=mode==='endless'&&!tut&&SHAPES[BK]?SHAPES[BK]:null;   // Form: Felder außerhalb sind VOID
+  const SH=(mode==='endless'&&!tut&&SHAPES[BK])?SHAPES[BK]:(mode==='level'&&LV.shape&&SHAPES[LV.shape])?SHAPES[LV.shape]:null;   // Form: Felder außerhalb sind VOID
   if(SH)for(let i=0;i<N*N;i++)if(!SH.mask[i])grid[i]={id:++tileId,color:VOID,r:Math.floor(i/N),c:i%N};
   [...$('cells').children].forEach((c,i)=>c.classList.toggle('vd',!!SH&&!SH.mask[i]));
   best=bestFor(mode==='endless'?BK:N);
@@ -208,7 +215,7 @@ function newGame(){
     placed++;
   }
   // Hindernis-Bretter: feste Wände von Anfang an, zufällig je Größe: 6×6 2–4 · 7×7 3–5 · 8×8 4–6 · 9×9 5–7
-  if(SH){let k=SH.walls[0]+Math.floor(rp()*(SH.walls[1]-SH.walls[0]+1));while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
+  if(SH&&mode==='endless'){let k=SH.walls[0]+Math.floor(rp()*(SH.walls[1]-SH.walls[0]+1));while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
   if(obst()){const WR={6:[2,4],7:[3,5],8:[4,6],9:[5,7]}[N]||[2,4];let k=WR[0]+Math.floor(rp()*(WR[1]-WR[0]+1));while(k>0){const i=Math.floor(rp()*N*N);if(grid[i])continue;grid[i]={id:++tileId,color:WALL,r:Math.floor(i/N),c:i%N};k--}}
   render();
 }
