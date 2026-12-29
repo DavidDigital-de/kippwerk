@@ -1,5 +1,21 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.8.1 (Build 114)
+
+<de-DE>
+• Etappenkarte: Sterne oben gut lesbar
+• Endlos-Tab öffnet die Feldauswahl zuverlässig
+• Freunde auf der Karte mit Namen
+• Pin zeigt deinen Play-Games-Avatar und Namen
+</de-DE>
+
+<en-US>
+• Stage map: stars at the top easier to read
+• Endless tab opens the board picker reliably
+• Friends on the map shown with their names
+• Pin shows your Play Games avatar and name
+</en-US>
+
 ## v2.8.0 (Build 113)
 
 <de-DE>

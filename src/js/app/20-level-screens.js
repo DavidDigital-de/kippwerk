@@ -95,11 +95,12 @@ function renderMap(){
     const st=lock?'':`<small>${'★'.repeat(s)}<span class="off">${'★'.repeat(3-s)}</span></small>`;
     nodes+=`<button class="lvbtn mnode${lock?' locked':''}${boss?' boss':''}${cur?' cur':''}${s?' done':''}${s===3?' s3':''}" data-n="${n}" ${lock?'disabled':''} style="left:${X(i)}%;top:${Y(i)}px;--wc:${wTone(w)}" aria-label="Level ${stg(n)}">${lock?'🔒':(boss?'<i class="crown">👑</i>':'')+n}${st}</button>`;
     if(cur)nodes+=`<span class="mkippi" style="left:${X(i)}%;top:${Y(i)}px">${kippiSvg(Unlocks.has('kippi',settings.kippi)?settings.kippi:'none')}</span>`
-    if(cur)nodes+=`<span class="mpin" style="left:${X(i)}%;top:${Y(i)}px" aria-hidden="true"><b>${escH(stg(n))}</b></span>`}
+    if(cur){const av=Games.player&&Games.player.av||'',nm=profName()||'';
+      nodes+=`<span class="mpin" style="left:${X(i)}%;top:${Y(i)}px" aria-hidden="true"><span class="mpa">${av?`<img src="${escH(av)}" alt="">`:escH(nm.slice(0,1).toUpperCase()||'?')}</span><em>${escH(nm)}</em></span>`}}
   // Freunde: Figur auf der nächsten Etappe nach ihrem Stand (lv)
   let frs='';const perNode={};
   for(const f of mapFriendsList){const i=f.lv;if(i<0||i>=N)continue;const k=perNode[i]=(perNode[i]||0)+1;
-    frs+=`<span class="mfriend" title="${escH(f.n)}" style="left:${X(i)}%;top:${Y(i)}px;--k:${k-1}">${escH(f.n.slice(0,1).toUpperCase())}</span>`}
+    frs+=`<span class="mfriend" title="${escH(f.n)}" style="left:${X(i)}%;top:${Y(i)}px;--k:${k-1}">${escH(f.n.slice(0,1).toUpperCase())}<em>${escH(f.n)}</em></span>`}
   // Weltschilder: unten Welt 1, zwischen den Welten der Eingang zur nächsten, oben „Bald verfügbar“
   const wStars=w=>{let a=0;for(let n=w*10+1;n<=Math.min(N,w*10+10);n++)a+=LP[n]||0;return a};
   let signs='';
@@ -118,16 +119,12 @@ function mapSync(){                      // Kopfzeile = Welt in der Bildmitte
   if(w===mapWorld&&$('lvWorld').dataset.w==w)return;mapWorld=w;$('lvWorld').dataset.w=w;
   let a=0;for(let n=w*10+1;n<=Math.min(LEVELS.length,w*10+10);n++)a+=LP[n]||0;
   $('lvWorld').textContent=I18N.tr('Welt '+(w+1))+' · '+I18N.tr(WORLDS[w]||'');
-  $('lvWorldStars').textContent='⭐ '+a+' / 30';$('levelsOv').style.setProperty('--wc',wTone(w));
-  $('lvPrev').disabled=w<=0;$('lvNext').disabled=w>=nw-1||unlocked()<(w+1)*10+1}
-function mapGo(w){const sc=$('lvScroll'),[yt,yb]=MAP.wy[w]||[0,0];sc.scrollTo({top:Math.max(0,(yt+yb)/2-sc.clientHeight/2),behavior:'smooth'})}
+  $('lvWorldStars').textContent='⭐ '+a+' / 30';$('levelsOv').style.setProperty('--wc',wTone(w))}
 function openLevels(){
   Friends.mapFriends().then(l=>{mapFriendsList=l;if(!$('levelsOv').classList.contains('hidden'))renderMap()}).catch(()=>{});
   $('levelsTotal').innerHTML=`⭐ ${totalStars()} / ${LEVELS.length*3} ${I18N.tr('Sterne')}`;
   ['startOv','overOv','lvlOv'].forEach(i=>$(i).classList.add('hidden'));$('levelsOv').classList.remove('hidden');renderMap();
 }
-$('lvPrev').onclick=()=>{if(mapWorld>0)mapGo(mapWorld-1)};
-$('lvNext').onclick=()=>{if(mapWorld<NWORLDS()-1)mapGo(mapWorld+1)};
 $('lvScroll').addEventListener('scroll',()=>mapSync(),{passive:true});
 
 function finishGame(reason){

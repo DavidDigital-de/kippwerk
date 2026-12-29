@@ -1,5 +1,12 @@
 # Changelog
 
+## v2.8.1 (Build 114) – Etappenkarte nachgeschärft
+- Sterne-Anzeige oben auf der Etappenkarte ist gut lesbar und wird nicht mehr vom Titel überdeckt.
+- Der Endlos-Tab in der unteren Leiste öffnet die Feldauswahl direkt und zuverlässig.
+- Freunde auf der Karte zeigen ihren Namen unter der Figur.
+- Die Pfeile zum Wechseln der Welt sind entfernt; die Welt wird per Scrollen gewechselt.
+- Der Pin auf der aktuellen Etappe zeigt deinen Play-Games-Avatar und deinen Namen.
+
 ## v2.8.0 (Build 113) – Etappenkarte und Tab-Leiste
 - Die App startet auf der Etappenkarte. Unten: Tagesspiel, Endlos, Freunde, Sammlung und Menü.
 - Auf der Karte: Welt-Banner über die volle Breite, Pin auf der aktuellen Etappe, Rangliste und Einstellungen oben.

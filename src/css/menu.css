@@ -106,7 +106,7 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 .tabbar button:active i{transform:translateY(1px)}
 
 /* Kopfzeile der Etappenkarte */
-#levelsOv .mapbar{position:relative;z-index:3;padding:10px 6px 18px;background:linear-gradient(var(--bg,#0b0f1e) 60%,transparent);display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,360px)}
+#levelsOv .mapbar{position:relative;z-index:3;padding:44px 6px 18px;background:linear-gradient(var(--bg,#0b0f1e) 60%,transparent);display:flex;align-items:center;justify-content:space-between;gap:8px;width:min(100%,360px)}
 #levelsOv .mapbar h2{margin:0}
 /* Lebendige Etappenkarte: schwebender aktueller Knoten, glänzende Banner, sanfte Pulse */
 @keyframes kwBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
@@ -126,6 +126,7 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 #levelsOv .lvmap .mfriend{position:absolute;z-index:4;width:30px;height:30px;margin:calc(-45px - var(--k,0) * 10px) 0 0 calc(-15px + var(--k,0) * 18px);border-radius:50%;display:grid;place-items:center;
   background:linear-gradient(#fff,#ffe0ef);color:#3a1f4a;font:800 13px/1 system-ui;border:3px solid #ff6fb1;box-shadow:0 4px 0 #0005;
   animation:kwBob 2.6s ease-in-out infinite}
+#levelsOv .lvmap .mfriend em{position:absolute;top:34px;left:50%;transform:translateX(-50%);white-space:nowrap;font:800 11px/1 system-ui;color:#fff;background:#0009;padding:3px 7px;border-radius:9px;max-width:120px;overflow:hidden;text-overflow:ellipsis;font-style:normal}
 
 /* Bunte Etappenkarte (Candy-Stil): kräftigere Farben, Pastell-Verlauf im Hintergrund */
 #levelsOv{background:radial-gradient(120% 50% at 50% 0%,#ff9ad5 0%,transparent 62%),radial-gradient(90% 45% at 0% 100%,#5fd8ff 0%,transparent 60%),radial-gradient(90% 45% at 100% 70%,#ffd25a55 0%,transparent 60%),#1b1640 !important}
@@ -136,7 +137,8 @@ a.btn{text-decoration:none;display:inline-block;text-align:center}
 #levelsOv .mfog{opacity:.5}
 
 /* Pin auf der aktuellen Etappe (Candy-Stil) */
-#levelsOv .lvmap .mpin{position:absolute;z-index:5;width:40px;height:40px;margin:-98px 0 0 -20px;pointer-events:none;
-  background:linear-gradient(#ff7ab8,#e0307f);border-radius:50% 50% 50% 0;transform:rotate(-45deg);box-shadow:0 4px 0 #0005,inset 0 2px 0 #fff6;
-  animation:kwBob 2s ease-in-out infinite;border:3px solid #fff}
-#levelsOv .lvmap .mpin b{position:absolute;inset:0;display:grid;place-items:center;transform:rotate(45deg);color:#fff;font:900 15px/1 system-ui;text-shadow:0 1px 0 #0006}
+#levelsOv .lvmap .mpin{position:absolute;z-index:5;width:120px;margin:-118px 0 0 -60px;pointer-events:none;display:flex;flex-direction:column;align-items:center;gap:4px;
+  animation:kwBob 2s ease-in-out infinite}
+#levelsOv .lvmap .mpin .mpa{width:52px;height:52px;border-radius:50%;border:3px solid #fff;background:linear-gradient(#ff7ab8,#e0307f);box-shadow:0 4px 0 #0005;overflow:hidden;display:grid;place-items:center;color:#fff;font:900 20px/1 system-ui;text-shadow:0 1px 0 #0006}
+#levelsOv .lvmap .mpin .mpa img{width:100%;height:100%;object-fit:cover}
+#levelsOv .lvmap .mpin em{font:800 12px/1 system-ui;font-style:normal;color:#fff;background:#e0307fe6;padding:3px 9px;border-radius:10px;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;box-shadow:0 2px 0 #0005}

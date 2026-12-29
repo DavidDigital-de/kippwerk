@@ -220,6 +220,13 @@ $('setRemind').onchange=async e=>{if(e.target.checked){const ok=await Reminder.e
   saveSettings();Reminder.schedule()};
 
 // Untere Leiste im Hauptmenü: löst die bestehenden Menü-Schaltflächen aus
-document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.addEventListener('click',()=>{if(b.dataset.tab==='menuMain'){showMenu();return}const t=document.getElementById(b.dataset.tab);if(t)t.click()}));
+document.querySelectorAll('#tabbar [data-tab]').forEach(b=>b.addEventListener('click',()=>{
+  const map=$('levelsOv');
+  // Etappenkarte schließen, ohne das Menü dahinter zu verdecken
+  if(b.dataset.tab==='menuMain'){map.classList.add('hidden');showMenu();return}
+  // Endlos: Feldauswahl direkt öffnen (liegt über allem anderen)
+  if(b.dataset.tab==='endlessBtn'){map.classList.add('hidden');$('startOv').classList.add('hidden');openBoardPick();return}
+  if(!map.classList.contains('hidden')){map.classList.add('hidden');showMenu()}
+  const t=document.getElementById(b.dataset.tab);if(t)t.click()}));
 $('mapScores').onclick=()=>$('menuScores').click();
 $('mapSettings').onclick=()=>$('menuSettings').click();

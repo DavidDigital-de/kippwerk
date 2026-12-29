@@ -47,7 +47,7 @@ const Games=(()=>{
       onChange();return signedIn})();
     return ready}
   let onChange=()=>{};
-  const takePlayer=r=>{const p=r&&r.player;if(p&&(p.displayName||p.playerId))me={id:p.playerId||'',name:String(p.displayName||'').trim()}};
+  const takePlayer=r=>{const p=r&&r.player;if(p&&(p.displayName||p.playerId))me={id:p.playerId||'',name:String(p.displayName||'').trim(),av:String(p.iconImageUrl||p.hiResIconImageUrl||'')}};
   const afterSignIn=()=>{try{if(typeof Cloud!=='undefined')setTimeout(()=>Cloud.sync(),300)}catch(e){}
     setTimeout(()=>{try{RankWatch.check(true)}catch(e){}},4000)};   // Überholt-Hinweis nach der Anmeldung
   async function flush(){if(!signedIn)return;const o=pend();
