@@ -1,5 +1,17 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.8.2 (Build 115)
+
+<de-DE>
+• Etappenkarte: Welt-Anzeige unter der Kopfzeile
+• Hinweis auf neue Versionen auch auf der Etappenkarte
+</de-DE>
+
+<en-US>
+• Stage map: world display below the header
+• Update notice also shown on the stage map
+</en-US>
+
 ## v2.8.1 (Build 114)
 
 <de-DE>

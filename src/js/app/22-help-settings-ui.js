@@ -1,6 +1,7 @@
 // ---------- Hilfe ----------
 const COLOR_NAMES=['Rot','Gelb','Grün','Blau','Lila','Orange'];
 const CHANGES=[
+ ['2.8.2','Etappenkarte: Welt-Anzeige unter der Kopfzeile, Hinweis auf neue Versionen auch auf der Karte'],
  ['2.8.1','Etappenkarte: Sterne oben gut lesbar, Endlos-Tab öffnet die Feldauswahl direkt, Freunde mit Namen, Pfeile entfernt, Pin mit Play-Games-Avatar und Name'],
  ['2.8.0','Etappenkarte mit Tab-Leiste, Freunden, Pin und Sterne-Designs; neue Formen auf den Etappen'],
  ['2.7.1','Etappen-Nummern laufen fortlaufend von 1 bis 1000'],

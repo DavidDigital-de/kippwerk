@@ -9,12 +9,13 @@ const AppUpd=(()=>{
   const SK='kippwerk_upd_skip';
   let info=null,state='',ver='';   // state: '' | 'avail' | 'loading' | 'ready'
   const skipped=v=>{try{return localStorage.getItem(SK)===v}catch(e){return false}};
-  function render(){const b=$('updBar');if(!b)return;
+  function render(){   // Hinweis im Hauptmenü ('') und auf der Etappenkarte ('2')
     const show=state==='ready'||state==='loading'||(state==='avail'&&!skipped(ver));
-    b.hidden=!show;if(!show)return;
-    $('updTxt').textContent=state==='ready'?I18N.tr('Update geladen – bereit zum Neustart'):state==='loading'?I18N.tr('Update wird geladen …'):I18N.tr('Neue Version verfügbar');
-    $('updGo').textContent=I18N.tr(state==='ready'?'Neu starten':'Aktualisieren');
-    $('updGo').style.display=state==='loading'?'none':'';$('updNo').style.display=state==='avail'?'':'none'}
+    for(const s of ['','2']){const b=$('updBar'+s);if(!b)continue;
+      b.hidden=!show;if(!show)continue;
+      $('updTxt'+s).textContent=state==='ready'?I18N.tr('Update geladen – bereit zum Neustart'):state==='loading'?I18N.tr('Update wird geladen …'):I18N.tr('Neue Version verfügbar');
+      $('updGo'+s).textContent=I18N.tr(state==='ready'?'Neu starten':'Aktualisieren');
+      $('updGo'+s).style.display=state==='loading'?'none':'';$('updNo'+s).style.display=state==='avail'?'':'none'}}
   async function check(){if(!P)return;
     try{info=await P.getAppUpdateInfo();
       if(plat==='android'){
@@ -42,5 +43,7 @@ const AppUpd=(()=>{
 })();
 $('updGo').onclick=()=>AppUpd.go();
 $('updNo').onclick=()=>AppUpd.skip();
+$('updGo2').onclick=()=>AppUpd.go();
+$('updNo2').onclick=()=>AppUpd.skip();
 setTimeout(()=>AppUpd.check(),4000);
 document.addEventListener('visibilitychange',()=>{if(!document.hidden)setTimeout(()=>AppUpd.check(),1500)});

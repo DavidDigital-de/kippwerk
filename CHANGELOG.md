@@ -1,5 +1,9 @@
 # Changelog
 
+## v2.8.2 (Build 115) – Welt-Anzeige und Update-Hinweis auf der Karte
+- Die Welt-Anzeige steht unter der Kopfzeile und überdeckt den Titel nicht mehr.
+- Der Hinweis auf eine neue Version erscheint auch auf der Etappenkarte.
+
 ## v2.8.1 (Build 114) – Etappenkarte nachgeschärft
 - Sterne-Anzeige oben auf der Etappenkarte ist gut lesbar und wird nicht mehr vom Titel überdeckt.
 - Der Endlos-Tab in der unteren Leiste öffnet die Feldauswahl direkt und zuverlässig.
