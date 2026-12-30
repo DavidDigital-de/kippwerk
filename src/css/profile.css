@@ -130,7 +130,9 @@ backdrop-filter:blur(2px);-webkit-backdrop-filter:blur(2px)}
 #levelsOv>#levelsTotal{position:absolute;top:10px;left:0;right:0;z-index:6;text-align:center;font-size:13px;font-weight:800;color:#fff;max-width:none;margin:0;pointer-events:none}
 #levelsOv>#levelsTotal:not(:empty){width:max-content;max-width:90%;margin:0 auto;padding:4px 12px;border-radius:12px;background:#0008;box-shadow:0 2px 0 #0005}
 #levelsOv .updbar{position:absolute;left:12px;right:12px;bottom:102px;width:auto;margin:0;z-index:7}
-#levelsOv .wsw{position:absolute;top:96px;left:0;right:0;z-index:6;display:flex;align-items:center;justify-content:center;gap:10px;background:none}
+#levelsOv .wsw{position:absolute;top:96px;left:0;right:0;width:auto;margin:0;z-index:6;display:block;text-align:center;background:none}
+#levelsOv .wsw>div{display:block;text-align:center}
+#levelsOv .wsw small{display:block}
 #lvScroll{position:absolute;top:0;bottom:92px;left:0;right:0;width:100%;overflow-y:auto;padding-top:140px;box-sizing:border-box}
 #levelsOv .lvmap{width:100%;max-width:none;min-width:0}
 #levelsOv .lvmap .mnode{width:70px;height:70px;border-radius:50%}

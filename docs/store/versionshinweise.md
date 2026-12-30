@@ -1,5 +1,15 @@
 # Versionshinweise (Play Console, max. 500 Zeichen je Sprache)
 
+## v2.8.3 (Build 116)
+
+<de-DE>
+• Etappenkarte: Weltname steht mittig
+</de-DE>
+
+<en-US>
+• Stage map: world name centered
+</en-US>
+
 ## v2.8.2 (Build 115)
 
 <de-DE>

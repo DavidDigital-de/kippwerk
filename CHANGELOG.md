@@ -1,5 +1,8 @@
 # Changelog
 
+## v2.8.3 (Build 116) – Welt-Anzeige mittig
+- Der Weltname auf der Etappenkarte steht mittig, auch bei langen Namen.
+
 ## v2.8.2 (Build 115) – Welt-Anzeige und Update-Hinweis auf der Karte
 - Die Welt-Anzeige steht unter der Kopfzeile und überdeckt den Titel nicht mehr.
 - Der Hinweis auf eine neue Version erscheint auch auf der Etappenkarte.
